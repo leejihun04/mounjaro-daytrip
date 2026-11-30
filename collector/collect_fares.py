@@ -247,44 +247,42 @@ def camellia(dates):
 
 # ---------- 항공 (Travelpayouts) ----------
 
-def flight_legs(data):
-    """Travelpayouts prices_for_dates 결과 → {날짜: [편]}"""
-    out = {}
+def flight_option(data, d):
+    """Travelpayouts 왕복(같은 날 출발·귀국) 결과 → 현지 MIN_STAY_H 이상 머무는 가장 싼 option. 없으면 None"""
+    best = None
     for x in data:
-        dep = dt.datetime.fromisoformat(x["departure_at"])
-        arr = dep + dt.timedelta(minutes=int(x.get("duration_to") or x.get("duration") or 60))
-        out.setdefault(dep.date().isoformat(), []).append({"dep": dep.strftime("%H:%M"), "arr": arr.strftime("%H:%M"),
-            "port": "후쿠오카", "seats": 1, "price": int(x["price"]), "name": f'{x.get("airline", "")}{x.get("flight_number", "")}',
-            "link": x.get("link", "")})
-    return out
+        dep, ret = dt.datetime.fromisoformat(x["departure_at"]), dt.datetime.fromisoformat(x["return_at"])
+        arr = dep + dt.timedelta(minutes=int(x.get("duration_to") or 60))
+        back_arr = ret + dt.timedelta(minutes=int(x.get("duration_back") or 60))
+        stay = (ret - arr).total_seconds() / 3600
+        if dep.date().isoformat() != d or ret.date().isoformat() != d or stay < MIN_STAY_H:
+            continue
+        o = {"dep": dep.strftime("%H:%M"), "arr": arr.strftime("%H:%M"), "port": "후쿠오카", "seats": 1}
+        b = {"dep": ret.strftime("%H:%M"), "arr": back_arr.strftime("%H:%M"), "port": "후쿠오카", "seats": 1}
+        link = x.get("link") or ""
+        opt = option(f'항공 {x.get("airline", "")}{x.get("flight_number", "")}', o, b, stay, int(x["price"]), 0,
+                     "검색 캐시 최저가", "https://www.aviasales.com" + link if link.startswith("/") else "https://www.aviasales.com/")
+        opt["seats"] = None  # 캐시 데이터라 잔여석 정보 없음
+        if best is None or opt["krw"] < best["krw"]:
+            best = opt
+    return best
 
 
 def flights(dates):
     token = os.environ.get("TRAVELPAYOUTS_TOKEN")
     if not token:
         raise RuntimeError("TRAVELPAYOUTS_TOKEN 없음")
-    months = sorted({d[:7] for d in dates})
-
-    def fetch(a, b):
-        res = []
-        for m in months:
-            q = urllib.parse.urlencode({"origin": a, "destination": b, "departure_at": m, "one_way": "true",
-                                        "direct": "true", "currency": "krw", "sorting": "price", "limit": 1000, "token": token})
-            body = json.loads(request("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?" + q))
-            res += body.get("data") or []
-        return flight_legs(res)
-
-    outs, backs = fetch("PUS", "FUK"), fetch("FUK", "PUS")
-    for name, legs in (("PUS→FUK", outs), ("FUK→PUS", backs)):  # 캐시 데이터가 얼마나 있는지 로그로 남김
-        print(f"[flight] {name}: {sum(map(len, legs.values()))}편 / {len(legs)}일 "
-              f"{sorted((d, x['dep'], x['price']) for d, v in legs.items() for x in v)[:6]}", file=sys.stderr)
-    days = {}
+    days, found = {}, 0
     for d in dates:
-        ok = pairs(outs.get(d, []), backs.get(d, []))
-        if ok:
-            o, b, stay = min(ok, key=lambda t: (t[0]["price"] + t[1]["price"], -t[2]))
-            days[d] = [option(f'항공 {o["name"]}/{b["name"]}', o, b, stay, o["price"] + b["price"], 0, "캐시된 최저가",
-                              "https://www.aviasales.com" + o["link"] if o["link"] else "https://www.aviasales.com/")]
+        q = urllib.parse.urlencode({"origin": "PUS", "destination": "FUK", "departure_at": d, "return_at": d,
+                                    "one_way": "false", "direct": "true", "currency": "krw", "sorting": "price",
+                                    "limit": 100, "token": token})
+        data = json.loads(request("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?" + q)).get("data") or []
+        found += len(data)
+        opt = flight_option(data, d)
+        if opt:
+            days[d] = [opt]
+    print(f"[flight] 당일 왕복 캐시 {found}건, 체류 {MIN_STAY_H}시간 이상 {len(days)}일", file=sys.stderr)
     return days
 
 
