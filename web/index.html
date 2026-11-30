@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>마운자로 일본 당일치기 계산기 · 후쿠오카·대마도</title>
+  <meta name="description" content="마운자로를 국내에서 살 때와 후쿠오카·대마도 당일치기(항공·배)로 사 올 때 총비용을 경로·클리닉별로 비교합니다." />
+  <meta name="theme-color" content="#e8402a" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>마운자로 일본 당일치기 계산기</h1>
+      <p class="sub">국내 약국가 vs 후쿠오카·대마도 (항공·배·KTX) 경로별 총액. 경로를 누르면 그 경로의 클리닉을 싼 순서로 보여줍니다.</p>
+    </header>
+
+    <form id="form" class="panel">
+      <label>용량
+        <select id="dose"></select>
+      </label>
+      <label>수량
+        <select id="months">
+          <option value="1">1개월 (4펜)</option>
+          <option value="2">2개월 (8펜)</option>
+          <option value="3" selected>3개월 (12펜, 반입 한도)</option>
+        </select>
+      </label>
+      <label>경로
+        <select id="origin"></select>
+      </label>
+      <label>왕복 교통비(원)
+        <input id="transport" type="number" inputmode="numeric" min="0" step="1000" />
+      </label>
+      <label>현지 교통·식비(원)
+        <input id="misc" type="number" inputmode="numeric" min="0" step="1000" />
+      </label>
+      <label>국내 가격 / 4펜(원)
+        <input id="domestic" type="number" inputmode="numeric" min="0" step="1000" />
+      </label>
+      <label class="wide check">
+        <input id="cashback" type="checkbox" /> 국내 구매에 부산 25% 적립(동백전 + 페이스사인) 적용
+      </label>
+      <p id="tripNote" class="wide note"></p>
+      <p id="rate" class="wide muted"></p>
+    </form>
+
+    <section class="panel" aria-live="polite">
+      <h2 class="flush">경로별 최저 총액</h2>
+      <table id="routes"></table>
+    </section>
+    <section id="list" aria-label="클리닉별 총액"></section>
+
+    <section class="panel notice">
+      <h2>가기 전에 꼭 확인하세요</h2>
+      <ul>
+        <li><b>반입 한도</b>: 2026-11-12부터 해외에서 정상 처방·구매한 자가치료용 의약품은 6병, 초과 시 3개월 복용량까지 휴대 반입할 수 있습니다. 주 1회 펜은 <b>12펜</b>이 한도입니다.</li>
+        <li><b>처방전·영수증 지참</b>: 일본 의사 처방과 구매 증빙을 챙기세요. 짧은 간격으로 반복 반입하면 통관이 보류될 수 있습니다.</li>
+        <li><b>재판매·양도 금지</b>: 들여온 약을 팔거나 나눠 주면 약사법 위반(최대 징역 5년 또는 벌금 5천만 원)입니다.</li>
+        <li><b>대마도</b>: 섬 안에는 처방 병원이 없어 출발 3~7일 전 온라인 진료가 필수입니다. 11/25부터 히타카츠 야마토 영업소는 신규 접수를 중단해, 이즈하라 쪽 미쓰시마 영업소에서만 찾을 수 있습니다(냉장 보관 3일). 온라인 진료 후 섬에서 수령하는 방식이 반입 기준에 해당하는지는 관세청(125)에 확인하세요.</li>
+        <li><b>배편</b>: 대마도 당일치기 표는 12월 대부분 매진이고 귀국편이 먼저 찹니다. 후쿠오카 배(뉴카멜리아)는 선내 1박이 필요합니다. 일본 출국세는 2026-07-01부터 3,000엔입니다.</li>
+        <li><b>예약·재고</b>: 인기 클리닉은 몇 주씩 예약이 차 있고 고용량은 재고가 없을 수 있습니다. 당일 헛걸음하지 않게 미리 예약하세요.</li>
+        <li><b>가격 변동</b>: 한국인 문의에 홈페이지보다 11~16% 높게 안내했다는 보도가 있습니다. 표시가에 세금이 포함됐는지 확인하지 못한 곳이 많습니다. 해외 카드 수수료도 따로 붙습니다.</li>
+        <li><b>의료</b>: 마운자로는 전문의약품입니다. 용량과 증량은 진료한 의사의 판단을 따르고, 부작용이 생기면 국내 의료기관에서 진료받으세요. 일본 후생노동성은 방문객 대상 과잉 처방에 우려를 밝힌 바 있습니다.</li>
+      </ul>
+      <p class="muted">비공식 참고용 계산기입니다. 가격·예약 상황·규정은 바뀔 수 있으니 출발 전에 클리닉과 관세청(042-481-7831)에 직접 확인하세요.</p>
+      <h2>출처</h2>
+      <ul id="sources" class="muted"></ul>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

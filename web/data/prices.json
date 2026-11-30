@@ -1,0 +1,296 @@
+{
+  "updatedAt": "2026-11-30",
+  "doses": [
+    "2.5",
+    "5",
+    "7.5",
+    "10",
+    "12.5",
+    "15"
+  ],
+  "fallbackRate": 8.3671,
+  "fallbackRateDate": "2026-11-27",
+  "domestic": {
+    "2.5": 297000,
+    "5": 360000,
+    "7.5": 520000,
+    "10": 520000,
+    "12.5": 675000,
+    "15": 675000
+  },
+  "domesticNote": "4펜(1개월) 기준 참고가. 2.5mg은 닥터나우 평균가(2026-11-16), 5mg은 닥터나우 2026-09 기준, 7.5·10mg은 공급가 약 52만 원, 12.5·15mg은 표준 단가 67만 5,131원. 실제 결제가는 기관마다 다릅니다.",
+  "trips": {
+    "busan-air": {
+      "label": "부산(김해) → 후쿠오카 · 항공 당일",
+      "dest": "fukuoka",
+      "transport": 150000,
+      "note": "LCC 왕복 최저가 수준 참고값(출국세 포함). 후쿠오카 공항↔텐진 지하철 약 10분이라 당일치기에 가장 무난합니다."
+    },
+    "seoul-air": {
+      "label": "서울 → 후쿠오카 · 항공 당일",
+      "dest": "fukuoka",
+      "transport": 250000,
+      "note": "김포·인천 출발 LCC 왕복 참고값. 날짜별 편차가 큽니다."
+    },
+    "busan-ferry-fuk": {
+      "label": "부산 → 후쿠오카 · 배(뉴카멜리아)",
+      "dest": "fukuoka",
+      "transport": 300000,
+      "note": "당일 왕복 불가: 부산 밤 출항 → 다음 날 아침 하카타 → 낮 출항 → 저녁 부산(선내 1박). 2등실 정가 편도 12만 원~ + 유류할증료·세금 약 6.8만 원. 특가 상품이 있으면 더 쌉니다. 퀸비틀은 운항하지 않습니다."
+    },
+    "busan-ferry-tsu-promo": {
+      "label": "부산 → 대마도(이즈하라) · 배 특가",
+      "dest": "tsushima",
+      "transport": 100000,
+      "note": "특가 왕복 2.5~3.5만 원 + 유류할증료·터미널료·일본 출국세(3,000엔) 기준 추정. 12월 당일치기 표는 날짜 대부분 매진입니다."
+    },
+    "busan-ferry-tsu": {
+      "label": "부산 → 대마도(이즈하라) · 배 정가",
+      "dest": "tsushima",
+      "transport": 280000,
+      "note": "정가 편도 11만 원 + 유류 2.7만 원 + 터미널 7천 원, 귀국 11,000엔 + 유류 2,700엔 + 출국세 3,000엔 기준."
+    },
+    "seoul-ktx-tsu": {
+      "label": "서울 → KTX → 부산 → 대마도 · 배 특가",
+      "dest": "tsushima",
+      "transport": 220000,
+      "note": "KTX 서울↔부산 왕복 약 12만 원 + 배 특가. 부산 아침 출항이라 KTX 첫차로는 빠듯합니다."
+    }
+  },
+  "misc": 30000,
+  "clinics": [
+    {
+      "id": "slim",
+      "name": "슬림클리닉 텐진점",
+      "area": "텐진",
+      "url": "https://kr.slim-clinic.beauty/",
+      "prices": {
+        "2.5": 10700
+      },
+      "price3m": {
+        "2.5": 29400
+      },
+      "consult": 0,
+      "note": "처방 시 진찰료 0엔(미처방 5,500엔). 여권 원본 필요. 현장에서 30분 단위 예약.",
+      "dest": "fukuoka"
+    },
+    {
+      "id": "modena",
+      "name": "모데나 클리닉 텐진 다이묘",
+      "area": "텐진",
+      "url": "https://modena-clinic.com/mounjaro-kr/",
+      "prices": {
+        "2.5": 12500
+      },
+      "consult": 0,
+      "note": "공식 LINE 예약만 가능, 워크인 불가. 11/25 기준 12/11까지 예약 마감. 원칙상 최대 12펜(재고 따라).",
+      "dest": "fukuoka"
+    },
+    {
+      "id": "mirai",
+      "name": "미라이 메디컬 클리닉",
+      "area": "하카타(나카스카와바타)",
+      "url": "https://miraimedical.com/treatment/online/diet/kr/",
+      "prices": {
+        "2.5": 12000,
+        "5": 22000,
+        "7.5": 30000,
+        "10": 38000,
+        "12.5": 46000
+      },
+      "consult": 1650,
+      "note": "완전 예약제(온라인·LINE). 5mg 이상 가격은 2026-11-11 기준 자료.",
+      "dest": "fukuoka"
+    },
+    {
+      "id": "baba",
+      "name": "바바 토털케어 클리닉",
+      "area": "가스가시(후쿠오카시 외곽)",
+      "url": "https://baba-totalcareclinic.com/2296/",
+      "prices": {
+        "2.5": 12800,
+        "5": 18000,
+        "7.5": 24000,
+        "10": 30000,
+        "12.5": 36000,
+        "15": 42000
+      },
+      "consult": null,
+      "note": "해외 거주자 예약 시스템 필수, 하루 16명. 11/25 기준 12월 마감. 10mg 이상은 사전 상담. 5mg 이상 가격은 비교 사이트가 추정·계산한 값.",
+      "dest": "fukuoka"
+    },
+    {
+      "id": "mbcf",
+      "name": "메디컬 미용 클리닉 후쿠오카",
+      "area": "텐진(다이묘)",
+      "url": "https://www.mbcf.jp/",
+      "prices": {
+        "2.5": 13000
+      },
+      "consult": 0,
+      "note": "공식 LINE으로 「来院希望」 전송. 의사가 필요하다고 보면 혈액검사 3,300엔.",
+      "dest": "fukuoka"
+    },
+    {
+      "id": "nanairo",
+      "name": "나나이로 클리닉",
+      "area": "텐진",
+      "url": "https://nana.clinic/?p=5027",
+      "prices": {
+        "2.5": 15000
+      },
+      "consult": 0,
+      "note": "예약 없이 방문 가능. 10:30–13:30, 15:00–18:00 / 목·일·공휴일 휴진. 10mg 이상은 LINE으로 재고 문의.",
+      "dest": "fukuoka"
+    },
+    {
+      "id": "fontana",
+      "name": "FONTANA CLINIC 텐진",
+      "area": "텐진(이마즈)",
+      "url": "https://fontana-clinic.jp/kr/",
+      "prices": {
+        "2.5": 15800,
+        "5": 25400,
+        "7.5": 40600,
+        "10": 48900,
+        "12.5": 60000,
+        "15": 68300
+      },
+      "consult": 0,
+      "note": "웹 또는 카카오톡(fontanaclinic) 예약. 한국어 직원 매일 상주.",
+      "dest": "fukuoka",
+      "price3m": {
+        "2.5": 46200
+      }
+    },
+    {
+      "id": "cococell",
+      "name": "CoCo셀 메디컬 클리닉",
+      "area": "하카타(나카스카와바타)",
+      "url": "https://cococell-clinic.or.jp/mounjaro-ko/",
+      "prices": {
+        "2.5": 17600,
+        "5": 29700,
+        "7.5": 39600
+      },
+      "consult": 0,
+      "note": "예약 필수(웹·LINE). 재고가 적어 전날까지 예약 권장. 최대 12펜.",
+      "dest": "fukuoka"
+    },
+    {
+      "id": "silk",
+      "dest": "tsushima",
+      "name": "도쿄 실크 클리닉 온라인",
+      "area": "온라인 진료 → 대마도 영업소 수령",
+      "url": "https://silk-hp.pages.dev/mounjaro/ko",
+      "prices": {
+        "2.5": 9980
+      },
+      "price3m": {
+        "2.5": 26940
+      },
+      "consult": 0,
+      "shipping": 1000,
+      "note": "진료~도착 5~7일, 진료·배송 포함(낙도 요금 약 1,000엔 별도). 11/24 기준 온라인 진료 예약 마감, 재개 미정. 미처방 시 진찰료 5,500엔."
+    },
+    {
+      "id": "ub",
+      "dest": "tsushima",
+      "name": "UB 클리닉 온라인",
+      "area": "온라인 진료 → 미쓰시마 영업소 수령",
+      "url": "https://ubclinic-online.netlify.app/ko/",
+      "prices": {},
+      "price3m": {
+        "2.5": 27000
+      },
+      "consult": null,
+      "shipping": 1735,
+      "note": "12/1부터 12펜 27,000엔(이전 24,000엔) + 착불 배송 1,735엔. 수령 7일 전까지 진료. 히타카츠 수령 불가. 4펜 단위 가격은 미공개."
+    },
+    {
+      "id": "kabukuri",
+      "dest": "tsushima",
+      "name": "가부쿠리 클리닉",
+      "area": "전화 진료(한국어) → 대마도 수령",
+      "url": "https://kabukuri-cl.com/g8v0ca/",
+      "prices": {
+        "2.5": 11980
+      },
+      "price3m": {
+        "2.5": 31980
+      },
+      "consult": 0,
+      "shipping": 0,
+      "note": "진료·냉장 배송 포함. 수령 5일 전 20시(일본 시각)까지 진료·결제. ⚠️ 11/30 한국어 페이지에 대마도 배송 전면 중단 공지가 있어 LINE으로 꼭 확인하세요."
+    },
+    {
+      "id": "fontana-tsu",
+      "dest": "tsushima",
+      "name": "FONTANA CLINIC (대마도 배송)",
+      "area": "온라인 진료 → 영업소·호텔 수령",
+      "url": "https://fontana-clinic.jp/kr-tsushima-mounjaro/",
+      "prices": {
+        "2.5": 15800,
+        "5": 25400,
+        "7.5": 40600,
+        "10": 48900,
+        "12.5": 60000,
+        "15": 68300
+      },
+      "price3m": {
+        "2.5": 46200,
+        "5": 72000,
+        "7.5": 116100
+      },
+      "consult": 0,
+      "shipping": 2500,
+      "note": "배송·이중언어 처방전 2,500엔. 약 1주 전 진료 권장. 11/27 기준 12월 한국발 예약은 사실상 마감, 1/18부터 여유."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Weblio ケア — 후쿠오카 마운자로 가격·처방 비교 (가격 11/23~25 확인)",
+      "url": "https://care.weblio.jp/mounjaro-fukuoka-ko/"
+    },
+    {
+      "label": "메디시스 — 후쿠오카 마운자로 가격 (11/11)",
+      "url": "https://medisise.co.kr/mounjaro/japan/fukuoka"
+    },
+    {
+      "label": "닥터나우 — 마운자로 국내 최저가",
+      "url": "https://doctornow.co.kr/non-benefit/비만/마운자로"
+    },
+    {
+      "label": "데일리팜 — GLP-1 의약품 최대 3개월분 반입 허용",
+      "url": "https://dailypharm.com/user/news/344469"
+    },
+    {
+      "label": "정책브리핑 — 자가치료용 의약품 휴대 반입",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148975557"
+    },
+    {
+      "label": "Weblio ケア — 대마도 마운자로 처방·수령 (11/30)",
+      "url": "https://care.weblio.jp/mounjaro-tsushima-ko/"
+    },
+    {
+      "label": "MBC — 마운자로 성지 된 대마도, 12월 배편 마감 (11/25)",
+      "url": "https://imnews.imbc.com/replay/2026/nwdesk/article/6868565_37004.html"
+    },
+    {
+      "label": "make2t — 부산 대마도 배편 가격·유류할증료 (11/3)",
+      "url": "https://www.make2t.kr/2026/11/busan-tsushima-ferry-booking-price-timetable-2026.html"
+    },
+    {
+      "label": "나의여행 — 대마도 배편 3사 시간표·요금 (8/20)",
+      "url": "https://www.natour.co.kr/73/?bmode=view&idx=173260133"
+    },
+    {
+      "label": "Trip.com — 후쿠오카 배 vs 비행기",
+      "url": "https://kr.trip.com/guide/transport/fukuoka-boat-trip.html"
+    }
+  ],
+  "dests": {
+    "fukuoka": "후쿠오카 클리닉에서 대면 진료 후 바로 받습니다.",
+    "tsushima": "대마도에는 처방 병원이 없습니다. 출발 3~7일 전 일본 클리닉과 온라인 진료 → 대마도 야마토 영업소로 냉장 택배 → 당일 수령. 11/25부터 히타카츠 영업소는 신규 접수를 중단해, 이즈하라 쪽 미쓰시마 영업소(이즈하라항에서 차로 약 20분, 08:00–20:00, 보관 3일)만 수령할 수 있습니다."
+  }
+}
