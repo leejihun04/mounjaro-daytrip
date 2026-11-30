@@ -1,7 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { drugYen, japanTotal, domesticTotal, rank } from '../web/calc.js';
+import { drugYen, japanTotal, domesticTotal, rank, liveOptions, fareDates } from '../web/calc.js';
+
+test('실시간 교통편: 경로별 필터, 엔화 환산 후 싼 순', () => {
+  const fares = { bySource: {
+    daea: { route: 'tsu', days: { '2026-12-01': [{ op: 'D', krw: 112000, yen: 3500 }] } },
+    ps: { route: 'tsu', days: { '2026-12-01': [{ op: 'P', krw: 130000, yen: 0 }], '2026-12-02': [{ op: 'P', krw: 1, yen: 0 }] } },
+    kf: { route: 'fuk', days: { '2026-12-03': [{ op: 'K', krw: 1, yen: 0 }] } },
+  } };
+  assert.deepEqual(liveOptions(fares, 'tsu', '2026-12-01', 10).map(o => [o.op, o.total]), [['P', 130000], ['D', 147000]]);
+  assert.deepEqual(liveOptions(fares, 'fuk', '2026-12-01', 10), []);
+  assert.deepEqual(liveOptions(null, 'tsu', '2026-12-01', 10), []);
+  assert.deepEqual(fareDates(fares), ['2026-12-01', '2026-12-02', '2026-12-03']);
+});
 
 const trip = { transport: 150000, misc: 30000 };
 const a = { prices: { '2.5': 10000 }, price3m: { '2.5': 27000 }, consult: 1000 };

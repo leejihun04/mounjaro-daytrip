@@ -20,6 +20,20 @@ export function domesticTotal(pricePerMonth, months, cashbackPct = 0) {
   return Math.round(pricePerMonth * months * (1 - cashbackPct / 100));
 }
 
+// fares.json에서 그 날짜·경로의 교통편을 원화 총액 싼 순으로. 엔화 부가요금은 환율로 환산
+export function liveOptions(fares, route, date, rate) {
+  return Object.values(fares?.bySource ?? {})
+    .filter(s => s.route === route)
+    .flatMap(s => s.days?.[date] ?? [])
+    .map(o => ({ ...o, total: Math.round(o.krw + o.yen * rate) }))
+    .sort((a, b) => a.total - b.total);
+}
+
+// 수집된 날짜 목록 (정렬)
+export function fareDates(fares) {
+  return [...new Set(Object.values(fares?.bySource ?? {}).flatMap(s => Object.keys(s.days ?? {})))].sort();
+}
+
 // 가격 있는 클리닉은 싼 순, 가격 없는 클리닉은 뒤로
 export function rank(clinics, dose, months, rate, trip, domestic) {
   return clinics
