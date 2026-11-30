@@ -275,6 +275,9 @@ def flights(dates):
         return flight_legs(res)
 
     outs, backs = fetch("PUS", "FUK"), fetch("FUK", "PUS")
+    for name, legs in (("PUS→FUK", outs), ("FUK→PUS", backs)):  # 캐시 데이터가 얼마나 있는지 로그로 남김
+        print(f"[flight] {name}: {sum(map(len, legs.values()))}편 / {len(legs)}일 "
+              f"{sorted((d, x['dep'], x['price']) for d, v in legs.items() for x in v)[:6]}", file=sys.stderr)
     days = {}
     for d in dates:
         ok = pairs(outs.get(d, []), backs.get(d, []))

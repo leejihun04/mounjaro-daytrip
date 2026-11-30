@@ -42,6 +42,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          # 다른 실행이 먼저 커밋했을 수 있으니 최신 main 위에 이번 수집 결과를 올린다
+          cp web/data/fares.json "$RUNNER_TEMP/fares.json"
+          git fetch -q origin main && git reset -q --hard origin/main
+          cp "$RUNNER_TEMP/fares.json" web/data/fares.json
           git add web/data/fares.json
           git diff --cached --quiet || (git commit -m "chore(data): 운임 자동 갱신 $(TZ=Asia/Seoul date +%F)" && git push)
 
