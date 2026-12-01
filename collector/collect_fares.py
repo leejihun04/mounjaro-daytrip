@@ -5,6 +5,7 @@ GitHub Actions에서 하루 1회 실행. 표준 라이브러리만 사용.
 - 팬스타(쓰시마링크): panstarcruise.com Next.js server action (action id는 매번 JS 번들에서 찾음)
 - 고려훼리(뉴카멜리아): koreaferry.co.kr 예약 화면 HTML
 - 항공(김해↔후쿠오카): Google Flights 편도 검색 결과 페이지 (직항, 원화)
+- 국내 약값·진료비(2.5mg, 부산): 닥터나우 공개 페이지 마크다운
 수집 실패한 출처는 직전 fares.json 값을 그대로 유지한다.
 """
 import datetime as dt
@@ -297,6 +298,24 @@ def google_flights(dates):
     return days
 
 
+# ---------- 국내 가격 (닥터나우 부산 페이지, 2.5mg) ----------
+
+DN_URL = "https://doctornow.co.kr/non-benefit/%EB%B9%84%EB%A7%8C/%EB%A7%88%EC%9A%B4%EC%9E%90%EB%A1%9C/%EB%B6%80%EC%82%B0"
+
+
+def parse_doctornow(md):
+    """닥터나우 마크다운 → {drug|consult: {min|avg: [4펜, 8펜, 12펜]}, date}. 표 행: | 닥터나우 | 2,900원 | ... |"""
+    out = {"date": (re.search(r"기준: (\d{4}-\d{2}-\d{2})", md) or [None, None])[1]}
+    for key, title in (("consult", "진료비 비교"), ("drug", "약 값 비교")):
+        sec = md[md.index(title):]
+        row = lambda name: [int(x.replace(",", "")) for x in
+                            re.search(r"\| " + name + r" \|([^\n]+)", sec).group(1).replace("원", "").split("|") if x.strip()]
+        out[key] = {"min": row("닥터나우"), "avg": row("부산 평균")}
+        if len(out[key]["min"]) != 3 or len(out[key]["avg"]) != 3:
+            raise ValueError(f"닥터나우 {title} 표 형식 변경")
+    return out
+
+
 # ---------- 실행 ----------
 
 SOURCES = [  # (출처 id, 경로 키, 함수)
@@ -325,7 +344,15 @@ def main():
             if sid in old.get("bySource", {}):
                 by_source[sid] = old["bySource"][sid]
             status[sid] = {**old.get("status", {}).get(sid, {}), "ok": False, "error": str(e)[:200]}
-    out = {"updatedAt": dt.datetime.now(KST).isoformat(timespec="minutes"), "status": status, "bySource": by_source}
+    try:  # 국내 가격(날짜와 무관)도 같은 방식: 실패하면 직전 값 유지
+        domestic = parse_doctornow(request(DN_URL + "/index.md"))
+        status["doctornow"] = {"ok": True, "at": dt.datetime.now(KST).isoformat(timespec="minutes")}
+    except Exception as e:
+        print(f"[doctornow] 실패: {e!r}", file=sys.stderr)
+        domestic = old.get("domestic")
+        status["doctornow"] = {**old.get("status", {}).get("doctornow", {}), "ok": False, "error": str(e)[:200]}
+    out = {"updatedAt": dt.datetime.now(KST).isoformat(timespec="minutes"), "status": status, "bySource": by_source,
+           "domestic": domestic}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print(json.dumps(status, ensure_ascii=False))

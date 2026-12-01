@@ -12,13 +12,27 @@ export function drugYen(clinic, dose, months) {
 export function japanTotal(clinic, dose, months, rate, trip) {
   const yen = drugYen(clinic, dose, months);
   if (yen == null) return null;
-  return Math.round((yen + (clinic.consult ?? 0) + (clinic.shipping ?? 0)) * rate + trip.transport + trip.misc);
+  // 항목별로 반올림해 더해야 화면의 계산 내역 합과 정확히 맞는다
+  return [yen, clinic.consult ?? 0, clinic.shipping ?? 0].reduce((s, y) => s + Math.round(y * rate), 0) + trip.transport + trip.misc;
+}
+
+// 국내 약값·진료비(원). dn: 닥터나우 부산 2.5mg 수집값 {drug|consult: {min|avg: [4,8,12펜]}}
+// 다른 용량은 용량별 공개 가격이 없어 4펜 참고값 × 개월, 진료비는 용량과 무관하니 수집값 사용
+export function domesticCost(price4, dn, dose, months) {
+  const i = months - 1;
+  if (dose === '2.5' && dn) {
+    return { drug: dn.drug.min[i], consult: dn.consult.min[i], drugAvg: dn.drug.avg[i], consultAvg: dn.consult.avg[i], auto: true };
+  }
+  return { drug: price4 * months, consult: dn ? dn.consult.min[i] : 0, auto: false };
 }
 
 // 국내 총액(원). cashbackPct: 동백전+페이스사인 같은 적립률(%)
-export function domesticTotal(pricePerMonth, months, cashbackPct = 0) {
-  return Math.round(pricePerMonth * months * (1 - cashbackPct / 100));
+export function domesticTotal(cost, cashbackPct = 0) {
+  return Math.round((cost.drug + cost.consult) * (1 - cashbackPct / 100));
 }
+
+// 경로의 현지 교통·식비(원), 항목별 반올림
+export const localKrw = (trip, rate) => (trip.local ?? []).reduce((s, x) => s + Math.round(x.yen * rate), 0);
 
 // fares.json에서 그 날짜·경로의 교통편을 원화 총액 싼 순으로. 엔화 부가요금은 환율로 환산
 export function liveOptions(fares, route, date, rate) {

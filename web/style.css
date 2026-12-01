@@ -47,3 +47,11 @@ h2.flush{margin-top:0}
   #form{grid-template-columns:1fr}
   #routes td.muted{display:none}
 }
+
+.bd{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:12px}
+.bd caption{text-align:left;font-weight:700;padding:4px 0 6px}
+.bd th,.bd td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+.bd th{text-align:left;font-weight:500}
+.bd td{text-align:right;white-space:nowrap}
+.bd small{display:block;color:var(--muted);font-weight:400;white-space:normal}
+.bd tr.sum th,.bd tr.sum td{font-weight:700;border-top:2px solid var(--ink)}

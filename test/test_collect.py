@@ -70,5 +70,30 @@ class GoogleFlights(unittest.TestCase):
         self.assertEqual([(l["dep"], l["arr"], l["price"]) for l in c.gf_legs(page)], [("19:30", "20:25", 104000)])
 
 
+class Doctornow(unittest.TestCase):
+    MD = """기준: 2026-12-01 · 닥터나우 등록 가격
+**마운자로 처방 진료비 비교**
+| 구분 | 4펜 처방 | 8펜 처방 | 12펜 처방 |
+|---|---|---|---|
+| 닥터나우 | 2,900원 | 5,000원 | 5,000원 |
+| 부산 평균 | 21,200원 | 41,000원 | 48,630원 |
+**마운자로 약 값 비교**
+| 구분 | 4 펜 처방 | 8 펜 처방 | 12 펜 처방 |
+|---|---|---|---|
+| 닥터나우 | 275,500원 | 552,000원 | 828,000원 |
+| 부산 평균 | 293,720원 | 587,240원 | 872,960원 |
+"""
+
+    def test_parse(self):
+        d = c.parse_doctornow(self.MD)
+        self.assertEqual(d["date"], "2026-12-01")
+        self.assertEqual(d["drug"], {"min": [275500, 552000, 828000], "avg": [293720, 587240, 872960]})
+        self.assertEqual(d["consult"]["avg"], [21200, 41000, 48630])
+
+    def test_format_change_raises(self):
+        with self.assertRaises(Exception):
+            c.parse_doctornow(self.MD.replace("| 부산 평균 | 293,720원 | 587,240원 | 872,960원 |", ""))
+
+
 if __name__ == "__main__":
     unittest.main()

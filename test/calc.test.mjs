@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { drugYen, japanTotal, domesticTotal, rank, liveOptions, fareDates } from '../web/calc.js';
+import { drugYen, japanTotal, domesticCost, domesticTotal, localKrw, rank, liveOptions, fareDates } from '../web/calc.js';
 
 test('실시간 교통편: 경로별 필터, 엔화 환산 후 싼 순', () => {
   const fares = { bySource: {
@@ -40,9 +40,22 @@ test('일본 총액 = (약값+초진료)×환율 + 교통 + 경비', () => {
   assert.equal(japanTotal(a, '5', 1, 8, trip), null);
 });
 
-test('국내 총액에 적립률 반영', () => {
-  assert.equal(domesticTotal(300000, 3), 900000);
-  assert.equal(domesticTotal(300000, 3, 25), 675000);
+test('국내: 2.5mg은 닥터나우 수집값, 다른 용량은 참고값 × 개월 + 수집 진료비', () => {
+  const dn = { drug: { min: [275500, 552000, 828000], avg: [293720, 587240, 872960] },
+               consult: { min: [2900, 5000, 5000], avg: [21200, 41000, 48630] } };
+  const c25 = domesticCost(297000, dn, '2.5', 3);
+  assert.deepEqual([c25.drug, c25.consult, c25.drugAvg, c25.auto], [828000, 5000, 872960, true]);
+  const c5 = domesticCost(360000, dn, '5', 2);
+  assert.deepEqual([c5.drug, c5.consult, c5.auto], [720000, 5000, false]);
+  assert.deepEqual(domesticCost(360000, null, '2.5', 1), { drug: 360000, consult: 0, auto: false });
+  assert.equal(domesticTotal(c25), 833000);
+  assert.equal(domesticTotal(c25, 25), 624750);
+});
+
+test('현지 교통·식비 합계', () => {
+  assert.equal(localKrw({ local: [{ yen: 1000 }, { yen: 1500 }] }, 8.34), 8340 + 12510);
+  assert.equal(localKrw({ local: [{ yen: 1 }, { yen: 1 }] }, 8.4), 16); // 항목별 반올림
+  assert.equal(localKrw({}, 8), 0);
 });
 
 test('싼 순 정렬, 가격 없는 곳은 맨 뒤', () => {

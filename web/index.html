@@ -12,7 +12,7 @@
   <main>
     <header>
       <h1>마운자로 일본 당일치기 계산기</h1>
-      <p class="sub">국내 약국가 vs 부산 출발 후쿠오카·대마도 (항공·배) 경로별 총액. 경로를 누르면 그 경로의 클리닉을 싼 순서로 보여줍니다.</p>
+      <p class="sub">국내 약국가 vs 부산 출발 후쿠오카·대마도 (항공·배) 경로별 총액. 교통비·현지 경비·국내 약값은 자동으로 채워지고, 아래 계산 내역에서 항목별로 확인할 수 있습니다.</p>
     </header>
 
     <form id="form" class="panel">
@@ -32,15 +32,6 @@
       <label>경로
         <select id="origin"></select>
       </label>
-      <label>왕복 교통비(원)
-        <input id="transport" type="number" inputmode="numeric" min="0" step="1000" />
-      </label>
-      <label>현지 교통·식비(원)
-        <input id="misc" type="number" inputmode="numeric" min="0" step="1000" />
-      </label>
-      <label>국내 가격 / 4펜(원)
-        <input id="domestic" type="number" inputmode="numeric" min="0" step="1000" />
-      </label>
       <label class="wide check">
         <input id="cashback" type="checkbox" /> 국내 구매에 부산 25% 적립(동백전 + 페이스사인) 적용
       </label>
@@ -51,6 +42,10 @@
     <section class="panel" aria-live="polite">
       <h2 class="flush">경로별 최저 총액</h2>
       <table id="routes"></table>
+    </section>
+    <section class="panel" aria-live="polite">
+      <h2 class="flush">계산 내역 <small class="muted">(선택한 경로의 최저가 클리닉 기준)</small></h2>
+      <div id="breakdown"></div>
     </section>
     <section id="list" aria-label="클리닉별 총액"></section>
 

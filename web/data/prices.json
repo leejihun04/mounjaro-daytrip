@@ -18,29 +18,60 @@
     "12.5": 675000,
     "15": 675000
   },
-  "domesticNote": "4펜(1개월) 기준 참고가. 2.5mg은 닥터나우 평균가(2026-11-16), 5mg은 닥터나우 2026-09 기준, 7.5·10mg은 공급가 약 52만 원, 12.5·15mg은 표준 단가 67만 5,131원. 실제 결제가는 기관마다 다릅니다.",
+  "domesticNote": "2.5mg은 매일 닥터나우 부산 페이지에서 자동 수집(약값 최저·평균, 진료비 최저·평균). 다른 용량은 닥터나우가 용량별 가격을 공개하지 않아 공급가 기준 참고값(4펜)을 씁니다.",
   "trips": {
     "busan-air": {
       "label": "김해 → 후쿠오카 · 항공 당일",
       "dest": "fukuoka",
       "transport": 150000,
       "note": "후쿠오카 공항↔텐진 지하철 약 10분. 항공 운임은 Google Flights 직항 편도 2장(가는 편+오는 편) 합계이며 잔여석 정보는 없습니다. 아래 링크에서 예약 전 실제 가격을 확인하세요.",
-      "search": "https://flight.naver.com/flights/international/PUS-FUK-{d}/FUK-PUS-{d}?adult=1&fareType=Y"
+      "search": "https://flight.naver.com/flights/international/PUS-FUK-{d}/FUK-PUS-{d}?adult=1&fareType=Y",
+      "local": [
+        {
+          "item": "공항 국제선↔텐진 특급버스 왕복 (편도 500엔)",
+          "yen": 1000
+        },
+        {
+          "item": "식사 1끼",
+          "yen": 1500
+        }
+      ]
     },
     "busan-ferry-fuk": {
       "label": "부산항 → 후쿠오카 · 배(뉴카멜리아)",
       "dest": "fukuoka",
       "transport": 300000,
-      "note": "당일 왕복 불가: 부산 밤 출항 → 다음 날 아침 하카타 → 낮 출항 → 저녁 부산(선내 1박). 퀸비틀은 운항하지 않습니다."
+      "note": "당일 왕복 불가: 부산 밤 출항 → 다음 날 아침 하카타 → 낮 출항 → 저녁 부산(선내 1박). 퀸비틀은 운항하지 않습니다.",
+      "local": [
+        {
+          "item": "하카타항↔텐진 버스 왕복",
+          "yen": 600,
+          "estimate": true
+        },
+        {
+          "item": "식사 2끼 (선내 저녁·하카타 점심)",
+          "yen": 3000
+        }
+      ]
     },
     "busan-ferry-tsu": {
       "label": "부산항 → 대마도 · 배 당일",
       "dest": "tsushima",
       "transport": 150000,
-      "note": "대아고속 씨플라워·팬스타 쓰시마링크 중 그날 가장 싼 당일 왕복(현지 3시간 이상 체류)입니다. 스타라인 노바호는 여행사 판매만 있어 빠져 있습니다."
+      "note": "대아고속 씨플라워·팬스타 쓰시마링크 중 그날 가장 싼 당일 왕복(현지 3시간 이상 체류)입니다. 스타라인 노바호는 여행사 판매만 있어 빠져 있습니다.",
+      "local": [
+        {
+          "item": "이즈하라항↔미쓰시마 야마토 영업소 버스 왕복 (약 20분 거리)",
+          "yen": 1200,
+          "estimate": true
+        },
+        {
+          "item": "식사 1끼",
+          "yen": 1500
+        }
+      ]
     }
   },
-  "misc": 30000,
   "clinics": [
     {
       "id": "slim",
@@ -270,6 +301,18 @@
     {
       "label": "Trip.com — 후쿠오카 배 vs 비행기",
       "url": "https://kr.trip.com/guide/transport/fukuoka-boat-trip.html"
+    },
+    {
+      "label": "닥터나우 — 부산 마운자로 약값·진료비 (매일 자동 수집)",
+      "url": "https://doctornow.co.kr/non-benefit/%EB%B9%84%EB%A7%8C/%EB%A7%88%EC%9A%B4%EC%9E%90%EB%A1%9C/%EB%B6%80%EC%82%B0"
+    },
+    {
+      "label": "trafficnews — 西鉄 福岡空港〜天神 특급버스 500엔 (2026-04 신설)",
+      "url": "https://trafficnews.jp/post/645653"
+    },
+    {
+      "label": "福岡市 — 博多港 국제터미널 교통 안내",
+      "url": "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/access.html"
     }
   ],
   "dests": {
