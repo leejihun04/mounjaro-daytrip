@@ -18,6 +18,17 @@ class Pairs(unittest.TestCase):
         # 12:00 귀국편은 체류 2시간이라 제외, 히타카츠 귀국편은 잔여석 0이라 제외
         self.assertEqual(got, [("08:40", "15:30", 5.5)])
 
+    def test_fukuoka_clinic_window(self):
+        f = lambda dep, arr: leg(dep, arr, "후쿠오카")
+        early, late = f("07:00", "07:55"), f("15:55", "16:55")
+        backs = [f("11:00", "11:55"), f("16:00", "17:00"), f("21:05", "22:05")]
+        got = [(o["arr"], b["dep"]) for o, b, _ in c.pairs([early, late], backs)]
+        # 07:55 도착→11:00 출발: 텐진 도착 10:00(개원), 공항으로 09:00에 떠나야 해서 불가
+        # 16:55 도착→21:05 출발: 텐진 18:10 도착인데 18:00 마감이라 불가
+        self.assertEqual(got, [("07:55", "16:00"), ("07:55", "21:05")])
+        self.assertEqual(c.pickup_text(early, backs[1]), "텐진·하카타 클리닉 10:00–14:00")
+        self.assertIsNone(c.pickup_text(late, backs[2]))
+
 
 class Camellia(unittest.TestCase):
     ROW = '<tr class="plan class-40"><span class="plan-name">{n} <br>x</span><b class="lead">{p}</b>{inp}{sold}</tr>'

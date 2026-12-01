@@ -67,7 +67,7 @@ function render() {
       const t = tripOf(key), best = rowsOf(key)[0];
       return `<tr data-key="${key}" class="${key === sel ? 'sel' : ''}" tabindex="0">
         <th>${esc(data.trips[key].label)}</th>
-        <td class="muted">${t ? `교통 ${won(t.transport)}<br><small>${t.live ? esc(t.live.op) : '참고값'}</small>` : '예약 가능 편 없음'}</td>
+        <td class="muted">${t ? `교통 ${won(t.transport)}<br><small>${t.live ? esc(t.live.op) + (t.live.pickup ? `<br>수령 ${esc(t.live.pickup.replace(/^.* (?=\d)/, ''))}` : '') : '참고값'}</small>` : '예약 가능 편 없음'}</td>
         <td><strong>${best?.total != null ? won(best.total) : t ? '가격 없음' : '-'}</strong></td>
         <td>${best?.total != null ? diff(best.saving) : ''}</td></tr>`;
     }).join('')}`;
@@ -120,7 +120,7 @@ function breakdown({ dose, months, cashback, dCost, domestic, trip, t, best, dat
     ${c.shipping ? yrow('배송비', '대마도 영업소 냉장 배송', c.shipping) : ''}
     ${row('왕복 교통', lv
       ? `${esc(lv.op)} · ${esc(lv.port)} · 가는 편 ${esc(lv.out)} / 오는 편 ${esc(lv.back)}` +
-        (lv.stayH != null ? ` · 현지 ${lv.stayH}시간` : '') + (lv.seats != null ? ` · 잔여 ${lv.seats}석` : '') +
+        (lv.stayH != null ? ` · 현지 ${lv.stayH}시간` : '') + (lv.pickup ? ` · <b>수령 가능 ${esc(lv.pickup)}</b>` : '') + (lv.seats != null ? ` · 잔여 ${lv.seats}석` : '') +
         ` · ${esc(lv.fare)}` + (lv.yen ? ` · 현지 납부 ${yen(lv.yen)} 포함` : '') + ` · ${link(lv.url, '예약')}` +
         (lv.port === '히타카츠' && trip.dest === 'tsushima' ? ' · ⚠️ 히타카츠↔미쓰시마 영업소 차로 약 1시간 30분' : '')
       : '날짜 미정: 참고값', won(t.transport))}

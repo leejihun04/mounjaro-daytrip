@@ -21,7 +21,16 @@ import urllib.request
 
 KST = dt.timezone(dt.timedelta(hours=9))
 DAYS = int(os.environ.get("FARE_DAYS", "45"))
-MIN_STAY_H = 3  # 현지에서 약을 받을 최소 체류 시간
+# 도착지별 수령 일정 기준 (시간). to: 도착 후 수령지까지, back: 수령지를 떠나 출발편까지,
+# need: 수령지에서 필요한 시간, open/close: 수령지 운영 시간
+PICKUP = {
+    "후쿠오카": {"to": 1.25, "back": 2.0, "need": 1.0, "open": "10:00", "close": "18:00",
+             "where": "텐진·하카타 클리닉"},  # 입국심사 45분+버스 30분 / 버스 30분+출발 1.5시간 전 공항
+    "이즈하라": {"to": 0.75, "back": 1.25, "need": 1.5, "open": "08:00", "close": "20:00",
+             "where": "미쓰시마 야마토 영업소"},  # 입국 30분+차 20분 / 차 20분+출항 1시간 전 / 수령 대기줄
+    "히타카츠": {"to": 2.0, "back": 2.5, "need": 1.5, "open": "08:00", "close": "20:00",
+             "where": "미쓰시마 야마토 영업소"},  # 섬 북쪽 항구라 영업소까지 차로 1시간 30분
+}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web", "data", "fares.json")
 UA = "Mozilla/5.0 (compatible; fare-check/1.0)"
 
@@ -55,23 +64,38 @@ def hours(a, b):
     return (bh * 60 + bm - ah * 60 - am) / 60
 
 
+def minutes(hm):
+    h, m = map(int, hm.split(":"))
+    return h * 60 + m
+
+
+def pickup_window(o, b):
+    """수령지에 도착할 수 있는 시각~떠나야 하는 시각 (분). 수령에 필요한 시간이 안 되면 None"""
+    r = PICKUP.get(o["port"])
+    if not r:
+        return None
+    start = max(minutes(o["arr"]) + r["to"] * 60, minutes(r["open"]))
+    end = min(minutes(b["dep"]) - r["back"] * 60, minutes(r["close"]))
+    return (int(start), int(end)) if end - start >= r["need"] * 60 else None
+
+
 def pairs(outs, backs):
-    """같은 항구에서 MIN_STAY_H 이상 머물 수 있는 (가는 편, 오는 편) 조합. 잔여석 0은 제외.
+    """같은 항구로 가고 오면서 그 사이에 실제로 약을 받을 수 있는 (가는 편, 오는 편, 체류시간) 조합. 잔여석 0은 제외.
     각 편: {dep, arr, port, seats, ...}"""
-    res = []
-    for o in outs:
-        for b in backs:
-            if o["seats"] > 0 and b["seats"] > 0 and o["port"] == b["port"]:
-                stay = hours(o["arr"], b["dep"])
-                if stay >= MIN_STAY_H:
-                    res.append((o, b, stay))
-    return res
+    return [(o, b, hours(o["arr"], b["dep"])) for o in outs for b in backs
+            if o["seats"] > 0 and b["seats"] > 0 and o["port"] == b["port"] and pickup_window(o, b)]
 
 
 def option(op, o, b, stay, krw, yen=0, fare="", url=""):
     return {"op": op, "port": o["port"], "out": f'{o["dep"]}→{o["arr"]}', "back": f'{b["dep"]}→{b["arr"]}',
             "stayH": round(stay, 1), "seats": min(o["seats"], b["seats"]), "krw": int(krw), "yen": int(yen),
-            "fare": fare, "url": url}
+            "fare": fare, "url": url, "pickup": pickup_text(o, b)}
+
+
+def pickup_text(o, b):
+    w = pickup_window(o, b)
+    hm = lambda x: f"{x // 60:02d}:{x % 60:02d}"
+    return f'{PICKUP[o["port"]]["where"]} {hm(w[0])}–{hm(w[1])}' if w else None
 
 
 # ---------- 대아고속 ----------
@@ -243,7 +267,9 @@ def camellia(dates):
         krw, yen = camellia_fees(page)
         days[d] = [{"op": "고려훼리 뉴카멜리아", "port": "하카타", "out": f"{d[5:]} 밤 부산 출항", "back": f"{nxt[5:]} 낮 하카타 출항",
                     "stayH": None, "seats": None, "krw": of + rf + krw, "yen": yen, "fare": f"{on} / {rn}",
-                    "url": "https://koreaferry.kr/"}]
+                    "url": "https://koreaferry.kr/",
+                    # 운항 시각은 수집하지 않아 추정: 하카타 아침 입항 → 12시대 출항, 체크인 1시간 전
+                    "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"}]
     return days
 
 
