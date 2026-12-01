@@ -19,9 +19,18 @@ const liveRoutes = new Set(Object.values(fares?.bySource ?? {}).map(s => s.route
 
 $('dose').innerHTML = data.doses.map(d => `<option value="${d}">${d}mg</option>`).join('');
 $('origin').innerHTML = tripKeys.map(k => `<option value="${k}">${data.trips[k].label}</option>`).join('');
-$('date').innerHTML = `<option value="">날짜 미정 (참고 교통비)</option>` +
-  dates.map(d => `<option value="${d}">${dayLabel(d)}</option>`).join('');
-$('date').value = dates[0] ?? '';
+// 선택한 경로로 실제 수령이 가능한 날짜만 고를 수 있게 한다. 실시간 자료가 없는 경로는 참고값(날짜 미정)
+function fillDates() {
+  const key = $('origin').value, prev = $('date').value;
+  const ok = liveRoutes.has(key) ? dates.filter(d => liveOptions(fares, key, d, rate).length) : [];
+  $('date').innerHTML = ok.length
+    ? ok.map(d => `<option value="${d}">${dayLabel(d)} · 교통 ${won(liveOptions(fares, key, d, rate)[0].total)}</option>`).join('')
+    : `<option value="">${liveRoutes.has(key) ? '수령 가능한 날짜 없음' : '날짜 미정 (참고 교통비)'}</option>`;
+  $('date').value = ok.includes(prev) ? prev : (ok[0] ?? '');
+}
+// 첫 화면: 가능한 날짜가 있는 첫 경로
+$('origin').value = tripKeys.find(k => dates.some(d => liveOptions(fares, k, d, rate).length)) ?? tripKeys[0];
+fillDates();
 $('sources').innerHTML = data.sources.map(s => `<li>${link(s.url, s.label)}</li>`).join('');
 
 // 경로·날짜의 왕복 교통: 실시간 최저가 → 없으면 (실시간 경로는 null=편 없음 / 아니면 참고값)
@@ -34,9 +43,10 @@ function transportOf(key, date) {
 
 $('routes').onclick = $('routes').onkeydown = e => {
   const tr = e.target.closest('tr[data-key]');
-  if (tr && (e.type === 'click' || e.key === 'Enter')) { $('origin').value = tr.dataset.key; render(); }
+  if (tr && (e.type === 'click' || e.key === 'Enter')) { $('origin').value = tr.dataset.key; fillDates(); render(); }
 };
-$('form').oninput = render;
+$('origin').onchange = () => { fillDates(); render(); };
+$('form').oninput = e => { if (e.target.id !== 'origin') render(); };
 
 function render() {
   const dose = $('dose').value, months = +$('months').value, sel = $('origin').value, date = $('date').value;
@@ -134,5 +144,5 @@ render();
 // 실시간 환율(ECB 기준, 영업일 갱신). 실패하면 고정값 유지.
 try {
   const r = await (await fetch('https://api.frankfurter.dev/v1/latest?from=JPY&to=KRW')).json();
-  if (r.rates?.KRW > 0) { rate = r.rates.KRW; rateDate = `${r.date} ECB`; render(); }
+  if (r.rates?.KRW > 0) { rate = r.rates.KRW; rateDate = `${r.date} ECB`; fillDates(); render(); }
 } catch { /* 고정 환율로 계속 */ }
