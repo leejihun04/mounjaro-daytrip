@@ -24,7 +24,7 @@
       "label": "김해 → 후쿠오카 · 항공 당일",
       "dest": "fukuoka",
       "transport": 150000,
-      "note": "후쿠오카 공항↔텐진 지하철 약 10분. 항공 운임은 자동 수집이 안 돼 LCC 왕복 최저가 수준 참고값(15만 원)을 씁니다. 아래 링크에서 실제 가격을 확인하고 교통비 칸에 넣으세요.",
+      "note": "후쿠오카 공항↔텐진 지하철 약 10분. 항공 운임은 Google Flights 직항 편도 2장(가는 편+오는 편) 합계이며 잔여석 정보는 없습니다. 아래 링크에서 예약 전 실제 가격을 확인하세요.",
       "search": "https://flight.naver.com/flights/international/PUS-FUK-{d}/FUK-PUS-{d}?adult=1&fareType=Y"
     },
     "busan-ferry-fuk": {

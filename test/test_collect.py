@@ -51,5 +51,24 @@ class Panstar(unittest.TestCase):
         self.assertEqual(c.rsc_data('0:{"a":"$@1"}\n1:{"code":1,"data":[1]}'), {"code": 1, "data": [1]})
 
 
+class GoogleFlights(unittest.TestCase):
+    def label(self, price, air, dep, arr):
+        return (f'<li aria-label="최저가는 {price} 대한민국 원입니다. {air}의 직항 항공편입니다. 수요일, 12월 16 {dep}에 '
+                f'김해국제공항에서 출발하여 수요일, 12월 16 {arr}에 후쿠오카 공항에 도착합니다. 총 비행 시간은 1시간입니다." >')
+
+    def test_legs_parse_ampm_and_dedupe(self):
+        page = (self.label(92987, "이스타항공", "오후 4:00", "오후 5:05") * 2
+                + self.label(149811, "이스타항공", "오전 9:40", "오전 10:55")
+                + self.label(1, "X", "오후 12:30", "오전 12:05") + '<b aria-label="92987 대한민국 원">')
+        self.assertEqual([(l["dep"], l["arr"], l["price"], l["name"]) for l in c.gf_legs(page)],
+                         [("16:00", "17:05", 92987, "이스타항공"), ("09:40", "10:55", 149811, "이스타항공"),
+                          ("12:30", "00:05", 1, "X")])
+
+    def test_return_leg_airport_name_with_space(self):
+        page = ('<li aria-label="최저가는 104000 대한민국 원입니다. 에어부산의 직항 항공편입니다. 수요일, 12월 16 오후 7:30에 '
+                '후쿠오카 공항에서 출발하여 수요일, 12월 16 오후 8:25에 김해국제공항에 도착합니다." >')
+        self.assertEqual([(l["dep"], l["arr"], l["price"]) for l in c.gf_legs(page)], [("19:30", "20:25", 104000)])
+
+
 if __name__ == "__main__":
     unittest.main()

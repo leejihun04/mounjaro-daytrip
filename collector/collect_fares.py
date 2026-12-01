@@ -1,12 +1,14 @@
-"""부산 출발 배편 운임·잔여석 수집 → web/data/fares.json
+"""부산 출발 교통편(배·항공) 운임·잔여석 수집 → web/data/fares.json
 
 GitHub Actions에서 하루 1회 실행. 표준 라이브러리만 사용.
 - 대아고속(씨플라워): daea.com 예약 페이지가 쓰는 JSON API
 - 팬스타(쓰시마링크): panstarcruise.com Next.js server action (action id는 매번 JS 번들에서 찾음)
 - 고려훼리(뉴카멜리아): koreaferry.co.kr 예약 화면 HTML
+- 항공(김해↔후쿠오카): Google Flights 편도 검색 결과 페이지 (직항, 원화)
 수집 실패한 출처는 직전 fares.json 값을 그대로 유지한다.
 """
 import datetime as dt
+import html
 import http.cookiejar
 import json
 import os
@@ -244,12 +246,64 @@ def camellia(dates):
     return days
 
 
+# ---------- 항공 (Google Flights 검색 결과 페이지) ----------
+
+GF_LABEL = re.compile(r"(\d+) 대한민국 원입니다\. (.+?)의 직항 항공편입니다\..*?(오전|오후) (\d+):(\d+)에 [^.]*?에서 출발하여"
+                      r".*?(오전|오후) (\d+):(\d+)에")
+# 모르는 User-Agent는 '지원하지 않는 브라우저' 페이지로 보내므로 일반 크롬 UA로 요청
+GF_HEADERS = {"Accept-Language": "ko-KR,ko;q=0.9", "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+              "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"}
+
+
+def hhmm(ampm, h, m):
+    return f"{int(h) % 12 + (12 if ampm == '오후' else 0):02d}:{m}"
+
+
+def gf_legs(page):
+    """Google Flights 편도 검색 결과 HTML → 직항 편 목록 (편마다 aria-label 문장에 가격·항공사·시각이 있음)"""
+    seen, legs = set(), []
+    for label in re.findall(r'aria-label="([^"]*대한민국 원입니다[^"]*)"', page):
+        m = GF_LABEL.search(html.unescape(label))
+        if m:
+            leg = {"dep": hhmm(*m.group(3, 4, 5)), "arr": hhmm(*m.group(6, 7, 8)), "port": "후쿠오카", "seats": 1,
+                   "price": int(m.group(1)), "name": m.group(2)}
+            key = (leg["dep"], leg["name"], leg["price"])
+            if key not in seen:
+                seen.add(key)
+                legs.append(leg)
+    return legs
+
+
+def gf_url(a, b, d, back=None):
+    q = f"Flights to {b} from {a} on {d}" + (f" through {back}" if back else " oneway nonstop")
+    return "https://www.google.com/travel/flights?" + urllib.parse.urlencode({"q": q, "curr": "KRW", "hl": "ko", "gl": "kr"})
+
+
+def google_flights(dates):
+    days, empty = {}, 0
+    for d in dates:
+        outs = gf_legs(request(gf_url("PUS", "FUK", d), headers=GF_HEADERS))
+        backs = gf_legs(request(gf_url("FUK", "PUS", d), headers=GF_HEADERS))
+        empty += not outs
+        ok = pairs(outs, backs)
+        if ok:
+            o, b, stay = min(ok, key=lambda t: (t[0]["price"] + t[1]["price"], -t[2]))
+            opt = option(f'{o["name"]} / {b["name"]}', o, b, stay, o["price"] + b["price"], 0, "편도 2장 합계",
+                         gf_url("PUS", "FUK", d, d))
+            opt["seats"] = None  # 검색 결과에 잔여석 정보 없음
+            days[d] = [opt]
+    if empty == len(dates):  # 한 날짜도 결과가 없으면 페이지 구조가 바뀐 것으로 보고 직전 값 유지
+        raise RuntimeError("Google Flights 결과를 하나도 읽지 못함 (페이지 구조 변경?)")
+    return days
+
+
 # ---------- 실행 ----------
 
 SOURCES = [  # (출처 id, 경로 키, 함수)
     ("daea", "busan-ferry-tsu", daea),
     ("panstar", "busan-ferry-tsu", panstar),
     ("camellia", "busan-ferry-fuk", camellia),
+    ("google", "busan-air", google_flights),
 ]
 
 
