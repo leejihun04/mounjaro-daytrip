@@ -1,20 +1,25 @@
 {
- "updatedAt": "2026-12-01T18:28+09:00",
+ "updatedAt": "2026-12-01T19:53+09:00",
  "status": {
   "daea": {
    "ok": true,
-   "at": "2026-12-01T18:21+09:00",
+   "at": "2026-12-01T19:47+09:00",
    "days": 17
   },
   "panstar": {
    "ok": true,
-   "at": "2026-12-01T18:22+09:00",
+   "at": "2026-12-01T19:47+09:00",
    "days": 3
   },
   "camellia": {
    "ok": true,
-   "at": "2026-12-01T18:27+09:00",
+   "at": "2026-12-01T19:52+09:00",
    "days": 14
+  },
+  "google": {
+   "ok": true,
+   "at": "2026-12-01T19:53+09:00",
+   "days": 30
   }
  },
  "bySource": {
@@ -252,7 +257,7 @@
       "out": "09:40→11:10",
       "back": "15:40→17:10",
       "stayH": 4.5,
-      "seats": 20,
+      "seats": 19,
       "krw": 102000,
       "yen": 3500,
       "fare": "특가승선권",
@@ -473,9 +478,9 @@
       "back": "01-13 낮 하카타 출항",
       "stayH": null,
       "seats": null,
-      "krw": 171000,
+      "krw": 181000,
       "yen": 4900,
-      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅰ)",
+      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅱ)",
       "url": "https://koreaferry.kr/"
      }
     ],
@@ -505,6 +510,431 @@
       "yen": 4900,
       "fare": "2등 일반실 (20%할인) / 2등 일반실 (실속 할인Ⅲ)",
       "url": "https://koreaferry.kr/"
+     }
+    ]
+   }
+  },
+  "google": {
+   "route": "busan-air",
+   "days": {
+    "2026-12-02": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 381389,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-02+through+2026-12-02&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-03": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 404391,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-03+through+2026-12-03&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-04": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 497561,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-04+through+2026-12-04&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-05": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:55→13:00",
+      "stayH": 4.0,
+      "seats": null,
+      "krw": 441882,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-05+through+2026-12-05&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-06": [
+     {
+      "op": "에어부산 / 진에어",
+      "port": "후쿠오카",
+      "out": "14:00→15:00",
+      "back": "21:05→22:05",
+      "stayH": 6.1,
+      "seats": null,
+      "krw": 379905,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-06+through+2026-12-06&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-07": [
+     {
+      "op": "에어부산 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:30→08:30",
+      "back": "11:55→13:00",
+      "stayH": 3.4,
+      "seats": null,
+      "krw": 418282,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-07+through+2026-12-07&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-08": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 370389,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-08+through+2026-12-08&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-10": [
+     {
+      "op": "에어부산 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:30→08:30",
+      "back": "11:55→13:00",
+      "stayH": 3.4,
+      "seats": null,
+      "krw": 388375,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-10+through+2026-12-10&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-11": [
+     {
+      "op": "제주항공 / 진에어",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "10:55→12:05",
+      "stayH": 3.0,
+      "seats": null,
+      "krw": 382617,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-11+through+2026-12-11&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-13": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 449391,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-13+through+2026-12-13&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-14": [
+     {
+      "op": "에어부산 / 진에어",
+      "port": "후쿠오카",
+      "out": "14:00→15:00",
+      "back": "21:05→22:05",
+      "stayH": 6.1,
+      "seats": null,
+      "krw": 434868,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-14+through+2026-12-14&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-15": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 378691,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-15+through+2026-12-15&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-17": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 343784,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-17+through+2026-12-17&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-20": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 500866,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-20+through+2026-12-20&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-21": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 382691,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-21+through+2026-12-21&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-22": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 325691,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-22+through+2026-12-22&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-24": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:55→13:00",
+      "stayH": 4.0,
+      "seats": null,
+      "krw": 394277,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-24+through+2026-12-24&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-25": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 497561,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-25+through+2026-12-25&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-26": [
+     {
+      "op": "에어부산 / 진에어",
+      "port": "후쿠오카",
+      "out": "07:30→08:30",
+      "back": "17:05→18:05",
+      "stayH": 8.6,
+      "seats": null,
+      "krw": 484534,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-26+through+2026-12-26&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-27": [
+     {
+      "op": "에어부산 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:30→08:30",
+      "back": "11:55→13:00",
+      "stayH": 3.4,
+      "seats": null,
+      "krw": 484423,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-27+through+2026-12-27&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-28": [
+     {
+      "op": "제주항공 / 진에어",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "10:55→12:05",
+      "stayH": 3.0,
+      "seats": null,
+      "krw": 453134,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-28+through+2026-12-28&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-29": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 418622,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-29+through+2026-12-29&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-30": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "20:00→21:00",
+      "stayH": 12.1,
+      "seats": null,
+      "krw": 470622,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-30+through+2026-12-30&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-31": [
+     {
+      "op": "에어부산 / 제주항공",
+      "port": "후쿠오카",
+      "out": "07:30→08:30",
+      "back": "15:10→16:00",
+      "stayH": 6.7,
+      "seats": null,
+      "krw": 512606,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-31+through+2026-12-31&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-01": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "13:10→14:10",
+      "back": "19:55→21:00",
+      "stayH": 5.8,
+      "seats": null,
+      "krw": 490089,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-01+through+2027-01-01&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-02": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 446826,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-02+through+2027-01-02&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-04": [
+     {
+      "op": "진에어 / 에어부산",
+      "port": "후쿠오카",
+      "out": "15:00→15:55",
+      "back": "19:55→21:00",
+      "stayH": 4.0,
+      "seats": null,
+      "krw": 423682,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-04+through+2027-01-04&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-07": [
+     {
+      "op": "에어부산 / 에어부산",
+      "port": "후쿠오카",
+      "out": "14:00→15:00",
+      "back": "19:55→21:00",
+      "stayH": 4.9,
+      "seats": null,
+      "krw": 317712,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-07+through+2027-01-07&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-11": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:55→13:00",
+      "stayH": 4.0,
+      "seats": null,
+      "krw": 407126,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-11+through+2027-01-11&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-15": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 399296,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-15+through+2027-01-15&curr=KRW&hl=ko&gl=kr"
      }
     ]
    }
