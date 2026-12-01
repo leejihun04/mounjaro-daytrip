@@ -1,10 +1,9 @@
-"""부산 출발 교통편(배·항공) 운임·잔여석 수집 → web/data/fares.json
+"""부산 출발 배편 운임·잔여석 수집 → web/data/fares.json
 
 GitHub Actions에서 하루 1회 실행. 표준 라이브러리만 사용.
 - 대아고속(씨플라워): daea.com 예약 페이지가 쓰는 JSON API
 - 팬스타(쓰시마링크): panstarcruise.com Next.js server action (action id는 매번 JS 번들에서 찾음)
 - 고려훼리(뉴카멜리아): koreaferry.co.kr 예약 화면 HTML
-- 항공(김해↔후쿠오카): Travelpayouts Data API (TRAVELPAYOUTS_TOKEN 없으면 건너뜀)
 수집 실패한 출처는 직전 fares.json 값을 그대로 유지한다.
 """
 import datetime as dt
@@ -245,54 +244,12 @@ def camellia(dates):
     return days
 
 
-# ---------- 항공 (Travelpayouts) ----------
-
-def flight_option(data, d):
-    """Travelpayouts 왕복(같은 날 출발·귀국) 결과 → 현지 MIN_STAY_H 이상 머무는 가장 싼 option. 없으면 None"""
-    best = None
-    for x in data:
-        dep, ret = dt.datetime.fromisoformat(x["departure_at"]), dt.datetime.fromisoformat(x["return_at"])
-        arr = dep + dt.timedelta(minutes=int(x.get("duration_to") or 60))
-        back_arr = ret + dt.timedelta(minutes=int(x.get("duration_back") or 60))
-        stay = (ret - arr).total_seconds() / 3600
-        if dep.date().isoformat() != d or ret.date().isoformat() != d or stay < MIN_STAY_H:
-            continue
-        o = {"dep": dep.strftime("%H:%M"), "arr": arr.strftime("%H:%M"), "port": "후쿠오카", "seats": 1}
-        b = {"dep": ret.strftime("%H:%M"), "arr": back_arr.strftime("%H:%M"), "port": "후쿠오카", "seats": 1}
-        link = x.get("link") or ""
-        opt = option(f'항공 {x.get("airline", "")}{x.get("flight_number", "")}', o, b, stay, int(x["price"]), 0,
-                     "검색 캐시 최저가", "https://www.aviasales.com" + link if link.startswith("/") else "https://www.aviasales.com/")
-        opt["seats"] = None  # 캐시 데이터라 잔여석 정보 없음
-        if best is None or opt["krw"] < best["krw"]:
-            best = opt
-    return best
-
-
-def flights(dates):
-    token = os.environ.get("TRAVELPAYOUTS_TOKEN")
-    if not token:
-        raise RuntimeError("TRAVELPAYOUTS_TOKEN 없음")
-    days, found = {}, 0
-    for d in dates:
-        q = urllib.parse.urlencode({"origin": "PUS", "destination": "FUK", "departure_at": d, "return_at": d,
-                                    "one_way": "false", "direct": "true", "currency": "krw", "sorting": "price",
-                                    "limit": 100, "token": token})
-        data = json.loads(request("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?" + q)).get("data") or []
-        found += len(data)
-        opt = flight_option(data, d)
-        if opt:
-            days[d] = [opt]
-    print(f"[flight] 당일 왕복 캐시 {found}건, 체류 {MIN_STAY_H}시간 이상 {len(days)}일", file=sys.stderr)
-    return days
-
-
 # ---------- 실행 ----------
 
 SOURCES = [  # (출처 id, 경로 키, 함수)
     ("daea", "busan-ferry-tsu", daea),
     ("panstar", "busan-ferry-tsu", panstar),
     ("camellia", "busan-ferry-fuk", camellia),
-    ("flight", "busan-air", flights),
 ]
 
 

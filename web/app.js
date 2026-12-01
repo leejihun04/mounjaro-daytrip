@@ -64,6 +64,8 @@ function render() {
   $('tripNote').innerHTML = [
     esc(data.trips[sel].note),
     esc(data.dests[data.trips[sel].dest]),
+    ...(date && data.trips[sel].search
+      ? [`<a href="${esc(data.trips[sel].search.replaceAll('{d}', date.replaceAll('-', '')))}" target="_blank" rel="noopener">네이버 항공권에서 ${dayLabel(date)} 당일 왕복 보기</a>`] : []),
     ...live.map(o => `<b>${esc(o.op)}</b> · ${esc(o.port)} · 가는 편 ${esc(o.out)} / 오는 편 ${esc(o.back)}` +
       (o.stayH != null ? ` · 현지 ${o.stayH}시간` : '') + (o.seats != null ? ` · 잔여 ${o.seats}석` : '') +
       ` · ${esc(o.fare)} · <b>${won(o.total)}</b>` + (o.yen ? ` (¥${o.yen.toLocaleString()} 현지 납부 포함)` : '') +

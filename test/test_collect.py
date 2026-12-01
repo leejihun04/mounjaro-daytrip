@@ -51,18 +51,5 @@ class Panstar(unittest.TestCase):
         self.assertEqual(c.rsc_data('0:{"a":"$@1"}\n1:{"code":1,"data":[1]}'), {"code": 1, "data": [1]})
 
 
-class Flights(unittest.TestCase):
-    def test_same_day_round_trip_with_stay(self):
-        rt = lambda dep, ret, price: {"departure_at": f"2026-12-05T{dep}:00+09:00", "return_at": f"2026-12-05T{ret}:00+09:00",
-                                      "duration_to": 55, "duration_back": 55, "price": price, "airline": "BX", "flight_number": "1", "link": "/s"}
-        data = [rt("08:00", "10:30", 90000),   # 체류 1.6시간 → 제외
-                rt("08:00", "17:00", 150000),
-                rt("09:00", "18:00", 120000),
-                {**rt("08:00", "17:00", 50000), "return_at": "2026-12-06T17:00:00+09:00"}]  # 다음 날 귀국 → 제외
-        o = c.flight_option(data, "2026-12-05")
-        self.assertEqual((o["krw"], o["out"], o["back"], o["stayH"]), (120000, "09:00→09:55", "18:00→18:55", 8.1))
-        self.assertIsNone(c.flight_option([], "2026-12-05"))
-
-
 if __name__ == "__main__":
     unittest.main()

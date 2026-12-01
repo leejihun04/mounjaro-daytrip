@@ -33,8 +33,6 @@ jobs:
 
       - name: 교통편 운임 수집
         if: github.event_name != 'push'
-        env:
-          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
         run: python collector/collect_fares.py
 
       - name: fares.json 커밋
