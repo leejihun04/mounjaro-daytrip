@@ -1,28 +1,29 @@
 {
- "updatedAt": "2026-12-01T19:53+09:00",
+ "updatedAt": "2026-12-01T20:55+09:00",
  "status": {
   "daea": {
    "ok": true,
-   "at": "2026-12-01T19:47+09:00",
+   "at": "2026-12-01T20:48+09:00",
    "days": 17
   },
   "panstar": {
    "ok": true,
-   "at": "2026-12-01T19:47+09:00",
+   "at": "2026-12-01T20:49+09:00",
    "days": 3
   },
   "camellia": {
    "ok": true,
-   "at": "2026-12-01T19:52+09:00",
+   "at": "2026-12-01T20:54+09:00",
    "days": 14
   },
   "google": {
    "ok": true,
-   "at": "2026-12-01T19:53+09:00",
-   "days": 30
+   "at": "2026-12-01T20:55+09:00",
+   "days": 31
   },
   "doctornow": {
-   "ok": true
+   "ok": true,
+   "at": "2026-12-01T20:55+09:00"
   }
  },
  "bySource": {
@@ -92,7 +93,7 @@
       "out": "09:20→11:50",
       "back": "15:00→17:30",
       "stayH": 3.2,
-      "seats": 15,
+      "seats": 14,
       "krw": 182000,
       "yen": 3500,
       "fare": "실속승선권",
@@ -162,7 +163,7 @@
       "out": "09:40→11:10",
       "back": "16:20→17:50",
       "stayH": 5.2,
-      "seats": 13,
+      "seats": 12,
       "krw": 102000,
       "yen": 3500,
       "fare": "착한승선권69",
@@ -383,9 +384,9 @@
       "back": "01-06 낮 하카타 출항",
       "stayH": null,
       "seats": null,
-      "krw": 171000,
+      "krw": 316000,
       "yen": 4900,
-      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅰ)",
+      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅰ)",
       "url": "https://koreaferry.kr/"
      }
     ],
@@ -520,20 +521,6 @@
   "google": {
    "route": "busan-air",
    "days": {
-    "2026-12-02": [
-     {
-      "op": "제주항공 / Trinity Airways",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "11:00→11:55",
-      "stayH": 3.1,
-      "seats": null,
-      "krw": 381389,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-02+through+2026-12-02&curr=KRW&hl=ko&gl=kr"
-     }
-    ],
     "2026-12-03": [
      {
       "op": "제주항공 / Trinity Airways",
@@ -542,7 +529,7 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 404391,
+      "krw": 404388,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-03+through+2026-12-03&curr=KRW&hl=ko&gl=kr"
@@ -556,7 +543,7 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 497561,
+      "krw": 497558,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-04+through+2026-12-04&curr=KRW&hl=ko&gl=kr"
@@ -570,66 +557,10 @@
       "back": "11:55→13:00",
       "stayH": 4.0,
       "seats": null,
-      "krw": 441882,
+      "krw": 441879,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-05+through+2026-12-05&curr=KRW&hl=ko&gl=kr"
-     }
-    ],
-    "2026-12-06": [
-     {
-      "op": "에어부산 / 진에어",
-      "port": "후쿠오카",
-      "out": "14:00→15:00",
-      "back": "21:05→22:05",
-      "stayH": 6.1,
-      "seats": null,
-      "krw": 379905,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-06+through+2026-12-06&curr=KRW&hl=ko&gl=kr"
-     }
-    ],
-    "2026-12-07": [
-     {
-      "op": "에어부산 / 에어부산",
-      "port": "후쿠오카",
-      "out": "07:30→08:30",
-      "back": "11:55→13:00",
-      "stayH": 3.4,
-      "seats": null,
-      "krw": 418282,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-07+through+2026-12-07&curr=KRW&hl=ko&gl=kr"
-     }
-    ],
-    "2026-12-08": [
-     {
-      "op": "제주항공 / Trinity Airways",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "11:00→11:55",
-      "stayH": 3.1,
-      "seats": null,
-      "krw": 370389,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-08+through+2026-12-08&curr=KRW&hl=ko&gl=kr"
-     }
-    ],
-    "2026-12-10": [
-     {
-      "op": "에어부산 / 에어부산",
-      "port": "후쿠오카",
-      "out": "07:30→08:30",
-      "back": "11:55→13:00",
-      "stayH": 3.4,
-      "seats": null,
-      "krw": 388375,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-10+through+2026-12-10&curr=KRW&hl=ko&gl=kr"
      }
     ],
     "2026-12-11": [
@@ -640,7 +571,7 @@
       "back": "10:55→12:05",
       "stayH": 3.0,
       "seats": null,
-      "krw": 382617,
+      "krw": 382614,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-11+through+2026-12-11&curr=KRW&hl=ko&gl=kr"
@@ -654,7 +585,7 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 449391,
+      "krw": 458520,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-13+through+2026-12-13&curr=KRW&hl=ko&gl=kr"
@@ -668,13 +599,13 @@
       "back": "21:05→22:05",
       "stayH": 6.1,
       "seats": null,
-      "krw": 434868,
+      "krw": 444827,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-14+through+2026-12-14&curr=KRW&hl=ko&gl=kr"
      }
     ],
-    "2026-12-15": [
+    "2026-12-16": [
      {
       "op": "제주항공 / Trinity Airways",
       "port": "후쿠오카",
@@ -682,13 +613,27 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 378691,
+      "krw": 345479,
       "yen": 0,
       "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-15+through+2026-12-15&curr=KRW&hl=ko&gl=kr"
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-16+through+2026-12-16&curr=KRW&hl=ko&gl=kr"
      }
     ],
-    "2026-12-17": [
+    "2026-12-18": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:55→13:00",
+      "stayH": 4.0,
+      "seats": null,
+      "krw": 452725,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-18+through+2026-12-18&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-19": [
      {
       "op": "제주항공 / Trinity Airways",
       "port": "후쿠오카",
@@ -696,10 +641,10 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 343784,
+      "krw": 480123,
       "yen": 0,
       "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-17+through+2026-12-17&curr=KRW&hl=ko&gl=kr"
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-19+through+2026-12-19&curr=KRW&hl=ko&gl=kr"
      }
     ],
     "2026-12-20": [
@@ -710,7 +655,7 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 500866,
+      "krw": 500862,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-20+through+2026-12-20&curr=KRW&hl=ko&gl=kr"
@@ -724,7 +669,7 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 382691,
+      "krw": 382688,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-21+through+2026-12-21&curr=KRW&hl=ko&gl=kr"
@@ -738,10 +683,24 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 325691,
+      "krw": 316688,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-22+through+2026-12-22&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2026-12-23": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 300084,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-23+through+2026-12-23&curr=KRW&hl=ko&gl=kr"
      }
     ],
     "2026-12-24": [
@@ -752,52 +711,10 @@
       "back": "11:55→13:00",
       "stayH": 4.0,
       "seats": null,
-      "krw": 394277,
+      "krw": 394274,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-24+through+2026-12-24&curr=KRW&hl=ko&gl=kr"
-     }
-    ],
-    "2026-12-25": [
-     {
-      "op": "제주항공 / Trinity Airways",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "11:00→11:55",
-      "stayH": 3.1,
-      "seats": null,
-      "krw": 497561,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-25+through+2026-12-25&curr=KRW&hl=ko&gl=kr"
-     }
-    ],
-    "2026-12-26": [
-     {
-      "op": "에어부산 / 진에어",
-      "port": "후쿠오카",
-      "out": "07:30→08:30",
-      "back": "17:05→18:05",
-      "stayH": 8.6,
-      "seats": null,
-      "krw": 484534,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-26+through+2026-12-26&curr=KRW&hl=ko&gl=kr"
-     }
-    ],
-    "2026-12-27": [
-     {
-      "op": "에어부산 / 에어부산",
-      "port": "후쿠오카",
-      "out": "07:30→08:30",
-      "back": "11:55→13:00",
-      "stayH": 3.4,
-      "seats": null,
-      "krw": 484423,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-27+through+2026-12-27&curr=KRW&hl=ko&gl=kr"
      }
     ],
     "2026-12-28": [
@@ -808,7 +725,7 @@
       "back": "10:55→12:05",
       "stayH": 3.0,
       "seats": null,
-      "krw": 453134,
+      "krw": 453129,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-28+through+2026-12-28&curr=KRW&hl=ko&gl=kr"
@@ -822,7 +739,7 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 418622,
+      "krw": 418618,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-29+through+2026-12-29&curr=KRW&hl=ko&gl=kr"
@@ -830,13 +747,13 @@
     ],
     "2026-12-30": [
      {
-      "op": "제주항공 / Trinity Airways",
+      "op": "제주항공 / 제주항공",
       "port": "후쿠오카",
       "out": "07:00→07:55",
-      "back": "20:00→21:00",
-      "stayH": 12.1,
+      "back": "15:10→16:00",
+      "stayH": 7.2,
       "seats": null,
-      "krw": 470622,
+      "krw": 488883,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-30+through+2026-12-30&curr=KRW&hl=ko&gl=kr"
@@ -850,24 +767,10 @@
       "back": "15:10→16:00",
       "stayH": 6.7,
       "seats": null,
-      "krw": 512606,
+      "krw": 512602,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-31+through+2026-12-31&curr=KRW&hl=ko&gl=kr"
-     }
-    ],
-    "2027-01-01": [
-     {
-      "op": "제주항공 / 에어부산",
-      "port": "후쿠오카",
-      "out": "13:10→14:10",
-      "back": "19:55→21:00",
-      "stayH": 5.8,
-      "seats": null,
-      "krw": 490089,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-01+through+2027-01-01&curr=KRW&hl=ko&gl=kr"
      }
     ],
     "2027-01-02": [
@@ -878,10 +781,24 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 446826,
+      "krw": 446823,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-02+through+2027-01-02&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-03": [
+     {
+      "op": "제주항공 / 진에어",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 532129,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-03+through+2027-01-03&curr=KRW&hl=ko&gl=kr"
      }
     ],
     "2027-01-04": [
@@ -892,10 +809,38 @@
       "back": "19:55→21:00",
       "stayH": 4.0,
       "seats": null,
-      "krw": 423682,
+      "krw": 423679,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-04+through+2027-01-04&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-05": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:55→13:00",
+      "stayH": 4.0,
+      "seats": null,
+      "krw": 317856,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-05+through+2027-01-05&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-06": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:55→13:00",
+      "stayH": 4.0,
+      "seats": null,
+      "krw": 327656,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-06+through+2027-01-06&curr=KRW&hl=ko&gl=kr"
      }
     ],
     "2027-01-07": [
@@ -906,10 +851,52 @@
       "back": "19:55→21:00",
       "stayH": 4.9,
       "seats": null,
-      "krw": 317712,
+      "krw": 317709,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-07+through+2027-01-07&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-08": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:55→13:00",
+      "stayH": 4.0,
+      "seats": null,
+      "krw": 406972,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-08+through+2027-01-08&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-09": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:55→13:00",
+      "stayH": 4.0,
+      "seats": null,
+      "krw": 452576,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-09+through+2027-01-09&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-10": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "13:10→14:10",
+      "back": "20:00→21:00",
+      "stayH": 5.8,
+      "seats": null,
+      "krw": 451618,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-10+through+2027-01-10&curr=KRW&hl=ko&gl=kr"
      }
     ],
     "2027-01-11": [
@@ -920,10 +907,38 @@
       "back": "11:55→13:00",
       "stayH": 4.0,
       "seats": null,
-      "krw": 407126,
+      "krw": 407123,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-11+through+2027-01-11&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-12": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 366990,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-12+through+2027-01-12&curr=KRW&hl=ko&gl=kr"
+     }
+    ],
+    "2027-01-14": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "11:00→11:55",
+      "stayH": 3.1,
+      "seats": null,
+      "krw": 378688,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-14+through+2027-01-14&curr=KRW&hl=ko&gl=kr"
      }
     ],
     "2027-01-15": [
@@ -934,7 +949,7 @@
       "back": "11:00→11:55",
       "stayH": 3.1,
       "seats": null,
-      "krw": 399296,
+      "krw": 399293,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-15+through+2027-01-15&curr=KRW&hl=ko&gl=kr"
