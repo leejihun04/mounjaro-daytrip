@@ -1,43 +1,43 @@
 {
- "updatedAt": "2026-12-01T21:56+09:00",
+ "updatedAt": "2026-12-03T01:08+09:00",
  "status": {
   "daea": {
    "ok": true,
-   "at": "2026-12-01T21:49+09:00",
+   "at": "2026-12-03T01:01+09:00",
    "days": 1
   },
   "panstar": {
    "ok": true,
-   "at": "2026-12-01T21:50+09:00",
-   "days": 2
+   "at": "2026-12-03T01:02+09:00",
+   "days": 1
   },
   "camellia": {
    "ok": true,
-   "at": "2026-12-01T21:54+09:00",
-   "days": 14
+   "at": "2026-12-03T01:07+09:00",
+   "days": 17
   },
   "google": {
    "ok": true,
-   "at": "2026-12-01T21:56+09:00",
-   "days": 8
+   "at": "2026-12-03T01:08+09:00",
+   "days": 20
   },
   "doctornow": {
    "ok": true,
-   "at": "2026-12-01T21:56+09:00"
+   "at": "2026-12-03T01:08+09:00"
   }
  },
  "bySource": {
   "daea": {
    "route": "busan-ferry-tsu",
    "days": {
-    "2026-12-05": [
+    "2026-12-12": [
      {
       "op": "대아고속 씨플라워",
       "port": "히타카츠",
       "out": "07:50→09:20",
       "back": "15:40→17:10",
       "stayH": 6.3,
-      "seats": 10,
+      "seats": 13,
       "krw": 162000,
       "yen": 3500,
       "fare": "실속승선권",
@@ -50,21 +50,6 @@
   "panstar": {
    "route": "busan-ferry-tsu",
    "days": {
-    "2026-12-02": [
-     {
-      "op": "팬스타 쓰시마링크",
-      "port": "이즈하라",
-      "out": "08:40→11:20",
-      "back": "15:30→17:50",
-      "stayH": 4.2,
-      "seats": 40,
-      "krw": 306300,
-      "yen": 0,
-      "fare": "일반/일반",
-      "url": "https://www.panstarcruise.com/",
-      "pickup": "미쓰시마 야마토 영업소 12:05–14:15"
-     }
-    ],
     "2027-01-04": [
      {
       "op": "팬스타 쓰시마링크",
@@ -72,8 +57,8 @@
       "out": "08:40→11:20",
       "back": "15:30→17:50",
       "stayH": 4.2,
-      "seats": 65,
-      "krw": 306300,
+      "seats": 67,
+      "krw": 305700,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -93,9 +78,24 @@
       "back": "12-22 낮 하카타 출항",
       "stayH": null,
       "seats": null,
-      "krw": 151000,
+      "krw": 161000,
       "yen": 4900,
-      "fare": "2등 일반실 (실속 할인Ⅰ) / 2등 일반실 (50% 할인)",
+      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (50% 할인)",
+      "url": "https://koreaferry.kr/",
+      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+     }
+    ],
+    "2026-12-25": [
+     {
+      "op": "고려훼리 뉴카멜리아",
+      "port": "하카타",
+      "out": "12-25 밤 부산 출항",
+      "back": "12-26 낮 하카타 출항",
+      "stayH": null,
+      "seats": null,
+      "krw": 249000,
+      "yen": 4900,
+      "fare": "2등 일반실 (일반할인) / 2등 일반실 (일반할인)",
       "url": "https://koreaferry.kr/",
       "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
      }
@@ -138,9 +138,9 @@
       "back": "01-05 낮 하카타 출항",
       "stayH": null,
       "seats": null,
-      "krw": 171000,
+      "krw": 316000,
       "yen": 4900,
-      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅰ)",
+      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅰ)",
       "url": "https://koreaferry.kr/",
       "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
      }
@@ -153,9 +153,9 @@
       "back": "01-06 낮 하카타 출항",
       "stayH": null,
       "seats": null,
-      "krw": 316000,
+      "krw": 171000,
       "yen": 4900,
-      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅰ)",
+      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅰ)",
       "url": "https://koreaferry.kr/",
       "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
      }
@@ -243,9 +243,9 @@
       "back": "01-12 낮 하카타 출항",
       "stayH": null,
       "seats": null,
-      "krw": 181000,
+      "krw": 326000,
       "yen": 4900,
-      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅱ)",
+      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅱ)",
       "url": "https://koreaferry.kr/",
       "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
      }
@@ -273,9 +273,9 @@
       "back": "01-14 낮 하카타 출항",
       "stayH": null,
       "seats": null,
-      "krw": 326000,
+      "krw": 181000,
       "yen": 4900,
-      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅱ)",
+      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅱ)",
       "url": "https://koreaferry.kr/",
       "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
      }
@@ -294,55 +294,145 @@
       "url": "https://koreaferry.kr/",
       "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
      }
+    ],
+    "2027-01-16": [
+     {
+      "op": "고려훼리 뉴카멜리아",
+      "port": "하카타",
+      "out": "01-16 밤 부산 출항",
+      "back": "01-17 낮 하카타 출항",
+      "stayH": null,
+      "seats": null,
+      "krw": 211000,
+      "yen": 4900,
+      "fare": "2등 일반실 (실속 할인Ⅲ) / 2등 일반실 (20%할인)",
+      "url": "https://koreaferry.kr/",
+      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+     }
+    ],
+    "2027-01-17": [
+     {
+      "op": "고려훼리 뉴카멜리아",
+      "port": "하카타",
+      "out": "01-17 밤 부산 출항",
+      "back": "01-18 낮 하카타 출항",
+      "stayH": null,
+      "seats": null,
+      "krw": 201000,
+      "yen": 4900,
+      "fare": "2등 일반실 (실속 할인Ⅲ) / 2등 일반실 (실속 할인Ⅲ)",
+      "url": "https://koreaferry.kr/",
+      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+     }
     ]
    }
   },
   "google": {
    "route": "busan-air",
    "days": {
+    "2026-12-04": [
+     {
+      "op": "에어부산 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "10:00→10:55",
+      "back": "20:00→21:00",
+      "stayH": 9.1,
+      "seats": null,
+      "krw": 495265,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-04+through+2026-12-04&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 12:10–18:00"
+     }
+    ],
+    "2026-12-05": [
+     {
+      "op": "제주항공 / 제주항공",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "15:10→16:00",
+      "stayH": 7.2,
+      "seats": null,
+      "krw": 459427,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-05+through+2026-12-05&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 10:00–13:10"
+     }
+    ],
+    "2026-12-06": [
+     {
+      "op": "제주항공 / 진에어",
+      "port": "후쿠오카",
+      "out": "13:10→14:10",
+      "back": "21:05→22:05",
+      "stayH": 6.9,
+      "seats": null,
+      "krw": 410300,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-06+through+2026-12-06&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 15:25–18:00"
+     }
+    ],
     "2026-12-07": [
      {
       "op": "에어부산 / 제주항공",
       "port": "후쿠오카",
-      "out": "07:30→08:30",
+      "out": "10:00→10:55",
       "back": "15:10→16:00",
-      "stayH": 6.7,
+      "stayH": 4.2,
       "seats": null,
-      "krw": 462393,
+      "krw": 460322,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-07+through+2026-12-07&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–13:10"
+      "pickup": "텐진·하카타 클리닉 12:10–13:10"
      }
     ],
-    "2026-12-08": [
+    "2026-12-10": [
      {
-      "op": "에어부산 / 에어부산",
+      "op": "진에어 / 제주항공",
       "port": "후쿠오카",
-      "out": "14:00→15:00",
-      "back": "19:55→21:00",
-      "stayH": 4.9,
+      "out": "09:00→09:55",
+      "back": "15:10→16:00",
+      "stayH": 5.2,
       "seats": null,
-      "krw": 411595,
+      "krw": 400219,
       "yen": 0,
       "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-08+through+2026-12-08&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 16:15–17:55"
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-10+through+2026-12-10&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 11:10–13:10"
+     }
+    ],
+    "2026-12-11": [
+     {
+      "op": "제주항공 / 진에어",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "21:05→22:05",
+      "stayH": 13.2,
+      "seats": null,
+      "krw": 410187,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-11+through+2026-12-11&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 10:00–18:00"
      }
     ],
     "2026-12-13": [
      {
-      "op": "에어부산 / 진에어",
+      "op": "제주항공 / 진에어",
       "port": "후쿠오카",
-      "out": "14:00→15:00",
+      "out": "07:00→07:55",
       "back": "21:05→22:05",
-      "stayH": 6.1,
+      "stayH": 13.2,
       "seats": null,
-      "krw": 559671,
+      "krw": 560062,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-13+through+2026-12-13&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 16:15–18:00"
+      "pickup": "텐진·하카타 클리닉 10:00–18:00"
      }
     ],
     "2026-12-17": [
@@ -353,29 +443,29 @@
       "back": "16:00→17:05",
       "stayH": 8.1,
       "seats": null,
-      "krw": 423584,
+      "krw": 421131,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-17+through+2026-12-17&curr=KRW&hl=ko&gl=kr",
       "pickup": "텐진·하카타 클리닉 10:00–14:00"
      }
     ],
-    "2026-12-20": [
+    "2026-12-19": [
      {
-      "op": "에어부산 / 진에어",
+      "op": "제주항공 / 진에어",
       "port": "후쿠오카",
-      "out": "07:30→08:30",
+      "out": "13:10→14:10",
       "back": "21:05→22:05",
-      "stayH": 12.6,
+      "stayH": 6.9,
       "seats": null,
-      "krw": 559671,
+      "krw": 510625,
       "yen": 0,
       "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-20+through+2026-12-20&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–18:00"
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-19+through+2026-12-19&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 15:25–18:00"
      }
     ],
-    "2026-12-22": [
+    "2026-12-21": [
      {
       "op": "제주항공 / 진에어",
       "port": "후쿠오카",
@@ -383,14 +473,134 @@
       "back": "21:05→22:05",
       "stayH": 13.2,
       "seats": null,
-      "krw": 356633,
+      "krw": 440075,
       "yen": 0,
       "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-22+through+2026-12-22&curr=KRW&hl=ko&gl=kr",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-21+through+2026-12-21&curr=KRW&hl=ko&gl=kr",
       "pickup": "텐진·하카타 클리닉 10:00–18:00"
      }
     ],
-    "2027-01-01": [
+    "2026-12-23": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "19:55→21:00",
+      "stayH": 12.0,
+      "seats": null,
+      "krw": 340293,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-23+through+2026-12-23&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 10:00–17:55"
+     }
+    ],
+    "2026-12-25": [
+     {
+      "op": "Trinity Airways / 제주항공",
+      "port": "후쿠오카",
+      "out": "09:00→10:00",
+      "back": "15:10→16:00",
+      "stayH": 5.2,
+      "seats": null,
+      "krw": 504433,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-25+through+2026-12-25&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 11:15–13:10"
+     }
+    ],
+    "2026-12-30": [
+     {
+      "op": "Trinity Airways / 진에어",
+      "port": "후쿠오카",
+      "out": "09:00→10:00",
+      "back": "17:05→18:05",
+      "stayH": 7.1,
+      "seats": null,
+      "krw": 497162,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-30+through+2026-12-30&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 11:15–15:05"
+     }
+    ],
+    "2027-01-03": [
+     {
+      "op": "에어부산 / 제주항공",
+      "port": "후쿠오카",
+      "out": "07:30→08:30",
+      "back": "15:10→16:00",
+      "stayH": 6.7,
+      "seats": null,
+      "krw": 543991,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-03+through+2027-01-03&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 10:00–13:10"
+     }
+    ],
+    "2027-01-07": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "16:00→17:05",
+      "stayH": 8.1,
+      "seats": null,
+      "krw": 369215,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-07+through+2027-01-07&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 10:00–14:00"
+     }
+    ],
+    "2027-01-09": [
+     {
+      "op": "Trinity Airways / 제주항공",
+      "port": "후쿠오카",
+      "out": "09:00→10:00",
+      "back": "15:10→16:00",
+      "stayH": 5.2,
+      "seats": null,
+      "krw": 497017,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-09+through+2027-01-09&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 11:15–13:10"
+     }
+    ],
+    "2027-01-10": [
+     {
+      "op": "에어부산 / 에어부산",
+      "port": "후쿠오카",
+      "out": "07:30→08:30",
+      "back": "16:00→17:05",
+      "stayH": 7.5,
+      "seats": null,
+      "krw": 507287,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-10+through+2027-01-10&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 10:00–14:00"
+     }
+    ],
+    "2027-01-11": [
+     {
+      "op": "제주항공 / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "07:00→07:55",
+      "back": "20:00→21:00",
+      "stayH": 12.1,
+      "seats": null,
+      "krw": 457786,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-11+through+2027-01-11&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 10:00–18:00"
+     }
+    ],
+    "2027-01-12": [
      {
       "op": "에어부산 / 제주항공",
       "port": "후쿠오카",
@@ -398,33 +608,33 @@
       "back": "15:10→16:00",
       "stayH": 4.2,
       "seats": null,
-      "krw": 495273,
+      "krw": 418019,
       "yen": 0,
       "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-01+through+2027-01-01&curr=KRW&hl=ko&gl=kr",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-12+through+2027-01-12&curr=KRW&hl=ko&gl=kr",
       "pickup": "텐진·하카타 클리닉 12:10–13:10"
      }
     ],
-    "2027-01-09": [
+    "2027-01-15": [
      {
-      "op": "Trinity Airways / 에어부산",
+      "op": "제주항공 / 에어부산",
       "port": "후쿠오카",
-      "out": "09:00→10:00",
+      "out": "07:00→07:55",
       "back": "16:00→17:05",
-      "stayH": 6.0,
+      "stayH": 8.1,
       "seats": null,
-      "krw": 493301,
+      "krw": 406293,
       "yen": 0,
       "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-09+through+2027-01-09&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 11:15–14:00"
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-15+through+2027-01-15&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 10:00–14:00"
      }
     ]
    }
   }
  },
  "domestic": {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "consult": {
    "min": [
     2900,
