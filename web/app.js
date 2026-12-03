@@ -134,7 +134,9 @@ function calendar() {
     const p = byDay.get(date);
     const day = `<time datetime="${date}">${+date.slice(5, 7)}/${+date.slice(8)}</time>`;
     range.push(p ? `<button type="button" class="day level-${level(p.total, totals)}" data-date="${date}" aria-pressed="${p === plan}"
-      aria-label="${dayLabel(date)} ${won(p.total)}">${day}<small>${won(p.total)}</small></button>` : `<div class="day off">${day}<small>—</small></div>`);
+      aria-label="${dayLabel(date)} ${won(p.total)}" title="${won(p.total)}">${day}
+      <small class="full-price">${won(p.total)}</small><small class="compact-price">${(p.total / 10000).toFixed(1)}만</small></button>`
+      : `<div class="day off">${day}<small>—</small></div>`);
   }
   $('cal').innerHTML = `<div class="calendar">${[...'월화수목금토일'].map(s => `<span class="weekday">${s}</span>`).join('')}${range.join('')}</div>
     <p class="cal-caption">진한 초록일수록 저렴 · 날짜를 누르면 해당 경로의 일정과 비용을 선택합니다.</p>
