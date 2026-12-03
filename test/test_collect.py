@@ -1,6 +1,12 @@
+import contextlib
+import datetime as dt
+import io
+import json
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "collector"))
 import collect_fares as c  # noqa: E402
@@ -104,6 +110,138 @@ class Doctornow(unittest.TestCase):
     def test_format_change_raises(self):
         with self.assertRaises(Exception):
             c.parse_doctornow(self.MD.replace("| 부산 평균 | 293,720원 | 587,240원 | 872,960원 |", ""))
+
+    def test_dose_prices_nationwide(self):
+        self.assertEqual(c.korean_won("27만 2천"), 272000)
+        self.assertEqual(c.korean_won("12만 7,500"), 127500)
+        self.assertEqual(c.korean_won("59만"), 590000)
+        text = ("| 1팩(4펜) 약값 | 2.5mg | 27만 2천원 | 272,000원 | 5mg | 36만원 | 360,000원 | 7.5mg | 51만원 | 510,000원"
+                "| 10mg | 51만원 | 510,000원 | 12.5mg | 59만원 | 590,000원 | 15mg | 59만원 | 590,000원 | 1팩당 |")
+        self.assertEqual(c.parse_dose_prices(text), {"2.5": 272000, "5": 360000, "7.5": 510000, "10": 510000,
+                                                     "12.5": 590000, "15": 590000})
+        with self.assertRaises(ValueError):  # 용량 하나가 빠지면 형식이 바뀐 것
+            c.parse_dose_prices(text.replace("| 15mg | 59만원 |", ""))
+
+
+class ClinicPages(unittest.TestCase):
+    def test_page_text_and_table(self):
+        page = "<p>마운자로 <b>2.5mg</b> 4펜(1개월분)</p><table><tr><td>12,000</td><td>円</td></tr></table><script>x()</script>"
+        t = c.page_text(page)
+        self.assertEqual(t.strip(), "| 마운자로 | 2.5mg | 4펜(1개월분) | 12,000 | 円 |")  # 태그 자리마다 구분자
+        self.assertEqual(c.table(r"([\d.]+)mg \| 4펜\(1개월분\) \| ([\d,]+) \| 円", t, 2), [{"2.5": 24000}])
+        self.assertEqual(c.num(r"초진 \| ([\d,]+)엔", "초진 | 2,200엔"), 2200)
+        self.assertEqual(c.num("진료비는 무료", "진료비는 무료"), 0)
+        with self.assertRaises(ValueError):
+            c.num(r"초진 \| ([\d,]+)엔", "초진 | 무료")
+
+    def test_check_prices_rejects_odd_values(self):
+        rec = {"prices": {"2.5": 10000, "5": 20000}, "price3m": {"2.5": 27000}}
+        self.assertIs(c.check_prices(rec), rec)
+        self.assertIs(c.check_prices(rec, rec), rec)
+        for bad in ({"prices": {"5": 20000}},                                 # 2.5mg이 없음
+                    {"prices": {"2.5": 20000, "5": 10000}},                   # 용량이 커지는데 싸짐
+                    {"prices": {"2.5": 10000}, "price3m": {"2.5": 1000}},     # 묶음가가 너무 싸짐
+                    {"prices": {"2.5": 30000}}):                              # 직전 값의 세 배
+            with self.assertRaises(ValueError, msg=bad):
+                c.check_prices(bad, rec)
+        grown = {"prices": {"2.5": 15000}}
+        self.assertIs(c.check_prices(grown, rec), grown)  # 1.5배 오른 정상 변동은 받는다
+
+    def test_baba_slots_keep_open_slots_only(self):
+        at = lambda h: int(dt.datetime(2026, 12, 4, h, tzinfo=c.KST).timestamp())
+        cell = lambda h, state: f'<a class="rl_9_{at(h)}"><div><span class="res-label-seats">{state}</span></div></a>'
+        page = cell(10, "受付中") + cell(12, "残りわずか") + cell(15, "受付締切")
+        self.assertEqual(c.baba_slots(["<html></html>", page]), {"2026-12-04": ["10:00", "12:00"]})
+        with self.assertRaises(ValueError):  # 달력에 칸이 하나도 없으면 페이지가 바뀐 것
+            c.baba_slots(["<html></html>"])
+
+
+class Collect(unittest.TestCase):
+    def test_recent_success_is_skipped_and_failure_keeps_previous_value(self):
+        now = dt.datetime(2026, 12, 3, 18, tzinfo=c.KST)
+        self.assertEqual(c.age_h({"at": "2026-12-03T10:00+09:00"}, now), 8)
+        self.assertEqual(c.age_h({}, now), float("inf"))
+        old = {"fresh": {"ok": True, "at": "2026-12-03T10:00+09:00"}, "stale": {"ok": True, "at": "2026-12-01T10:00+09:00"}}
+        status, calls = {}, []
+        ok = lambda: (calls.append(1), "new")[1]
+        bad = lambda: (_ for _ in ()).throw(ValueError("페이지 형식 변경"))
+        run = lambda key, fn, prev, **kw: c.collect(key, fn, prev, old, status, now, **kw)
+
+        self.assertEqual(run("fresh", ok, "old"), "old")            # 18시간 안에 성공했으면 다시 조회하지 않는다
+        self.assertEqual(run("stale", ok, "old"), "new")            # 오래됐으면 다시 조회
+        self.assertEqual(run("stale", bad, "old"), "old")           # 실패하면 직전 값
+        self.assertEqual(run("none", bad, None), None)              # 직전 값도 없으면 없음
+        self.assertEqual(calls, [1])
+        self.assertEqual(status["fresh"], old["fresh"])
+        self.assertEqual(status["stale"], {"ok": False, "at": "2026-12-01T10:00+09:00", "error": "페이지 형식 변경"})
+        self.assertEqual(status["none"], {"ok": False, "error": "페이지 형식 변경"})
+        self.assertEqual(run("fresh", ok, "old", force=True), "new")                      # --force
+        self.assertEqual(run("fresh", ok, "old", valid=lambda v: v == "new"), "new")      # 직전 값이 옛 저장 형식
+        self.assertEqual(calls, [1, 1, 1])
+
+
+class Main(unittest.TestCase):
+    """main() 줄기: 처음엔 전부 조회, 18시간 안에 다시 실행하면 건너뜀, 실패하면 직전 값 유지, --check는 오래 실패한 출처만 알림"""
+
+    def test_main(self):
+        calls = []
+
+        def fn(name, value):
+            def f(*args):
+                calls.append(name)
+                if name in failing:
+                    raise ValueError("페이지 형식 변경")
+                return value
+            return f
+
+        failing = set()
+        src = [("daea", "busan-ferry-tsu", fn("daea", {"2027-01-01": [{"krw": 1}]})), ("google", "busan-air", fn("google", {}))]
+        clinics = {"slim": ("u", fn("slim", {"prices": {"2.5": 10000}})), "ub": ("u", fn("ub", {"prices": {"2.5": 9000}}))}
+        patches = lambda argv: [mock.patch.object(c, "OUT", path), mock.patch.object(c, "SOURCES", src),
+                                mock.patch.object(c, "request", lambda url, *a, **kw: "<html></html>"),  # 네트워크 없음
+                                mock.patch.object(c, "CLINICS", clinics), mock.patch.object(c, "domestic", fn("doctornow", {"byDose": {}})),
+                                mock.patch.object(c, "holidays", fn("holidays", ["2027-01-11"])),
+                                mock.patch.object(c.sys, "argv", ["collect_fares.py", *argv]),
+                                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO())]
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "fares.json")
+
+            def run(*argv, **kw):
+                failing.update(kw.pop("fail", ()))
+                with contextlib.ExitStack() as stack:
+                    for p in patches(argv):
+                        stack.enter_context(p)
+                    try:
+                        c.main()
+                    except SystemExit as e:
+                        return e.code
+                with open(path) as f:
+                    return json.load(f)
+
+            first = run()
+            self.assertEqual(sorted(calls), ["daea", "doctornow", "google", "holidays", "slim", "ub"])
+            self.assertEqual(list(first), ["updatedAt", "status", "bySource", "clinics", "domestic", "holidays"])
+            self.assertEqual(first["bySource"]["daea"], {"route": "busan-ferry-tsu", "days": {"2027-01-01": [{"krw": 1}]}})
+            self.assertTrue(all(st["ok"] for st in first["status"].values()))
+
+            run()  # 직전 성공이 18시간 안이라 아무것도 조회하지 않는다
+            self.assertEqual(len(calls), 6)
+
+            forced = run("--force", fail={"google", "slim"})
+            self.assertEqual(len(calls), 12)
+            self.assertFalse(forced["status"]["google"]["ok"])
+            self.assertIn("형식 변경", forced["status"]["clinic:slim"]["error"])
+            self.assertTrue(forced["status"]["daea"]["ok"])
+            self.assertEqual(forced["clinics"]["slim"], first["clinics"]["slim"])  # 실패해도 직전 값
+            self.assertEqual(forced["clinics"]["ub"], first["clinics"]["ub"])
+            self.assertEqual(run("--check"), 0)                                    # 아직 48시간이 지나지 않았다
+
+            with open(path) as f:
+                stale = json.load(f)
+            stale["status"]["google"]["at"] = "2026-11-01T00:00+09:00"
+            with open(path, "w") as f:
+                json.dump(stale, f)
+            self.assertIn("google", run("--check"))                                # 오래 실패한 출처만 알린다
 
 
 if __name__ == "__main__":

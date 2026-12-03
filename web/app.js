@@ -1,4 +1,4 @@
-import { drugYen, domesticCost, domesticTotal, localItems, plans, addDays } from './calc.js';
+import { drugYen, domesticCost, domesticTotal, localItems, plans, addDays, mergeClinics } from './calc.js';
 
 const $ = id => document.getElementById(id);
 const won = n => `${Math.round(n).toLocaleString('ko-KR')}원`;
@@ -7,16 +7,22 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const dayLabel = d => `${+d.slice(5, 7)}/${+d.slice(8)}(${'일월화수목금토'[new Date(d).getUTCDay()]})`;
 const link = (url, text, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 const diff = s => `<span class="${s > 0 ? 'good' : 'bad'}">${won(Math.abs(s))} ${s > 0 ? '싸요' : '비싸요'}</span>`;
+const stamp = t => t.slice(5, 16).replace('T', ' ');
 
 const load = url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
-const [data, fares] = await Promise.all([load('data/prices.json'), load('data/fares.json')]);
-if (!data || !fares) {
+const [prices, fares] = await Promise.all([load('data/prices.json'), load('data/fares.json')]);
+if (!prices || !fares) {
   $('answer').innerHTML = '<p>가격 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
   throw new Error('data load failed');
 }
+// 가격·휴진일·예약 달력은 손으로 적지 않고 수집기가 fares.json에 넣은 값만 쓴다
+const data = { ...prices, clinics: mergeClinics(prices, fares) };
 let rate = data.fallbackRate, rateDate = data.fallbackRateDate;
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
 const picked = {}; // 경로별로 직접 고른 날짜. 없으면 가장 싼 날
+const SOURCE_LABELS = { daea: '대아고속 배편', panstar: '팬스타 배편', camellia: '고려훼리 배편', google: '항공권',
+  doctornow: '국내 약값', holidays: '일본 공휴일' };
+const sourceLabel = key => SOURCE_LABELS[key] ?? data.clinics.find(c => `clinic:${c.id}` === key)?.name ?? key;
 
 $('dose').innerHTML = data.doses.map(d => `<option value="${d}">${d}mg</option>`).join('');
 $('sources').innerHTML = data.sources.map(s => `<li>${link(s.url, s.label)}</li>`).join('');
@@ -30,7 +36,12 @@ $('cards').onchange = e => {
 
 function render() {
   const dose = $('dose').value, months = +$('months').value;
-  const cost = domesticCost(data.domestic[dose], fares.domestic, dose, months);
+  const cost = domesticCost(fares.domestic, dose, months);
+  if (!cost) { // 국내가가 없으면 비교 자체가 안 된다
+    $('answer').innerHTML = '<p>국내 약값을 아직 받아 오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+    $('cards').innerHTML = '';
+    return;
+  }
   const domestic = domesticTotal(cost, $('cashback').checked ? 25 : 0);
   const routes = Object.entries(data.trips).map(([key, trip]) => {
     const list = plans(fares, data, key, dose, months, rate, domestic, today);
@@ -41,7 +52,7 @@ function render() {
   routes.sort((a, b) => (order(a) < order(b) ? -1 : 1));
 
   const top = routes[0].list[0];
-  $('answer').innerHTML = `<p class="kr">${cost.auto ? '부산 최저가 약국' : '국내 예상가'} <b>${won(domestic)}</b></p>` + (top
+  $('answer').innerHTML = `<p class="kr">${dose === '2.5' ? '부산 최저가 약국' : '전국 최저가 약국'} <b>${won(domestic)}</b></p>` + (top
     ? `<p class="big">${top.saving > 0
         ? `${dayLabel(top.date)} ${esc(routes[0].trip.label)} 다녀오면<br><strong class="good">${won(top.saving)} 싸요</strong>`
         : `<strong>국내에서 사는 게 더 싸요</strong><br>일본은 가장 싼 날도 ${won(-top.saving)} 더 듭니다`}</p>`
@@ -51,7 +62,14 @@ function render() {
   $('cards').innerHTML = routes.map(r => card(r, { dose, months, cost, domestic })).join('');
   open.forEach(id => { if ($(id)) $(id).open = true; });
 
-  $('rate').textContent = `환율 1엔 = ${rate.toFixed(2)}원(${rateDate}) · 클리닉 가격 ${data.updatedAt} · 교통편·국내가 ${fares.updatedAt.slice(0, 16).replace('T', ' ')} 수집`;
+  $('rate').innerHTML = `환율 1엔 = ${rate.toFixed(2)}원(${rateDate}) · 가격·운임 ${stamp(fares.updatedAt)} 수집` + freshness();
+}
+
+// 갱신에 실패해 이전 값을 쓰고 있는 출처. 6시간마다 다시 시도하므로 며칠씩 남아 있으면 페이지가 바뀐 것
+function freshness() {
+  const failed = Object.entries(fares.status ?? {}).filter(([, s]) => !s.ok);
+  return failed.length ? `<br>받아 오지 못해 이전 값을 쓰는 출처: ${
+    failed.map(([k, s]) => `${esc(sourceLabel(k))}(${s.at ? `${stamp(s.at)} 값` : '값 없음'})`).join(', ')}` : '';
 }
 
 function card({ key, trip, list, plan }, ctx) {
@@ -60,6 +78,8 @@ function card({ key, trip, list, plan }, ctx) {
   const { opt, clinic: c, date } = plan;
   const visit = trip.overnight ? addDays(date, 1) : date;
   const at = opt.pickup?.match(/\d\d:\d\d–.*?\d\d:\d\d/)?.[0];
+  const slots = c.slots?.[visit]; // 예약 달력을 읽은 클리닉은 실제 예약 가능 시각
+  const when = at ? `${esc(at)} 사이` : `${dayLabel(visit)}${slots ? ` ${esc(slots.join(' · '))}` : ''}`;
   const leg = s => esc(s.replace('→', ' 출발 → ') + (s.includes('→') ? ' 도착' : ''));
   return `<article class="card">
     ${head}
@@ -72,7 +92,7 @@ function card({ key, trip, list, plan }, ctx) {
       ${c.leadDays ? `<li><b>${dayLabel(addDays(date, -c.leadDays))}까지</b> ${esc(c.name)} 진료 예약</li>` : ''}
       <li>${leg(opt.out)}${opt.port === '하카타' ? '' : ` <span class="muted">${esc(opt.port)}</span>`}</li>
       ${opt.port === '히타카츠' ? '<li><b>렌터카로 편도 약 1시간 30분</b> 이동 (국제운전면허 필요)</li>' : ''}
-      <li><b>${at ? `${esc(at)} 사이` : dayLabel(visit)}</b> ${c.leadDays ? '미쓰시마 야마토 영업소' : esc(c.name)}에서 수령</li>
+      <li><b>${when}</b> ${c.leadDays ? '미쓰시마 야마토 영업소' : esc(c.name)}에서 수령</li>
       <li>${leg(opt.back)}</li>
     </ol>
     <p class="actions">${link(c.url, '1. 클리닉 예약', 'btn')} ${link(opt.url, '2. 표 예약', 'btn')}
@@ -97,8 +117,8 @@ function breakdown(trip, { opt, clinic: c, total }, { dose, months, cost, domest
     ${localItems(trip, opt.port).map(x => yrow(x.item, x.estimate ? '추정' : '', x.yen)).join('')}
     ${sum('합계', total)}</table>
   <table><caption>국내</caption>
-    ${row(`약값 ${dose}mg ${pens}펜`, cost.auto ? `닥터나우 부산 최저가 · 평균 ${won(cost.drugAvg)}` : '참고값', won(cost.drug))}
-    ${row('진료비', cost.auto ? `부산 최저 · 평균 ${won(cost.consultAvg)}` : '부산 최저', won(cost.consult))}
+    ${row(`약값 ${dose}mg ${pens}펜`, cost.drugAvg ? `닥터나우 부산 최저가 · 평균 ${won(cost.drugAvg)}` : `닥터나우 전국 최저가 × ${months}개월`, won(cost.drug))}
+    ${row('진료비', cost.consultAvg ? `부산 최저 · 평균 ${won(cost.consultAvg)}` : '부산 최저', won(cost.consult))}
     ${off ? row('25% 적립', '', `−${won(off)}`) : ''}
     ${sum('합계', domestic)}</table>`;
 }

@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 20 * * *'   # 매일 05:00 KST 운임 수집
+    - cron: '0 */6 * * *'   # 6시간마다(KST 03·09·15·21시). 수집기가 18시간 안에 성공한 출처는 건너뛰므로 출처마다 하루 한 번쯤 갱신된다
   workflow_dispatch:
 
 permissions:
@@ -31,12 +31,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: 교통편 운임 수집
-        if: github.event_name != 'push'
+      # push로 실행될 때도 돈다. 최근에 성공한 출처는 조회하지 않으니 배포 직후에는 금방 끝난다
+      - name: 가격·운임 수집 (18시간 안에 성공한 출처는 건너뜀)
         run: python collector/collect_fares.py
 
-      - name: fares.json 커밋
-        if: github.event_name != 'push'
+      - name: 수집 결과 커밋
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
@@ -45,7 +44,7 @@ jobs:
           git fetch -q origin main && git reset -q --hard origin/main
           cp "$RUNNER_TEMP/fares.json" web/data/fares.json
           git add web/data/fares.json
-          git diff --cached --quiet || (git commit -m "chore(data): 운임 자동 갱신 $(TZ=Asia/Seoul date +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "chore(data): 가격·운임 자동 갱신 $(TZ=Asia/Seoul date '+%F %H:%M')" && git push)
 
       - run: node --test test/calc.test.mjs
       - run: python -m unittest discover -s test -p 'test_*.py'
@@ -55,3 +54,7 @@ jobs:
           path: web
       - id: deploy
         uses: actions/deploy-pages@v4
+
+      # 배포 뒤에 검사한다: 출처 하나가 며칠씩 실패하면(페이지 구조가 바뀌는 등) 오래된 값 위에서 조용히 멈추지 않도록
+      - name: 48시간 넘게 갱신하지 못한 출처가 있으면 실패로 알린다
+        run: python collector/collect_fares.py --check

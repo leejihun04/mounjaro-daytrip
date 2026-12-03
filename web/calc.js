@@ -1,10 +1,10 @@
 // 순수 계산 함수 — 브라우저(app.js)와 테스트(test/calc.test.mjs)가 같이 쓴다.
 
-// 일본 클리닉 약값(엔). 3개월 묶음가가 있으면 그걸 쓴다.
+// 일본 클리닉 약값(엔). 2·3개월 묶음가가 있으면 그걸 쓴다.
 export function drugYen(clinic, dose, months) {
-  const bundle = clinic.price3m?.[dose];
-  if (months === 3 && bundle != null) return bundle;
-  const unit = clinic.prices[dose];
+  const bundle = (months === 3 ? clinic.price3m : months === 2 ? clinic.price2m : null)?.[dose];
+  if (bundle != null) return bundle;
+  const unit = clinic.prices?.[dose];
   return unit == null ? null : unit * months;
 }
 
@@ -16,20 +16,25 @@ export function japanTotal(clinic, dose, months, rate, trip) {
   return [yen, clinic.consult ?? 0, clinic.shipping ?? 0].reduce((s, y) => s + Math.round(y * rate), 0) + trip.transport + trip.misc;
 }
 
-// 국내 약값·진료비(원). dn: 닥터나우 부산 2.5mg 수집값 {drug|consult: {min|avg: [4,8,12펜]}}
-// 다른 용량은 용량별 공개 가격이 없어 4펜 참고값 × 개월, 진료비는 용량과 무관하니 수집값 사용
-export function domesticCost(price4, dn, dose, months) {
-  const i = months - 1;
-  if (dose === '2.5' && dn) {
-    return { drug: dn.drug.min[i], consult: dn.consult.min[i], drugAvg: dn.drug.avg[i], consultAvg: dn.consult.avg[i], auto: true };
-  }
-  return { drug: price4 * months, consult: dn ? dn.consult.min[i] : 0, auto: false };
+// 국내 약값·진료비(원). dn: fares.json의 domestic (닥터나우 자동 수집)
+// {drug|consult: {min|avg: [4, 8, 12펜] 부산 최저·평균}, byDose: {용량: 4펜 전국 최저가}}
+// 2.5mg은 부산 최저가, 다른 용량은 전국 최저가 × 개월. 진료비는 용량과 무관하니 부산 최저가. 못 받아 온 값이 있으면 null
+export function domesticCost(dn, dose, months) {
+  if (!dn) return null;
+  const i = months - 1, busan = dose === '2.5';
+  const drug = busan ? dn.drug?.min?.[i] : dn.byDose?.[dose] * months;
+  const consult = dn.consult?.min?.[i];
+  if (!Number.isFinite(drug) || !Number.isFinite(consult)) return null;
+  return { drug, consult, ...(busan ? { drugAvg: dn.drug.avg[i], consultAvg: dn.consult.avg[i] } : {}) };
 }
 
 // 국내 총액(원). cashbackPct: 동백전+페이스사인 같은 적립률(%)
 export function domesticTotal(cost, cashbackPct = 0) {
   return Math.round((cost.drug + cost.consult) * (1 - cashbackPct / 100));
 }
+
+// prices.json의 클리닉(이름·링크·메모)에 fares.json의 수집값(가격·휴진·예약 달력)을 합친다. 수집값이 없는 클리닉은 가격이 없어 화면에 나오지 않는다
+export const mergeClinics = (data, fares) => data.clinics.map(c => ({ ...fares?.clinics?.[c.id], ...c }));
 
 // 경로의 현지 교통·식비 항목. port가 붙은 항목은 그 항구로 갈 때만 든다
 export const localItems = (trip, port) => (trip.local ?? []).filter(x => !x.port || x.port === port);
@@ -47,19 +52,22 @@ export function liveOptions(fares, route, date, rate) {
 export const addDays = (date, n) => new Date(Date.parse(date) + n * 864e5).toISOString().slice(0, 10);
 const within = (range, date) => !!range && date >= range[0] && date <= range[1];
 
-// 그 날짜에 실제로 약을 받을 수 있는 클리닉인지: 예약 가능 시작일, 정기 휴진, 연말연시, 사전 진료 기한
-export function clinicOpen(c, visit, today, skip) {
-  return !(c.from && visit < c.from) && !c.closedDays?.includes(new Date(visit).getUTCDay())
-    && !within(skip, visit) && !within(c.skip, visit) && addDays(today, c.leadDays ?? 0) <= visit;
+// 그 날짜에 실제로 약을 받을 수 있는 클리닉인지: 정기 휴진·공휴일, 연말연시, 사전 진료 기한, 예약 달력에 자리가 있는지.
+// slotsRange(달력을 읽은 기간) 안에서는 slots(예약 가능한 날짜)에 있는 날만 되고, 밖의 날은 다른 조건으로만 판단한다
+export function clinicOpen(c, visit, today, skip, holidays = []) {
+  return !c.closedDays?.includes(new Date(visit).getUTCDay()) && !(c.closedHolidays && holidays.includes(visit))
+    && !within(skip, visit) && !within(c.skip, visit) && addDays(today, c.leadDays ?? 0) <= visit
+    && !(within(c.slotsRange, visit) && !c.slots?.[visit]);
 }
 
 // 한 경로에서 갈 수 있는 날짜별 최저 일정. 총액이 싼 순
 export function plans(fares, data, key, dose, months, rate, domestic, today) {
   const trip = data.trips[key];
   const dates = new Set(Object.values(fares?.bySource ?? {}).filter(s => s.route === key).flatMap(s => Object.keys(s.days ?? {})));
+  const holidays = fares?.holidays ?? [];
   return [...dates].filter(d => d > today).flatMap(date => {
     const visit = trip.overnight ? addDays(date, 1) : date;
-    const open = data.clinics.filter(c => c.dest === trip.dest && clinicOpen(c, visit, today, data.skip));
+    const open = data.clinics.filter(c => c.dest === trip.dest && clinicOpen(c, visit, today, data.skip, holidays));
     return liveOptions(fares, key, date, rate).map(opt => {
       const cost = { transport: opt.total, misc: localKrw(trip, opt.port, rate) };
       const clinics = rank(open, dose, months, rate, cost, domestic).filter(r => r.total != null);
