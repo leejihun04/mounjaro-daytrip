@@ -77,10 +77,10 @@ export const localItems = (trip, port) => (trip.local ?? []).filter(x => !x.port
 export const localKrw = (trip, port, rate) => localItems(trip, port).reduce((s, x) => s + Math.round(x.yen * rate), 0);
 
 // fares.json에서 그 날짜·경로의 교통편을 원화 총액 싼 순으로. 엔화 부가요금은 환율로 환산
-export function liveOptions(fares, route, date, rate) {
-  return Object.values(fares?.bySource ?? {})
-    .filter(s => s.route === route)
-    .flatMap(s => s.days?.[date] ?? [])
+export function liveOptions(fares, route, date, rate, { source, port } = {}) {
+  return Object.entries(fares?.bySource ?? {})
+    .filter(([id, s]) => s.route === route && (!source || id === source))
+    .flatMap(([, s]) => (s.days?.[date] ?? []).filter(opt => !port || opt.port === port))
     .map(o => ({ ...o, total: Math.round(o.krw + o.yen * rate) }))
     .sort((a, b) => a.total - b.total);
 }
@@ -140,15 +140,23 @@ function airStay(fares, data, trip, dose, months, rate, domestic, today, stay) {
 export function plans(fares, data, key, dose, months, rate, domestic, today, stay = null) {
   const trip = data.trips[key], holidays = fares?.holidays ?? [];
   if (trip.stay) return airStay(fares, data, trip, dose, months, rate, domestic, today, stay);
-  const dates = new Set(Object.values(fares?.bySource ?? {}).filter(s => s.route === key).flatMap(s => Object.keys(s.days ?? {})));
+  const route = trip.fareRoute ?? key;
+  const dates = new Set(Object.values(fares?.bySource ?? {}).filter(s => s.route === route).flatMap(s => Object.keys(s.days ?? {})));
   return [...dates].filter(d => d > today).flatMap(date => {
     const visit = trip.overnight ? addDays(date, 1) : date;
-    const open = data.clinics.filter(c => c.dest === trip.dest && clinicOpen(c, visit, today, data.skip, holidays));
+    const open = data.clinics.filter(c => c.dest === trip.dest && (!trip.boarding || c.hakataMorning) &&
+      clinicOpen(c, visit, today, data.skip, holidays));
     const search = trip.search?.replaceAll('{out}', date.replaceAll('-', '')).replaceAll('{back}', date.replaceAll('-', ''));
-    return liveOptions(fares, key, date, rate).map(opt => {
+    // 1박 배편의 진료 조건은 낮 귀국편 기준이라 하카타 야간 출항편은 뺀다
+    const usable = opt => trip.boarding ? opt.back === trip.boarding.returnDepart : !trip.port || opt.pickup;
+    return liveOptions(fares, route, date, rate, trip).filter(usable).map(opt => {
+      const pickup = opt.pickup?.match(/(\d\d:\d\d)–(\d\d:\d\d)/);
+      const times = c => trip.boarding ? visitTimes(c, visit, hm(trip.boarding.visitAt), hm(trip.boarding.visitBy))
+        : pickup ? visitTimes(c, visit, hm(pickup[1]), hm(pickup[2])) : c.slots?.[visit];
       const cost = { transport: opt.total, misc: localKrw(trip, opt.port, rate) };
-      const clinics = rank(open, dose, months, rate, cost, domestic).filter(r => r.total != null);
-      return { date, opt, search, clinics, ...clinics[0] };
+      const clinics = rank(open.filter(c => (times(c)?.length ?? 1) > 0), dose, months, rate, cost, domestic)
+        .filter(r => r.total != null);
+      return { date, opt, search, clinics, ...clinics[0], slots: clinics.length ? times(clinics[0].clinic) : undefined };
     }).filter(p => p.clinics.length);
   }).sort((a, b) => a.total - b.total || a.date.localeCompare(b.date))
     .filter((p, i, all) => all.findIndex(other => other.date === p.date) === i);

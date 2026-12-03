@@ -140,6 +140,29 @@ test('경로별 일정: 지난 날짜·휴진일 제외, 총액 싼 순, 1박은
                    ['2026-12-05']);                                               // 일본 공휴일에는 닫는 클리닉
 });
 
+test('대마도는 선사·항구별로 나누고 수령할 수 있는 편만 계산한다', () => {
+  const opt = (port, krw, pickup = '영업소 11:20–13:10') => ({ port, krw, yen: 0, pickup });
+  const d = '2026-12-12';
+  const fares = { bySource: {
+    daea: { route: 'tsu', days: { [d]: [opt('히타카츠', 100), opt('히타카츠', 1, null), opt('이즈하라', 50)] } },
+    nova: { route: 'tsu', days: { [d]: [opt('히타카츠', 10)] } },
+  } };
+  const trip = { dest: 't', fareRoute: 'tsu', source: 'daea', port: '히타카츠' };
+  const data = { trips: { a: trip, b: { ...trip, source: 'panstar' } }, clinics: [{ dest: 't', prices: { '5': 0 } }] };
+  const run = key => plans(fares, data, key, '5', 3, 10, null, '2026-12-03').map(p => p.total);
+  assert.deepEqual(run('a'), [100]);
+  assert.deepEqual(run('b'), []);
+});
+
+test('뉴카멜리아는 낮 귀국편과 오전 진료가 가능한 클리닉만 계산한다', () => {
+  const opt = back => [{ port: '하카타', krw: 100, yen: 0, out: '20:00', back, pickup: null }];
+  const fares = { bySource: { camellia: { route: 'f', days: {
+    '2026-12-17': opt('12:30'), '2026-12-18': opt('20:00'), '2026-12-21': opt('12-22 낮 하카타 출항') } } } };
+  const data = { trips: { f: { dest: 'f', overnight: true, boarding: { returnDepart: '12:30', visitAt: '10:00', visitBy: '11:00' } } },
+    clinics: [{ id: 'far', dest: 'f', prices: { '5': 1 } }, { id: 'near', dest: 'f', prices: { '5': 2 }, hakataMorning: true }] };
+  assert.deepEqual(plans(fares, data, 'f', '5', 3, 10, null, '2026-12-03').map(p => [p.date, p.clinic.id]), [['2026-12-17', 'near']]);
+});
+
 test('클리닉 정적 정보에 수집값을 합친다. 수집값이 없으면 가격 없는 클리닉', () => {
   const data = { clinics: [{ id: 'a', name: 'A', url: 'info' }, { id: 'b', name: 'B' }] };
   const fares = { clinics: { a: { prices: { '2.5': 100 }, consult: 0, url: 'ignored' } } };

@@ -18,8 +18,12 @@ if (!prices || !fares) {
 }
 
 const hotel = prices.trips['busan-air-hotel'];
+const { 'busan-ferry-tsu': tsushima, ...trips } = prices.trips;
+const islandRoutes = prices.tsushimaFerries.flatMap(ferry => Object.entries({ hitakatsu: '히타카츠', izuhara: '이즈하라' })
+  .map(([portId, port]) => [`${ferry.source}-${portId}`, { ...tsushima, ...ferry, port, fareRoute: 'busan-ferry-tsu',
+    label: `${port} · ${ferry.label}`, short: `${port} · ${ferry.label}` }]));
 const data = { ...prices, clinics: mergeClinics(prices, fares), trips: {
-  ...prices.trips,
+  ...trips, ...Object.fromEntries(islandRoutes),
   'busan-air-early': { ...hotel, label: '호텔 1박 · 이른 귀국', short: '이른 귀국', backBy: '09:59',
     caution: '오전 10시 전 출발편입니다. 공항에 제시간에 도착할 수 있도록 첫차·택시 요금을 확인하세요.' },
 } };
@@ -28,11 +32,10 @@ const months = 3;
 const picked = {};
 let rate = data.fallbackRate, rateDate = data.fallbackRateDate;
 let routes = [];
-const sources = { daea: '대아고속 배편', panstar: '팬스타 배편', camellia: '고려훼리 배편', google: '항공권',
+const sources = { daea: '대아고속 배편', panstar: '팬스타 배편', nova: '스타라인 배편', camellia: '고려훼리 배편', google: '항공권',
   doctornow: '국내 약값', holidays: '일본 공휴일' };
 
-const doses = ['5', '7.5', ...data.doses.filter(d => d !== '5' && d !== '7.5')];
-$('doses').innerHTML = doses.map(d =>
+$('doses').innerHTML = data.doses.map(d =>
   `<label><input type="radio" name="dose" value="${d}"${d === data.defaultDose ? ' checked' : ''}><span>${d}mg</span></label>`).join('');
 $('base').innerHTML = '<option value="pharmacy">닥터나우 · 약국 최저가</option>' + data.domesticBoards.map(b =>
   `<option value="${b.id}">${esc(b.label)}</option>`).join('');
@@ -88,7 +91,7 @@ function render() {
         <small>${esc(board?.label ?? '닥터나우 약국 최저가')}${cost?.cashback ? ' · 캐시백 적용' : ''}</small></div>
       <div><span>국내 3개월 합계</span><strong>${cost ? won(cost.total) : '가격 없음'}</strong><small>매달 4펜씩 3회 구매</small></div>
       <div><span>일본 3개월 최저</span><strong>${cheapest ? won(cheapest.total) : '일정 없음'}</strong>
-        <small>${cheapest ? `${dayLabel(cheapest.date)} · ${esc(best.trip.short)} ${comparison}` : ''}</small></div>
+        <small>${cheapest ? `${dayLabel(cheapest.date)} · ${esc(best.trip.short)} ${comparison}${best.trip.boarding ? ` <span>${best.trip.boarding.visitAt} 진료 예약 필수</span>` : ''}` : ''}</small></div>
     </div>${cost ? `<p class="board-note">월 1팩 ${won(cost.drug)}${cost.consult ? ` + 진료비 ${won(cost.consult)}` : ' (진료비 포함)'}${cost.cashback ? ` − 캐시백 ${won(cost.cashback)}` : ''}</p>` : ''}
     ${board ? `<p class="board-note">${esc(board.asOf)} 기준 · ${esc(board.note)} ${link(board.url, '원문')}</p>` : ''}`;
 
@@ -98,7 +101,7 @@ function render() {
 
   $('weeks').innerHTML = routes.map(({ key, trip, list }) => {
     const week = cheapestWeek(list);
-    return `<div><span>${esc(trip.short)}</span><strong>${week ? `${dayLabel(week.mon)}–${dayLabel(week.sun)}` : '조회된 일정 없음'}</strong>
+    return `<div><span>${esc(trip.short)}${trip.boarding ? ` · ${trip.boarding.visitAt} 예약 필수` : ''}</span><strong>${week ? `${dayLabel(week.mon)}–${dayLabel(week.sun)}` : '조회된 일정 없음'}</strong>
       ${week ? `<small>주간 중간값 ${won(week.median)} · 최저 ${won(week.best.total)}</small>
         <button type="button" data-week-route="${key}" data-date="${week.best.date}">달력에서 보기</button>` : ''}</div>`;
   }).join('');
@@ -151,15 +154,31 @@ function freshness() {
 
 function card({ key, trip, list, plan }, dose, stay) {
   const head = `<h3>${esc(trip.label)} <small>${esc(trip.tag)}</small></h3>`;
+  const booking = trip.boarding;
+  const source = trip.source ?? (booking ? 'camellia' : null);
+  const status = fares.status?.[source];
+  const checked = status?.at ? `<p class="board-note">배편 운임 ${esc(stamp(status.at))} 조회${status.ok ? '' : ' · 갱신 실패로 이전 값 사용'}</p>` : '';
+  const checkedFares = Object.entries(fares.bySource?.[trip.source]?.days ?? {})
+    .sort(([a], [b]) => a.localeCompare(b))
+    .flatMap(([date, opts]) => date > today ? opts.filter(o => o.port === trip.port).map(opt => ({ date, opt })) : []);
+  const transport = checkedFares.length ? `<details id="ferry-${key}"><summary>수집된 왕복편 · 배값만</summary><ul class="clinics">${checkedFares.map(({ date, opt }) =>
+    `<li><b>${dayLabel(date)} · ${esc(opt.op)}</b> ${won(opt.krw + opt.yen * rate)}
+      <small>가는 편 ${esc(opt.out)} · 오는 편 ${esc(opt.back)}${opt.pickup ? '' : ' · 수령 시간 부족'}</small></li>`).join('')}</ul></details>` : '';
   if (!plan) return `<article class="card empty" id="route-${key}">${head}<p>${trip.stay && !fares.bySource?.google?.legs
-    ? '다음 항공권 수집 후 1박 일정이 표시됩니다.' : '조회된 일정이 없습니다.'}</p></article>`;
+    ? '다음 항공권 수집 후 1박 일정이 표시됩니다.' : checkedFares.length
+      ? '왕복 배편은 조회됐으나 수령 조건과 맞는 일정이 없습니다.'
+      : '조회된 일정이 없습니다.'}</p>${link(trip.url, '선사 예약 확인')}${checked}${transport}</article>`;
   const { opt, clinic: c, date } = plan;
   const visit = trip.overnight ? addDays(date, 1) : date;
   const back = opt.backDate ?? visit;
   const at = opt.pickup?.match(/\d\d:\d\d–.*?\d\d:\d\d/)?.[0];
   const slots = plan.slots ?? c.slots?.[visit];
   const when = [dayLabel(visit), slots?.join(' · ') || at].filter(Boolean).join(' ');
-  const leg = s => esc(s.replace('→', ' 출발 → ') + (s.includes('→') ? ' 도착' : ''));
+  const leg = (s, to = '') => esc(s.replace('→', ` 출발 → ${to}`) + (s.includes('→') ? ' 도착' : ''));
+  const outbound = booking ? `${dayLabel(date)} 부산 ${esc(opt.out)} 출항 → ${dayLabel(visit)} 하카타 ${booking.arrive} 하선 시작`
+    : opt.out.includes('→') && trip.port ? `부산 ${leg(opt.out, `${opt.port} `)}` : leg(opt.out);
+  const inbound = booking ? `${dayLabel(back)} 하카타 ${esc(opt.back)} 출항 → 부산 ${booking.returnArrive} 도착 예정`
+    : trip.port ? `${esc(opt.port)} ${leg(opt.back, '부산 ')}` : leg(opt.back);
   const hotelUrl = trip.hotelSearch?.replace('{out}', date).replace('{back}', back);
   return `<article class="card" id="route-${key}">
     ${head}
@@ -169,17 +188,20 @@ function card({ key, trip, list, plan }, dose, stay) {
         `<option value="${p.date}"${p === plan ? ' selected' : ''}>${dayLabel(p.date)} · ${won(p.total)}${i ? '' : ' · 최저가'}</option>`).join('')}</select>
     </label>
     <ol>
-      ${c.leadDays ? `<li><b>${dayLabel(addDays(visit, -c.leadDays))}까지</b> ${esc(c.name)} 온라인 진료</li>` : ''}
-      <li>${leg(opt.out)} ${opt.out.includes('→') ? esc(opt.port) : ''}</li>
+      ${c.leadDays ? `<li><b>${dayLabel(addDays(visit, -c.leadDays))}까지</b> ${esc(c.name)} 사전 진료</li>` : ''}
+      <li>${outbound}${trip.port || booking ? '' : opt.out.includes('→') ? ' ' + esc(opt.port) : ''}</li>
       ${opt.port === '히타카츠' ? '<li>미쓰시마까지 렌터카 편도 약 1시간 30분</li>' : ''}
-      <li><b>${esc(when)}</b> ${esc(c.leadDays ? '미쓰시마 야마토 영업소에서 수령' : c.name)}</li>
+      <li><b>${esc(booking ? `${dayLabel(visit)} ${booking.visitAt} 진료 (예약 필수)` : when)}</b> ${esc(c.leadDays ? '미쓰시마 야마토 영업소에서 수령' : c.name)}</li>
+      ${booking ? `<li>하카타항 <b>${booking.checkInBy}</b>까지 승선 수속 완료</li>` : ''}
       ${trip.stay ? `<li>후쿠오카 호텔 1박 · ${yen(stayYen(stay, date))} 추정</li>` : ''}
-      <li>${opt.backDate ? `<b>${dayLabel(back)}</b> ` : ''}${leg(opt.back)}</li>
+      <li>${opt.backDate ? `<b>${dayLabel(back)}</b> ` : ''}${inbound}</li>
     </ol>
-    <p class="actions">${link(c.url, '클리닉 확인', 'btn')} ${link(opt.url, trip.dest === 'fukuoka' && trip.search ? '항공권 검색' : '배편 확인', 'btn')}
+    <p class="actions">${link(c.url, '클리닉 확인', 'btn')} ${link(booking ? trip.url : opt.url, trip.dest === 'fukuoka' && trip.search ? '항공권 검색' : '배편 확인', 'btn')}
       ${hotelUrl ? link(hotelUrl, '하카타·텐진 호텔 검색') : link(plan.search, '네이버 왕복가')}</p>
     <p class="caution">${esc(trip.caution)}</p>
+    ${checked}
     <details id="bd-${key}"><summary>비용 내역</summary>${breakdown(trip, plan, dose, stay)}</details>
+    ${transport}
     ${plan.clinics.length > 1 ? `<details id="cl-${key}"><summary>다른 클리닉 ${plan.clinics.length - 1}곳</summary><ul class="clinics">${
       plan.clinics.slice(1).map(r => `<li>${link(r.clinic.url, r.clinic.name)} <b>${won(r.total)}</b><small>${esc(r.clinic.note)}</small></li>`).join('')}</ul></details>` : ''}
   </article>`;

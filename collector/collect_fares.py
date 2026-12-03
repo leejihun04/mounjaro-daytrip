@@ -3,6 +3,7 @@
 GitHub Actions에서 6시간마다 실행. 18시간 안에 성공한 출처는 건너뛰므로 출처마다 하루 한 번쯤 조회한다. 표준 라이브러리만 사용.
 - 대아고속(씨플라워): daea.com 예약 페이지가 쓰는 JSON API
 - 팬스타(쓰시마링크): panstarcruise.com Next.js server action (action id는 매번 JS 번들에서 찾음)
+- 스타라인(노바): 공식 예약 화면의 승선편, 상품 및 가격 조회
 - 고려훼리(뉴카멜리아): koreaferry.co.kr 예약 화면 HTML
 - 항공(김해↔후쿠오카): Google Flights 편도 검색 결과 페이지 (직항, 원화). 당일 왕복 최저 조합과 날짜별 편 목록(1박 일정용)
 - 국내 약값·진료비: 닥터나우 공개 페이지 (2.5mg 부산 최저, 다른 용량은 전국 최저)
@@ -81,11 +82,15 @@ def pickup_window(o, b):
     return (int(start), int(end)) if end - start >= r["need"] * 60 else None
 
 
-def pairs(outs, backs):
-    """같은 항구로 가고 오면서 그 사이에 실제로 약을 받을 수 있는 (가는 편, 오는 편, 체류시간) 조합. 잔여석 0은 제외.
-    각 편: {dep, arr, port, seats, ...}"""
+def same_day_pairs(outs, backs):
+    """잔여석이 있는 동일 항구 당일 왕복."""
     return [(o, b, hours(o["arr"], b["dep"])) for o in outs for b in backs
-            if o["seats"] > 0 and b["seats"] > 0 and o["port"] == b["port"] and pickup_window(o, b)]
+            if o["seats"] > 0 and b["seats"] > 0 and o["port"] == b["port"] and o["arr"] < b["dep"]]
+
+
+def pairs(outs, backs):
+    """왕복 중에 수령 시간도 확보할 수 있는 편."""
+    return [(o, b, stay) for o, b, stay in same_day_pairs(outs, backs) if pickup_window(o, b)]
 
 
 def option(op, o, b, stay, krw, yen=0, fare="", url=""):
@@ -108,30 +113,37 @@ def daea(dates):
     post = lambda p, body: json.loads(request(base + p, body, hdr))
     get = lambda p: json.loads(request(base + p, headers=hdr))
     fee_krw = int(get("/priceApi/termPrice/KB01")["adult"]) + int(get("/priceApi/deptaxPrice/KB01")["adult"])
-    fee_yen = int(get("/priceApi/termPrice/JIZ01")["adult"]) + 3000  # 일본 출국세: 예약 페이지도 3,000엔 고정값 사용
+    terminal_yen = {}
     days = {}
     for d in dates:
         promos = post("/bookingApi/promotionList", {"Start_Day": d, "Return_Day": d, "Start_Code": "KB01",
                       "Return_Code": "JIZ01", "Plan": "0", "Travel": "", "Hangcha": "", "PromotionCode": ""})
         # 낚시승선권(C)은 일반 여행객 대상이 아님
         ps = [p for p in promos.get("promotionList") or [] if p.get("travelType") != "C" and p.get("canDayReturn")]
-        if not ps:
-            continue
-        p = min(ps, key=lambda p: int(p["RoundPrice_kr"]))
-        common = {"Route_Code": p["OpeRouteCode"], "Pmo_Code": p["Code"], "Pmo_Cross": "True", "Term_Name": "", "Hangcha": ""}
         leg = lambda x, port: {"dep": x["OpeStime"], "arr": x["OpeEtime"], "port": port, "seats": int(x["RemainCnt"]), "term": x["TermCode"]}
-        outs = [leg(x, x["TermNameR2"]) for x in post("/bookingApi/planList", {"Start_Date": d, "Return_Date": d,
-                "Start_Code": "KB01", "End_Code": "JIZ01", "Plan": 0, **common})["data"]]
-        backs = [leg(x, x["TermNameS2"]) for x in post("/bookingApi/planList", {"Start_Date": d, "Return_Date": d,
-                 "Start_Code": "JIZ01", "End_Code": "KB01", "Plan": 1, **common})["data"]]
-        ok = pairs(outs, backs)
-        if not ok:
-            continue
-        o, b, stay = max(ok, key=lambda t: t[2])  # 운임이 편과 무관하니 가장 오래 머무는 조합
-        gas = lambda s, e: int(post("/priceApi/gasPrice", {"Start_Date": d, "Ship_Code": p["OpeShipCode"],
-                               "Route_Code": p["OpeRouteCode"], "TCode_S2": s, "TCode_R2": e})["gas_price"])
-        krw = int(p["RoundPrice_kr"]) + gas("KB01", o["term"]) + gas(b["term"], "KB01") + fee_krw
-        days[d] = [option("대아고속 씨플라워", o, b, stay, krw, fee_yen, p["Name_kr"], "https://www.daea.com/")]
+        prices, best = {}, {}
+        for p in ps:
+            common = {"Route_Code": p["OpeRouteCode"], "Pmo_Code": p["Code"], "Pmo_Cross": "True", "Term_Name": "", "Hangcha": ""}
+            outs = [leg(x, x["TermNameR2"]) for x in post("/bookingApi/planList", {"Start_Date": d, "Return_Date": d,
+                    "Start_Code": "KB01", "End_Code": "JIZ01", "Plan": 0, **common})["data"]]
+            backs = [leg(x, x["TermNameS2"]) for x in post("/bookingApi/planList", {"Start_Date": d, "Return_Date": d,
+                     "Start_Code": "JIZ01", "End_Code": "KB01", "Plan": 1, **common})["data"]]
+            for o, b, stay in same_day_pairs(outs, backs):
+                term = b["term"]
+                if term not in terminal_yen:
+                    terminal_yen[term] = int(get(f"/priceApi/termPrice/{term}")["adult"])
+                gas_key = (p["OpeShipCode"], p["OpeRouteCode"], o["term"], term)
+                if gas_key not in prices:
+                    prices[gas_key] = sum(int(post("/priceApi/gasPrice", {"Start_Date": d, "Ship_Code": gas_key[0],
+                        "Route_Code": gas_key[1], "TCode_S2": s, "TCode_R2": e})["gas_price"])
+                        for s, e in (("KB01", o["term"]), (term, "KB01")))
+                krw = int(p["RoundPrice_kr"]) + prices[gas_key] + fee_krw
+                opt = option("대아고속 씨플라워", o, b, stay, krw, terminal_yen[term] + 3000, p["Name_kr"], "https://www.daea.com/")
+                key = (o["port"], bool(opt["pickup"]))
+                if key not in best or (krw, -stay) < (best[key]["krw"], -best[key]["stayH"]):
+                    best[key] = opt
+        if best:
+            days[d] = list(best.values())
     return {"days": days}
 
 
@@ -198,13 +210,14 @@ def panstar(dates):
 
     def fare(s, a, b):
         sid = s["departureSchedule"]["id"]
-        if sid not in grade_cache:
+        key = (sid, a, b)
+        if key not in grade_cache:
             data = act("fetchAvailableGradeList", {"journeyInformations": [{"transporterId": PS_SHIP, "routeId": PS_ROUTE,
                        "departureTransportNodeId": a, "arrivalTransportNodeId": b,
                        "departureSchedule": {"id": sid, "etd": s["departureSchedule"]["etd"]}}],
                        "passengerCountsPerCabin": [{"adult": 1, "child": 0, "infant": 0}]})
-            grade_cache[sid] = cheapest_grade((data or {}).get("0") or [])
-        return grade_cache[sid]
+            grade_cache[key] = cheapest_grade((data or {}).get("0") or [])
+        return grade_cache[key]
 
     legs = lambda lst, port, a, b: [{"dep": s["departureSchedule"]["etd"][11:16], "arr": s["arrivalSchedule"]["eta"][11:16],
                                      "date": s["departureSchedule"]["etd"][:10], "port": port, "seats": 1, "s": s,
@@ -214,21 +227,94 @@ def panstar(dates):
         outs = legs(sched(PS_BUSAN, node), port, PS_BUSAN, node)
         backs = legs(sched(node, PS_BUSAN), port, node, PS_BUSAN)
         for d in dates:
-            best = None
-            for o, b, stay in pairs([x for x in outs if x["date"] == d], [x for x in backs if x["date"] == d]):
+            best = {}
+            for o, b, stay in same_day_pairs([x for x in outs if x["date"] == d], [x for x in backs if x["date"] == d]):
                 fo, fb = fare(o["s"], o["a"], o["b"]), fare(b["s"], b["a"], b["b"])
                 if not fo or not fb:
                     continue
                 o2, b2 = {**o, "seats": fo[2]}, {**b, "seats": fb[2]}
                 opt = option("팬스타 쓰시마링크", o2, b2, stay, fo[0] + fb[0], 0, f"{fo[1]}/{fb[1]}", PS + "/")
-                if best is None or (opt["krw"], -stay) < (best["krw"], -best["stayH"]):
-                    best = opt
+                key = bool(opt["pickup"])
+                if key not in best or (opt["krw"], -stay) < (best[key]["krw"], -best[key]["stayH"]):
+                    best[key] = opt
             if best:
-                days.setdefault(d, []).append(best)
+                days.setdefault(d, []).extend(best.values())
     return {"days": days}
 
 
-# ---------- 고려훼리 (뉴카멜리아, 부산 밤 출항 → 다음 날 하카타 낮 출항) ----------
+# ---------- 스타라인 ----------
+
+NOVA = "https://www.thestarline.co.kr"
+NOVA_PORTS = {"HTK": "히타카츠", "IZH": "이즈하라"}
+
+
+def nova_total(cost, code):
+    base = sum(int(cost[f"{code}_{way}"].split("|")[0]) for way in ("s", "e"))
+    if base <= 0:
+        raise ValueError("스타라인 성인 왕복 운임 없음")
+    # 선사 가격표의 원화 운임·부산 터미널료와 귀국편 현지 결제분을 구분한다.
+    krw = base + int(cost[f"{code}_oil_s"]) + int(cost[f"{code}_tmn_s"])
+    yen = 3000  # 일본 국제관광여객세
+    for charge in ("oil", "tmn"):
+        value = int(cost[f"{code}_{charge}_e"])
+        if int(cost[f"{code}_{charge}req_e"]):
+            krw += value
+        else:
+            yen += value
+    return krw, yen
+
+
+def nova(dates):
+    headers = {"Referer": NOVA + "/html/?pcode=24", "X-Requested-With": "XMLHttpRequest"}
+
+    def post(page, body):
+        return request(f"{NOVA}/Web-App/KShipProd/search_{page}.asp", body, headers)
+
+    days = {}
+    for date in dates:
+        legs = []
+        for direction, port_key in (("s", "dest_cd"), ("e", "orgn_cd")):
+            rows = json.loads(post("ship", {"s_route": "T", "s_dir": direction, "s_date": date,
+                                           "tot_mem": 1, "to_cd": "TSU"}))["shipData"]
+            legs.append([{"dep": x["dpt_time_str"], "arr": x["arv_time_str"], "port": NOVA_PORTS[x[port_key]],
+                          "code": x[port_key], "seats": int(x["avail_seat_cnt"]), "products": x["prod_cnt"],
+                          "ship": html.unescape(re.sub(r"<[^>]+>", "", x["SHIP_CDNAME"])).strip()}
+                         for x in rows or [] if x[port_key] in NOVA_PORTS])
+        choices = same_day_pairs(*legs)
+        if not choices:
+            continue
+        page = post("prod", {"trvDayPlan": "R", "trvPlanFrPlace": "PUS", "trvPlanToPlace": "TSU",
+                            "trvPlanSdate": date, "trvPlanEdate": date, "trvMem1": 1, "trvMem2": 0, "trvMem3": 0})
+        products = {}
+        for code, row in re.findall(r'<li id="sProdList(\d+)"[^>]*>(.*?)</li>', page, re.S):
+            name = re.search(r'<span class="ptit">(.*?)</span>', row, re.S)
+            if name:
+                products[f"P{code}"] = html.unescape(re.sub(r"<[^>]+>", "", name[1])).strip()
+        if not products and 'name="trvDayPlan"' not in page:
+            raise ValueError("스타라인 왕복 상품 화면 형식 변경")
+        costs, best = {}, {}
+        for o, b, stay in choices:
+            for product, name in products.items():
+                seats = min(int(o["products"].get(product, 0)), int(b["products"].get(product, 0)))
+                if seats <= 0:
+                    continue
+                if product not in costs:
+                    costs[product] = json.loads(post("price", {"s_date": date, "e_date": date,
+                                                             "prod_cd": product[1:], "s_route": "T", "trip_type": "R"}))
+                krw, yen = nova_total(costs[product], o["code"])
+                ship = o["ship"] if o["ship"] == b["ship"] else f'{o["ship"]} / {b["ship"]}'
+                opt = option(f"스타라인 {ship}", {**o, "seats": seats}, {**b, "seats": seats},
+                             stay, krw, yen, name, NOVA + "/html/?pcode=24")
+                key = (o["port"], ship, bool(opt["pickup"]))
+                # 엔화 부가금은 상품과 무관하며 항구별로 같으므로 원화 운임으로 상품을 비교한다.
+                if key not in best or (krw, -stay) < (best[key]["krw"], -best[key]["stayH"]):
+                    best[key] = opt
+        if best:
+            days[date] = list(best.values())
+    return {"days": days}
+
+
+# ---------- 고려훼리 (뉴카멜리아, 부산 밤 출항 → 다음 날 하카타 출항) ----------
 
 def camellia_rows(section):
     """예약 화면의 한 방향(plan-ow/plan-rt) HTML → 1인 성인이 예약 가능한 [(이름, 운임)]"""
@@ -251,6 +337,14 @@ def camellia_fees(page):
     return krw, yen
 
 
+def camellia_times(page):
+    """예약 화면 제목에 나오는 그 날짜의 (부산 출항, 하카타 출항) 시각. 하카타발은 낮 12:30이 아닌 야간편도 있다"""
+    times = re.findall(r'class="title-dtime">\s*(\d\d:\d\d)', page)
+    if len(times) != 2:
+        raise ValueError("고려훼리 출항 시각 형식 변경")
+    return times
+
+
 def camellia(dates):
     days = {}
     for d in dates:
@@ -267,11 +361,10 @@ def camellia(dates):
             continue
         (on, of), (rn, rf) = min(ow, key=lambda r: r[1]), min(rt, key=lambda r: r[1])
         krw, yen = camellia_fees(page)
-        days[d] = [{"op": "고려훼리 뉴카멜리아", "port": "하카타", "out": f"{d[5:]} 밤 부산 출항", "back": f"{nxt[5:]} 낮 하카타 출항",
+        out, back = camellia_times(page)
+        days[d] = [{"op": "고려훼리 뉴카멜리아", "port": "하카타", "out": out, "back": back,
                     "stayH": None, "seats": None, "krw": of + rf + krw, "yen": yen, "fare": f"{on} / {rn}",
-                    "url": "https://koreaferry.kr/",
-                    # 운항 시각은 수집하지 않아 추정: 하카타 아침 입항 → 12시대 출항, 체크인 1시간 전
-                    "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"}]
+                    "url": "https://koreaferry.kr/", "pickup": None}]
     return {"days": days}
 
 
@@ -511,11 +604,14 @@ def holidays():
 SOURCES = [  # (출처 id, 경로 키, 함수)
     ("daea", "busan-ferry-tsu", daea),
     ("panstar", "busan-ferry-tsu", panstar),
+    ("nova", "busan-ferry-tsu", nova),
     ("camellia", "busan-ferry-fuk", camellia),
     ("google", "busan-air", google_flights),
 ]
 FRESH_H, ALERT_H = 18, 48  # 이 시간 안에 성공했으면 다시 조회하지 않음 / 이만큼 실패가 이어지면 알림
-VALID = {"google": lambda r: "legs" in r}  # 저장 형식이 바뀐 출처는 최근 값이라도 다시 조회한다
+# 저장 형식이 바뀐 출처는 최근 값이라도 다시 조회한다
+VALID = {"google": lambda r: "legs" in r,
+         "camellia": lambda r: all(re.fullmatch(r"\d\d:\d\d", o["back"]) for opts in r["days"].values() for o in opts)}
 
 
 def age_h(st, now):

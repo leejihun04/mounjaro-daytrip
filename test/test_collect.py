@@ -52,6 +52,47 @@ class Camellia(unittest.TestCase):
         self.assertEqual(c.camellia_fees(page), (22000, 1500 + 500 + 3000))
         self.assertEqual(c.camellia_fees(""), (21000, 4900))
 
+    def test_times_per_date_and_old_format_is_refetched(self):
+        page = '<span class="title-dtime">\r\n\t20:00 출항\t</span> <span class="title-dtime">\r\n\t12:30\t</span>'
+        self.assertEqual(c.camellia_times(page), ["20:00", "12:30"])
+        with self.assertRaises(ValueError):
+            c.camellia_times("<html></html>")
+        valid = c.VALID["camellia"]
+        self.assertTrue(valid({"days": {"2026-12-21": [{"back": "12:30"}]}}))
+        self.assertFalse(valid({"days": {"2026-12-21": [{"back": "12-22 낮 하카타 출항"}]}}))
+
+
+class Nova(unittest.TestCase):
+    # 선사 search_price.asp 응답 형식 (히타카츠 부분)
+    COST = {"HTK_s": "40000|40000|40000", "HTK_e": "40000|40000|40000", "HTK_oil_s": 13000, "HTK_tmn_s": 7000,
+            "HTK_oil_e": 13000, "HTK_oilreq_e": 1, "HTK_tmn_e": 500, "HTK_tmnreq_e": 0}
+
+    def test_total_splits_won_and_yen(self):
+        self.assertEqual(c.nova_total(self.COST, "HTK"), (113000, 3500))
+        with self.assertRaises(ValueError):
+            c.nova_total({**self.COST, "HTK_s": "0|0|0", "HTK_e": "0|0|0"}, "HTK")
+
+    def test_product_needs_seats_both_ways(self):
+        ship = lambda dep, arr, frm, to, seats: {"dpt_time_str": dep, "arv_time_str": arr, "orgn_cd": frm, "dest_cd": to,
+            "avail_seat_cnt": 40, "SHIP_CDNAME": "<font>NOVA</font>", "prod_cnt": seats}
+        prices = []
+
+        def request(url, body, headers):
+            if "search_ship" in url:
+                return json.dumps({"shipData": [ship("09:10", "10:20", "PUS", "HTK", {"P001": 9, "P002": 5})] if body["s_dir"] == "s"
+                                   else [ship("15:50", "17:20", "HTK", "PUS", {"P001": 0, "P002": 3})]})
+            if "search_prod" in url:
+                return "".join(f'<li id="sProdList{n}"><span class="ptit">상품{n}</span></li>' for n in ("001", "002"))
+            prices.append(body["prod_cd"])
+            return json.dumps(self.COST)
+
+        with mock.patch.object(c, "request", request):
+            [opt] = c.nova(["2026-12-13"])["days"]["2026-12-13"]
+        self.assertEqual(prices, ["002"])  # 001은 귀국편 잔여석이 없다
+        self.assertEqual((opt["op"], opt["port"], opt["fare"], opt["seats"], opt["krw"], opt["yen"]),
+                         ("스타라인 NOVA", "히타카츠", "상품002", 3, 113000, 3500))
+        self.assertIsNone(opt["pickup"])  # 미쓰시마 왕복 이동을 빼면 1시간뿐이라 배값만 보여 준다
+
 
 class Panstar(unittest.TestCase):
     def test_cheapest_grade_skips_sold_out_and_adds_taxes(self):

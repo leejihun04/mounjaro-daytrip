@@ -7,7 +7,7 @@
     "12.5",
     "15"
   ],
-  "defaultDose": "5",
+  "defaultDose": "2.5",
   "fallbackRate": 8.3671,
   "fallbackRateDate": "2026-11-27",
   "cashback": {
@@ -140,7 +140,7 @@
       "short": "비행기+호텔"
     },
     "busan-ferry-fuk": {
-      "label": "밤배로 후쿠오카",
+      "label": "하카타 · 고려훼리 뉴카멜리아",
       "dest": "fukuoka",
       "local": [
         {
@@ -155,9 +155,18 @@
       ],
       "tag": "배에서 1박",
       "overnight": true,
-      "caution": "하카타에 머무는 시간이 짧아 10시 진료 예약이 꼭 필요합니다. 시간은 추정입니다.",
+      "caution": "부산항 수속은 18:30까지 마치는 편이 안전합니다(선사 안내가 18:30과 19:00으로 다릅니다). 하카타 수속은 11:30까지 완료해야 합니다. 10:00 진료를 예약하고 11:00까지 약을 받아야 귀국편을 탈 수 있으니, 예약을 먼저 잡고 표를 사세요.",
       "nights": 1,
-      "short": "밤배"
+      "short": "뉴카멜리아",
+      "boarding": {
+        "arrive": "07:30",
+        "returnDepart": "12:30",
+        "returnArrive": "18:30",
+        "checkInBy": "11:30",
+        "visitAt": "10:00",
+        "visitBy": "11:00"
+      },
+      "url": "https://www.koreaferry.co.kr/rs/idv/reservation/calendar_index/2/?country=2"
     },
     "busan-ferry-tsu": {
       "label": "배로 대마도 당일치기",
@@ -181,7 +190,7 @@
         }
       ],
       "tag": "당일",
-      "caution": "대마도에는 처방 병원이 없습니다. 미리 온라인 진료를 받고 미쓰시마 야마토 영업소에서 택배로 찾습니다.",
+      "caution": "미쓰시마 영업소까지 이동하는 가정입니다. 진료·배송·영업소 수령을 확인해야 하며 표의 시간은 이동 여유를 계산한 값입니다.",
       "nights": 0,
       "short": "대마도 배"
     }
@@ -193,7 +202,8 @@
       "area": "텐진",
       "url": "https://kr.slim-clinic.beauty/",
       "dest": "fukuoka",
-      "note": "한국어 예약 페이지, 10–19시. 여권 원본 필요. 처방받지 않으면 진찰료 5,500엔."
+      "note": "한국어 예약 페이지, 10–19시. 여권 원본 필요. 처방받지 않으면 진찰료 5,500엔.",
+      "hakataMorning": true
     },
     {
       "id": "mirai",
@@ -201,7 +211,8 @@
       "area": "하카타(나카스카와바타)",
       "url": "https://miraimedical.com/treatment/online/diet/kr/",
       "dest": "fukuoka",
-      "note": "예약제(온라인·LINE). 10–14시, 15:30–19시 진료라 점심에는 닫습니다."
+      "note": "예약제(온라인·LINE). 10–14시, 15:30–19시 진료라 점심에는 닫습니다.",
+      "hakataMorning": true
     },
     {
       "id": "baba",
@@ -217,7 +228,8 @@
       "area": "텐진(다이묘)",
       "url": "https://www.mbcf.jp/",
       "dest": "fukuoka",
-      "note": "공식 LINE으로 「来院希望」을 보내 예약, 10–18시. 의사가 필요하다고 보면 혈액검사 3,300엔."
+      "note": "공식 LINE으로 「来院希望」을 보내 예약, 10–18시. 의사가 필요하다고 보면 혈액검사 3,300엔.",
+      "hakataMorning": true
     },
     {
       "id": "nanairo",
@@ -233,7 +245,8 @@
       "area": "텐진(이마즈)",
       "url": "https://fontana-clinic.jp/kr/",
       "dest": "fukuoka",
-      "note": "웹 또는 카카오톡(fontanaclinic) 예약. 한국어 직원 매일 상주."
+      "note": "웹 또는 카카오톡(fontanaclinic) 예약. 한국어 직원 매일 상주.",
+      "hakataMorning": true
     },
     {
       "id": "cococell",
@@ -241,7 +254,8 @@
       "area": "하카타(나카스카와바타)",
       "url": "https://cococell-clinic.or.jp/mounjaro-ko/",
       "dest": "fukuoka",
-      "note": "예약 필수(웹·LINE). 재고가 적어 전날까지 예약 권장. 최대 12펜."
+      "note": "예약 필수(웹·LINE). 재고가 적어 전날까지 예약 권장. 최대 12펜.",
+      "hakataMorning": true
     },
     {
       "id": "ub",
@@ -336,10 +350,39 @@
     {
       "label": "후쿠오카 비즈니스호텔 — 토요코인 공식 한국어 예약",
       "url": "https://www.toyoko-inn.com/korea/hotel_list/prefecture/40/"
+    },
+    {
+      "label": "카멜리아라인 — 하카타 승선 수속 및 마감",
+      "url": "https://www.camellia-line.co.jp/boarding/"
+    },
+    {
+      "label": "카멜리아라인 — 2027년 1월 운항표",
+      "url": "https://www.camellia-line.co.jp/wp-content/uploads/2026/12/2701.pdf"
+    },
+    {
+      "label": "스타라인 노바 — 선사 예약 및 운임",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24"
     }
   ],
   "skip": [
     "2026-12-31",
     "2027-01-03"
+  ],
+  "tsushimaFerries": [
+    {
+      "source": "daea",
+      "label": "대아고속 씨플라워",
+      "url": "https://www.daea.com/booking/regist/step1"
+    },
+    {
+      "source": "panstar",
+      "label": "팬스타 쓰시마링크",
+      "url": "https://www.panstarcruise.com/product/daemado/info"
+    },
+    {
+      "source": "nova",
+      "label": "스타라인 노바",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24"
+    }
   ]
 }
