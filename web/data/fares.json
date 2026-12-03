@@ -1,20 +1,21 @@
 {
- "updatedAt": "2026-12-03T18:23+09:00",
+ "updatedAt": "2026-12-03T19:23+09:00",
  "status": {
   "daea": {
    "ok": true,
-   "at": "2026-12-03T01:01+09:00",
-   "days": 1
+   "at": "2026-12-03T19:23+09:00"
   },
   "panstar": {
    "ok": true,
-   "at": "2026-12-03T01:02+09:00",
-   "days": 1
+   "at": "2026-12-03T19:23+09:00"
+  },
+  "nova": {
+   "ok": true,
+   "at": "2026-12-03T19:23+09:00"
   },
   "camellia": {
    "ok": true,
-   "at": "2026-12-03T01:07+09:00",
-   "days": 17
+   "at": "2026-12-03T19:23+09:00"
   },
   "google": {
    "ok": true,
@@ -65,6 +66,124 @@
   "daea": {
    "route": "busan-ferry-tsu",
    "days": {
+    "2026-12-04": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 6,
+      "krw": 162000,
+      "yen": 3500,
+      "fare": "실속승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-05": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "07:50→09:20",
+      "back": "15:40→17:10",
+      "stayH": 6.3,
+      "seats": 8,
+      "krw": 142000,
+      "yen": 3500,
+      "fare": "알뜰승선권109",
+      "url": "https://www.daea.com/",
+      "pickup": "미쓰시마 야마토 영업소 11:20–13:10"
+     },
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "11:30→13:00",
+      "back": "15:40→17:10",
+      "stayH": 2.7,
+      "seats": 17,
+      "krw": 132000,
+      "yen": 3500,
+      "fare": "알뜰승선권99",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-06": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "16:20→17:50",
+      "stayH": 5.2,
+      "seats": 10,
+      "krw": 162000,
+      "yen": 3500,
+      "fare": "실속승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-07": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 6,
+      "krw": 162000,
+      "yen": 3500,
+      "fare": "실속승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-09": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 18,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "12월당일특가승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-10": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "이즈하라",
+      "out": "09:20→11:50",
+      "back": "15:00→17:30",
+      "stayH": 3.2,
+      "seats": 16,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "특가승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-11": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 19,
+      "krw": 82000,
+      "yen": 3500,
+      "fare": "당일알뜰승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
     "2026-12-12": [
      {
       "op": "대아고속 씨플라워",
@@ -72,12 +191,411 @@
       "out": "07:50→09:20",
       "back": "15:40→17:10",
       "stayH": 6.3,
-      "seats": 13,
+      "seats": 14,
+      "krw": 142000,
+      "yen": 3500,
+      "fare": "알뜰승선권109",
+      "url": "https://www.daea.com/",
+      "pickup": "미쓰시마 야마토 영업소 11:20–13:10"
+     },
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "11:30→13:00",
+      "back": "15:40→17:10",
+      "stayH": 2.7,
+      "seats": 8,
+      "krw": 132000,
+      "yen": 3500,
+      "fare": "알뜰승선권99",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-15": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "이즈하라",
+      "out": "09:20→11:50",
+      "back": "15:00→17:30",
+      "stayH": 3.2,
+      "seats": 8,
+      "krw": 182000,
+      "yen": 3500,
+      "fare": "실속승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-16": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 22,
+      "krw": 82000,
+      "yen": 3500,
+      "fare": "당일알뜰승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-18": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 18,
+      "krw": 82000,
+      "yen": 3500,
+      "fare": "당일알뜰승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-20": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "12:50→14:20",
+      "stayH": 1.7,
+      "seats": 8,
       "krw": 162000,
       "yen": 3500,
       "fare": "실속승선권",
       "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-22": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "이즈하라",
+      "out": "09:20→11:50",
+      "back": "15:00→17:30",
+      "stayH": 3.2,
+      "seats": 7,
+      "krw": 102000,
+      "yen": 3500,
+      "fare": "착한승선권49",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-23": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 9,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "착한승선권59",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-27": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "16:20→17:50",
+      "stayH": 5.2,
+      "seats": 14,
+      "krw": 102000,
+      "yen": 3500,
+      "fare": "착한승선권69",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-29": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "이즈하라",
+      "out": "09:20→11:50",
+      "back": "15:00→17:30",
+      "stayH": 3.2,
+      "seats": 10,
+      "krw": 83900,
+      "yen": 3500,
+      "fare": "당일특가승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-02": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "16:20→17:50",
+      "stayH": 5.2,
+      "seats": 22,
+      "krw": 132000,
+      "yen": 3500,
+      "fare": "알뜰승선권99",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-03": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "16:20→17:50",
+      "stayH": 5.2,
+      "seats": 11,
+      "krw": 102000,
+      "yen": 3500,
+      "fare": "착한승선권69",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-04": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 14,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "착한승선권59",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-05": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "이즈하라",
+      "out": "09:20→11:50",
+      "back": "14:15→17:10",
+      "stayH": 2.4,
+      "seats": 20,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "착한승선권39",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-06": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 12,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "착한승선권59",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-07": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "이즈하라",
+      "out": "09:20→11:50",
+      "back": "14:15→17:10",
+      "stayH": 2.4,
+      "seats": 19,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "특가승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-08": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 15,
+      "krw": 102000,
+      "yen": 3500,
+      "fare": "특가승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-09": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "07:50→09:20",
+      "back": "15:40→17:10",
+      "stayH": 6.3,
+      "seats": 14,
+      "krw": 142000,
+      "yen": 3500,
+      "fare": "알뜰승선권109",
+      "url": "https://www.daea.com/",
       "pickup": "미쓰시마 야마토 영업소 11:20–13:10"
+     },
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "11:30→13:00",
+      "back": "15:40→17:10",
+      "stayH": 2.7,
+      "seats": 16,
+      "krw": 132000,
+      "yen": 3500,
+      "fare": "알뜰승선권99",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-10": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "16:20→17:50",
+      "stayH": 5.2,
+      "seats": 16,
+      "krw": 102000,
+      "yen": 3500,
+      "fare": "착한승선권69",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-11": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 17,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "착한승선권59",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-12": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "이즈하라",
+      "out": "09:20→11:50",
+      "back": "14:15→17:10",
+      "stayH": 2.4,
+      "seats": 12,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "착한승선권39",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-13": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 20,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "착한승선권59",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-14": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "이즈하라",
+      "out": "09:20→11:50",
+      "back": "14:15→17:10",
+      "stayH": 2.4,
+      "seats": 19,
+      "krw": 92000,
+      "yen": 3500,
+      "fare": "특가승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-15": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 19,
+      "krw": 102000,
+      "yen": 3500,
+      "fare": "특가승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-16": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "07:50→09:20",
+      "back": "15:40→17:10",
+      "stayH": 6.3,
+      "seats": 9,
+      "krw": 142000,
+      "yen": 3500,
+      "fare": "알뜰승선권109",
+      "url": "https://www.daea.com/",
+      "pickup": "미쓰시마 야마토 영업소 11:20–13:10"
+     },
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "11:30→13:00",
+      "back": "15:40→17:10",
+      "stayH": 2.7,
+      "seats": 12,
+      "krw": 132000,
+      "yen": 3500,
+      "fare": "알뜰승선권99",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-17": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "16:40→18:10",
+      "stayH": 5.5,
+      "seats": 14,
+      "krw": 102000,
+      "yen": 3500,
+      "fare": "착한승선권69",
+      "url": "https://www.daea.com/",
+      "pickup": null
      }
     ]
    }
@@ -85,6 +603,274 @@
   "panstar": {
    "route": "busan-ferry-tsu",
    "days": {
+    "2026-12-05": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "히타카츠",
+      "out": "08:40→10:00",
+      "back": "16:40→18:00",
+      "stayH": 6.7,
+      "seats": 1,
+      "krw": 200000,
+      "yen": 0,
+      "fare": "할인/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": "미쓰시마 야마토 영업소 12:00–14:10"
+     },
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "히타카츠",
+      "out": "12:20→13:40",
+      "back": "16:40→18:00",
+      "stayH": 3.0,
+      "seats": 32,
+      "krw": 200000,
+      "yen": 0,
+      "fare": "할인/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-08": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "히타카츠",
+      "out": "08:40→10:00",
+      "back": "15:00→16:20",
+      "stayH": 5.0,
+      "seats": 23,
+      "krw": 255500,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-10": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "히타카츠",
+      "out": "08:40→10:00",
+      "back": "15:00→16:20",
+      "stayH": 5.0,
+      "seats": 42,
+      "krw": 265500,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-15": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "히타카츠",
+      "out": "08:40→10:00",
+      "back": "15:00→16:20",
+      "stayH": 5.0,
+      "seats": 42,
+      "krw": 265500,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-17": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "히타카츠",
+      "out": "08:40→10:00",
+      "back": "15:00→16:20",
+      "stayH": 5.0,
+      "seats": 35,
+      "krw": 265500,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-22": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "히타카츠",
+      "out": "08:40→10:00",
+      "back": "15:00→16:20",
+      "stayH": 5.0,
+      "seats": 47,
+      "krw": 265500,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2027-01-03": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "히타카츠",
+      "out": "08:40→10:00",
+      "back": "13:30→14:50",
+      "stayH": 3.5,
+      "seats": 65,
+      "krw": 265500,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-04": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "이즈하라",
+      "out": "08:40→11:20",
+      "back": "15:30→17:50",
+      "stayH": 4.2,
+      "seats": 12,
+      "krw": 250200,
+      "yen": 0,
+      "fare": "일반/할인",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": "미쓰시마 야마토 영업소 12:05–14:15"
+     }
+    ],
+    "2026-12-06": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "이즈하라",
+      "out": "10:20→12:40",
+      "back": "15:30→17:50",
+      "stayH": 2.8,
+      "seats": 42,
+      "krw": 325700,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-07": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "이즈하라",
+      "out": "10:20→12:40",
+      "back": "15:30→17:50",
+      "stayH": 2.8,
+      "seats": 33,
+      "krw": 325700,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-13": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "이즈하라",
+      "out": "10:20→12:40",
+      "back": "15:30→17:50",
+      "stayH": 2.8,
+      "seats": 24,
+      "krw": 365700,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-16": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "이즈하라",
+      "out": "08:40→11:20",
+      "back": "15:30→17:50",
+      "stayH": 4.2,
+      "seats": 36,
+      "krw": 325700,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": "미쓰시마 야마토 영업소 12:05–14:15"
+     }
+    ],
+    "2026-12-20": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "이즈하라",
+      "out": "10:20→12:40",
+      "back": "15:30→17:50",
+      "stayH": 2.8,
+      "seats": 32,
+      "krw": 325700,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-21": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "이즈하라",
+      "out": "10:20→12:40",
+      "back": "15:30→17:50",
+      "stayH": 2.8,
+      "seats": 11,
+      "krw": 305700,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-23": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "이즈하라",
+      "out": "08:40→11:20",
+      "back": "15:30→17:50",
+      "stayH": 4.2,
+      "seats": 20,
+      "krw": 325700,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": "미쓰시마 야마토 영업소 12:05–14:15"
+     }
+    ],
+    "2026-12-28": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "이즈하라",
+      "out": "10:20→12:40",
+      "back": "15:30→17:50",
+      "stayH": 2.8,
+      "seats": 38,
+      "krw": 345700,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-30": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "이즈하라",
+      "out": "08:40→11:20",
+      "back": "15:30→17:50",
+      "stayH": 4.2,
+      "seats": 20,
+      "krw": 345700,
+      "yen": 0,
+      "fare": "일반/일반",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": "미쓰시마 야마토 영업소 12:05–14:15"
+     }
+    ],
     "2027-01-04": [
      {
       "op": "팬스타 쓰시마링크",
@@ -92,12 +878,377 @@
       "out": "08:40→11:20",
       "back": "15:30→17:50",
       "stayH": 4.2,
-      "seats": 67,
+      "seats": 63,
       "krw": 305700,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
       "pickup": "미쓰시마 야마토 영업소 12:05–14:15"
+     }
+    ]
+   }
+  },
+  "nova": {
+   "route": "busan-ferry-tsu",
+   "days": {
+    "2026-12-04": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "12:30→13:50",
+      "back": "16:10→17:40",
+      "stayH": 2.3,
+      "seats": 3,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-05": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 7,
+      "krw": 103000,
+      "yen": 3500,
+      "fare": "7만특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-06": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "15:50→17:20",
+      "stayH": 5.5,
+      "seats": 7,
+      "krw": 113000,
+      "yen": 3500,
+      "fare": "당일특가 승선권",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-07": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 2,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-08": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 2,
+      "krw": 93000,
+      "yen": 3500,
+      "fare": "6만특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-09": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 4,
+      "krw": 93000,
+      "yen": 3500,
+      "fare": "6만특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-10": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 2,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-11": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 1,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-12": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "12:30→13:50",
+      "back": "16:10→17:40",
+      "stayH": 2.3,
+      "seats": 9,
+      "krw": 93000,
+      "yen": 3500,
+      "fare": "6만특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-13": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "15:50→17:20",
+      "stayH": 5.5,
+      "seats": 9,
+      "krw": 113000,
+      "yen": 3500,
+      "fare": "당일특가 승선권",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-14": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 4,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-15": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 2,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-17": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 4,
+      "krw": 103000,
+      "yen": 3500,
+      "fare": "주중 7만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-18": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 1,
+      "krw": 103000,
+      "yen": 3500,
+      "fare": "주중 7만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-19": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 9,
+      "krw": 113000,
+      "yen": 3500,
+      "fare": "당일특가 승선권",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-20": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "15:50→17:20",
+      "stayH": 5.5,
+      "seats": 7,
+      "krw": 113000,
+      "yen": 3500,
+      "fare": "당일특가 승선권",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-22": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 4,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-23": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 2,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-25": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "12:30→13:50",
+      "back": "16:10→17:40",
+      "stayH": 2.3,
+      "seats": 5,
+      "krw": 123000,
+      "yen": 3500,
+      "fare": "9만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-29": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 2,
+      "krw": 93000,
+      "yen": 3500,
+      "fare": "6만특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-30": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 5,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-31": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "12:30→13:50",
+      "back": "16:10→17:40",
+      "stayH": 2.3,
+      "seats": 8,
+      "krw": 93000,
+      "yen": 3500,
+      "fare": "6만특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2027-01-01": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:30",
+      "back": "12:30→13:50",
+      "stayH": 2.0,
+      "seats": 3,
+      "krw": 153000,
+      "yen": 3500,
+      "fare": "12만특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2027-01-03": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:30",
+      "back": "15:50→17:10",
+      "stayH": 5.3,
+      "seats": 3,
+      "krw": 153000,
+      "yen": 3500,
+      "fare": "12만특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
      }
     ]
    }
@@ -109,255 +1260,255 @@
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "12-21 밤 부산 출항",
-      "back": "12-22 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 161000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (50% 할인)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2026-12-25": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "12-25 밤 부산 출항",
-      "back": "12-26 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 249000,
       "yen": 4900,
       "fare": "2등 일반실 (일반할인) / 2등 일반실 (일반할인)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-02": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-02 밤 부산 출항",
-      "back": "01-03 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 201000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (20%할인)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-03": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-03 밤 부산 출항",
-      "back": "01-04 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 201000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅲ) / 2등 일반실 (실속 할인Ⅲ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-04": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-04 밤 부산 출항",
-      "back": "01-05 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 316000,
       "yen": 4900,
       "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅰ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-05": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-05 밤 부산 출항",
-      "back": "01-06 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 171000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅰ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-06": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-06 밤 부산 출항",
-      "back": "01-07 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 171000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅰ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-07": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-07 밤 부산 출항",
-      "back": "01-08 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 191000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅲ) / 2등 일반실 (실속 할인Ⅱ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-08": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-08 밤 부산 출항",
-      "back": "01-09 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 211000,
       "yen": 4900,
       "fare": "2등 일반실 (20%할인) / 2등 일반실 (실속 할인Ⅲ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-09": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-09 밤 부산 출항",
-      "back": "01-10 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 336000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅲ) / 특등실  1인  (25%할인)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-10": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-10 밤 부산 출항",
-      "back": "01-11 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 201000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅲ) / 2등 일반실 (실속 할인Ⅲ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-11": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-11 밤 부산 출항",
-      "back": "01-12 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 326000,
       "yen": 4900,
       "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅱ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-12": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-12 밤 부산 출항",
-      "back": "01-13 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
-      "krw": 181000,
+      "krw": 326000,
       "yen": 4900,
-      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅱ)",
+      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅱ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-13": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-13 밤 부산 출항",
-      "back": "01-14 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 181000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅱ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-15": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-15 밤 부산 출항",
-      "back": "01-16 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 211000,
       "yen": 4900,
       "fare": "2등 일반실 (20%할인) / 2등 일반실 (실속 할인Ⅲ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-16": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-16 밤 부산 출항",
-      "back": "01-17 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 211000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅲ) / 2등 일반실 (20%할인)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ],
     "2027-01-17": [
      {
       "op": "고려훼리 뉴카멜리아",
       "port": "하카타",
-      "out": "01-17 밤 부산 출항",
-      "back": "01-18 낮 하카타 출항",
+      "out": "20:00",
+      "back": "12:30",
       "stayH": null,
       "seats": null,
       "krw": 201000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅲ) / 2등 일반실 (실속 할인Ⅲ)",
       "url": "https://koreaferry.kr/",
-      "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"
+      "pickup": null
      }
     ]
    }
