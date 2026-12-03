@@ -3,54 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>마운자로 일본에서 사 오면 얼마나 쌀까 · 부산 출발</title>
-  <meta name="description" content="마운자로를 국내에서 살 때와 후쿠오카·대마도 당일치기(항공·배)로 사 올 때 총비용을 경로·클리닉별로 비교합니다." />
-  <meta name="theme-color" content="#e8402a" />
+  <title>마운자로, 일본에서 사 오면 얼마나 쌀까 · 부산 출발</title>
+  <meta name="description" content="마운자로를 국내에서 매달 살 때와 부산에서 후쿠오카·대마도로 사 올 때(당일치기·1박)의 3개월 총비용을 비교하고, 언제 가장 싼지 달력으로 보여 줍니다." />
+  <meta name="theme-color" content="#0f2a44" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main>
-    <header>
-      <h1>마운자로, 일본에서 사 오면 얼마나 쌀까?</h1>
-      <p class="sub">부산 출발 기준. 약을 실제로 받아 올 수 있는 날만 골라 교통비·식비까지 더했습니다.</p>
+    <header class="top">
+      <h1>마운자로, 일본에서 사 오면<br />얼마나 쌀까?</h1>
+      <p class="sub">부산 출발 · 국내 월 1팩 구매와 일본 3개월치 여행 비용 비교</p>
     </header>
 
-    <form id="form">
-      <label>용량 <select id="dose"></select></label>
-      <label>수량
-        <select id="months">
-          <option value="1">1개월 (4펜)</option>
-          <option value="2">2개월 (8펜)</option>
-          <option value="3" selected>3개월 (12펜)</option>
-        </select>
-      </label>
-      <label class="check"><input id="cashback" type="checkbox" /> 국내는 25% 적립(동백전+페이스사인) 받고 산다면</label>
-    </form>
+    <section class="panel controls" aria-label="조건 선택">
+      <h2 class="sr-only">조건</h2>
+      <fieldset><legend>용량</legend><div class="doses" id="doses"></div></fieldset>
+      <details class="settings">
+        <summary>국내 가격·동백전·호텔비 설정</summary>
+        <div class="row">
+          <div class="field"><label for="base">국내 가격 기준</label><select id="base"></select></div>
+          <div class="field stay"><label for="hotel">호텔 1박 기본값</label><span class="money"><input id="hotel" type="number" inputmode="numeric" step="1" min="1" aria-describedby="hotel-note" /><em>엔</em></span><small id="hotel-note">1인 비즈니스호텔 추정 · 금·토·일 할증</small></div>
+        </div>
+        <label class="check"><input id="cashback" type="checkbox" aria-describedby="cashback-note" /> <span>동백전 10% 적용</span></label>
+        <small id="cashback-note"></small>
+      </details>
+    </section>
 
-    <section id="answer" aria-live="polite"></section>
-    <section id="cards" aria-label="가는 방법별 가장 싼 일정"></section>
+    <section id="answer" class="answer" aria-live="polite"></section>
 
-    <section class="notice">
-      <h2>가기 전에 꼭</h2>
+    <section aria-labelledby="h-compare">
+      <h2 id="h-compare" class="sec">가는 방법별로 비교</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section aria-labelledby="h-when">
+      <h2 id="h-when" class="sec">언제 가면 쌀까</h2>
+      <div id="weeks" class="panel weeks"></div>
+      <div class="panel cal-panel">
+        <label for="calendar-route">달력에 보일 방법</label>
+        <select id="calendar-route"></select>
+        <p id="weekBest" class="week-best"></p>
+        <div id="cal"></div>
+      </div>
+    </section>
+
+    <section class="panel notes" aria-labelledby="h-notes">
+      <h2 id="h-notes">가기 전에 꼭 확인하세요</h2>
       <ul>
-        <li><b>클리닉 예약을 먼저</b> 잡고 표를 사세요. 클리닉 빈자리는 바바 토털케어 클리닉만 예약 달력에서 확인하고, 나머지 클리닉은 직접 확인하세요.</li>
-        <li><b>12펜(3개월분)까지만</b> 들고 들어올 수 있습니다. 처방전과 영수증을 챙기세요.</li>
+        <li><b>클리닉 예약을 먼저</b> 잡고 표를 사세요. 클리닉 빈자리는 바바 토털케어 클리닉만 예약 달력에서 확인하고, 나머지는 직접 확인해야 합니다.</li>
+        <li>자가치료용으로 처방받은 마운자로는 <b>3개월분(12펜)</b>이 수량 기준입니다. 처방전과 영수증을 챙기고 <a href="https://customs.go.kr/kimpo/na/ntt/selectNttInfo.do?bbsId=1545&amp;mi=4155&amp;nttSn=10183343">관세청 안내</a>를 확인하세요.</li>
         <li><b>되팔거나 나눠 주면 불법</b>입니다(5년 이하 징역 또는 5천만 원 이하 벌금).</li>
         <li>전문의약품입니다. 용량은 진료한 의사의 판단을 따르세요.</li>
       </ul>
       <details>
-        <summary>계산 기준과 더 알아둘 점</summary>
+        <summary>계산 기준</summary>
         <ul>
-          <li>후쿠오카는 입국·시내 이동 1시간 15분, 진료 1시간, 출발 2시간 전 텐진 출발로 잡았습니다. 대마도는 입국·이동과 수령 대기 1시간 30분, 출항 1시간 전 도착을 넣었습니다. 줄이 길면 더 걸립니다.</li>
-          <li>12/31~1/3은 휴진이 많아 뺐습니다. 클리닉마다 정기 휴진일과 공휴일 휴진, 연말 휴진, 사전 진료 기한은 공식 페이지에서 받아 적용합니다.</li>
-          <li>국내 약값과 진료비는 닥터나우의 부산 최저가(2.5mg)와 전국 최저가(그 밖의 용량)를 매일 받아 옵니다. 그 밖의 용량의 8·12펜은 4펜 가격에 개월 수를 곱한 값입니다.</li>
-          <li>클리닉 가격과 휴진일, 항공·배 운임, 국내 약값, 일본 공휴일은 누군가 손으로 고치지 않고 매일 공식 페이지에서 자동으로 받아 옵니다. 받아 오지 못한 출처는 직전 값을 쓰고 화면 아래에 적어 둡니다.</li>
-          <li>대마도처럼 온라인 진료 후 택배로 받는 방식이 휴대 반입 기준에 맞는지는 관세청(125)에 확인하세요.</li>
-          <li>짧은 간격으로 반복해서 들여오면 통관이 보류될 수 있습니다. 해외 카드 수수료는 빠져 있습니다.</li>
+          <li>국내는 <b>매달 1팩씩 3개월</b> 사는 것으로 계산합니다. 진료비와 동백전 캐시백(한 달 50만 원 결제분까지)을 매달 적용합니다.</li>
+          <li>일본은 한 번에 12펜을 받아 오는 비용을 계산합니다. 약값·진료비·배송비에 왕복 교통비와 현지 식비·교통비, 숙박비를 더합니다.</li>
+          <li>후쿠오카는 입국·시내 이동 1시간 15분, 진료 1시간, 출발 2시간 전 텐진 출발로 잡았습니다. 대마도는 입국·이동과 수령 대기 1시간 30분, 출항 1시간 전 도착을 넣었습니다.</li>
+          <li>호텔 1박은 15:45까지 도착하는 편을 이용해 당일 진료를 받고, 다음 날 귀국하는 일정입니다. 이른 귀국은 오전 10시 전 출발편 중 최저가를 따로 비교합니다. 후쿠오카공항 국제선 1층은 05:00~22:40에 운영합니다.</li>
+          <li>12/31~1/3은 휴진이 많아 뺐습니다. 클리닉별 정기 휴진·공휴일 휴진·연말 휴진·사전 진료 기한은 공식 페이지에서 받아 적용합니다.</li>
+          <li>대마도처럼 온라인 진료 후 택배로 받는 방식이 휴대 반입 기준에 맞는지는 관세청(125)에 확인하세요. 짧은 간격으로 반복해서 들여오면 통관이 보류될 수 있습니다.</li>
+          <li>네이버페이 페이스사인 10% 적립은 2026년 11월 30일에 끝나 계산에 넣지 않았습니다.</li>
         </ul>
-        <p id="rate" class="muted"></p>
       </details>
       <details><summary>출처</summary><ul id="sources"></ul></details>
+      <p id="rate" class="fresh"></p>
       <p class="muted">비공식 참고용입니다. 가격은 출발 전에 다시 확인하세요.</p>
     </section>
   </main>

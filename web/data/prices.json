@@ -7,13 +7,96 @@
     "12.5",
     "15"
   ],
+  "defaultDose": "5",
   "fallbackRate": 8.3671,
   "fallbackRateDate": "2026-11-27",
+  "cashback": {
+    "label": "동백전 캐시백",
+    "pct": 10,
+    "cap": 500000,
+    "note": "가맹점 매출 10억 원 이하 10% · 캐시백은 한 달 50만 원 결제분까지 적용"
+  },
+  "domesticBoards": [
+    {
+      "id": "mine",
+      "label": "다니던 병원 가격표",
+      "asOf": "2026-12-03",
+      "withConsult": false,
+      "per4": {
+        "2.5": 282000,
+        "5": 373000,
+        "7.5": 527000,
+        "10": 527000,
+        "12.5": 676000,
+        "15": 676000
+      },
+      "note": "병원에 걸려 있는 가격표 사진. 진료비 포함 여부는 확인하지 못해 부산 최저 진료비를 따로 더한다.",
+      "cashback": true
+    },
+    {
+      "id": "jongno",
+      "label": "종로 저가 약국 가격표",
+      "asOf": "2026-10-23",
+      "withConsult": false,
+      "url": "https://blog.naver.com/PostView.naver?blogId=min_ttoni&logNo=224451189892",
+      "per4": {
+        "2.5": 278000,
+        "5": 368000,
+        "7.5": 520000,
+        "10": 520000
+      },
+      "note": "네이버 블로그 후기에 찍힌 약국 가격표. 처방비는 따로 낸다."
+    },
+    {
+      "id": "glp1",
+      "label": "원내 처방 병원 하위 10% (GLP-1 위키)",
+      "asOf": "2026-11-26",
+      "withConsult": true,
+      "url": "https://glp1.co.kr/price/compare",
+      "per4": {
+        "2.5": 300000,
+        "5": 390000,
+        "7.5": 540000,
+        "10": 540000,
+        "12.5": 700000,
+        "15": 700000
+      },
+      "note": "병원 300곳 이상이 공개한 원내 처방가(진료비 포함) 중 낮은 10%."
+    },
+    {
+      "id": "busan",
+      "label": "부산 병원 최저가 (메디시세)",
+      "asOf": "2026-08-31",
+      "withConsult": true,
+      "url": "https://medisise.co.kr/mounjaro/busan",
+      "per4": {
+        "2.5": 300000,
+        "5": 390000,
+        "7.5": 540000,
+        "10": 540000,
+        "12.5": 720000,
+        "15": 748000
+      },
+      "note": "진료비 포함.",
+      "cashback": true
+    }
+  ],
+  "stay": {
+    "hotel": {
+      "label": "호텔 1박 (1인, 저가 비즈니스호텔)",
+      "yen": 10000,
+      "weekend": {
+        "5": 1.4,
+        "6": 2.3,
+        "0": 1.2
+      }
+    }
+  },
   "trips": {
     "busan-air": {
-      "label": "비행기로 후쿠오카",
+      "label": "비행기 당일치기",
       "dest": "fukuoka",
-      "search": "https://flight.naver.com/flights/international/PUS-FUK-{d}/FUK-PUS-{d}?adult=1&fareType=Y",
+      "search": "https://flight.naver.com/flights/international/PUS-FUK-{out}/FUK-PUS-{back}?adult=1&fareType=Y",
       "local": [
         {
           "item": "공항 국제선↔텐진 특급버스 왕복 (편도 500엔)",
@@ -25,7 +108,36 @@
         }
       ],
       "tag": "당일",
-      "caution": "편도 2장을 더한 가격이라, 왕복으로 예약하면 더 쌀 수 있습니다."
+      "caution": "편도 두 장을 더한 가격이라 왕복으로 예약하면 더 쌀 수 있습니다.",
+      "nights": 0,
+      "short": "비행기 당일"
+    },
+    "busan-air-hotel": {
+      "label": "비행기 + 호텔 1박",
+      "dest": "fukuoka",
+      "nights": 1,
+      "stay": "hotel",
+      "backBy": "23:59",
+      "tag": "1박",
+      "search": "https://flight.naver.com/flights/international/PUS-FUK-{out}/FUK-PUS-{back}?adult=1&fareType=Y",
+      "hotelSearch": "https://www.google.com/travel/search?q=%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4%20%ED%95%98%EC%B9%B4%ED%83%80%20%ED%85%90%EC%A7%84%20%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%ED%98%B8%ED%85%94&checkin={out}&checkout={back}&adults=1&hl=ko&curr=KRW",
+      "local": [
+        {
+          "item": "공항 국제선↔텐진 버스 왕복 (편도 500엔)",
+          "yen": 1000
+        },
+        {
+          "item": "시내 지하철·버스",
+          "yen": 600,
+          "estimate": true
+        },
+        {
+          "item": "식사 3끼 (점심·저녁·아침)",
+          "yen": 4500
+        }
+      ],
+      "caution": "가는 날 클리닉에 들르고 하루 묵은 뒤 다음 날 돌아옵니다. 호텔 가격은 1인 저가 비즈니스호텔 기준이고 금·토·일 밤은 더 비쌉니다.",
+      "short": "비행기+호텔"
     },
     "busan-ferry-fuk": {
       "label": "밤배로 후쿠오카",
@@ -43,10 +155,12 @@
       ],
       "tag": "배에서 1박",
       "overnight": true,
-      "caution": "하카타에 머무는 시간이 짧아 10시 진료 예약이 꼭 필요합니다. 시간은 추정입니다."
+      "caution": "하카타에 머무는 시간이 짧아 10시 진료 예약이 꼭 필요합니다. 시간은 추정입니다.",
+      "nights": 1,
+      "short": "밤배"
     },
     "busan-ferry-tsu": {
-      "label": "배로 대마도",
+      "label": "배로 대마도 당일치기",
       "dest": "tsushima",
       "local": [
         {
@@ -67,7 +181,9 @@
         }
       ],
       "tag": "당일",
-      "caution": "대마도에는 처방 병원이 없습니다. 미리 온라인 진료를 받고 미쓰시마 야마토 영업소에서 택배로 찾습니다."
+      "caution": "대마도에는 처방 병원이 없습니다. 미리 온라인 진료를 받고 미쓰시마 야마토 영업소에서 택배로 찾습니다.",
+      "nights": 0,
+      "short": "대마도 배"
     }
   },
   "clinics": [
@@ -188,6 +304,38 @@
     {
       "label": "福岡市 — 博多港 국제터미널 교통 안내",
       "url": "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/access.html"
+    },
+    {
+      "label": "네이버 블로그 — 종로 마운자로 가격표 후기 (2026-10)",
+      "url": "https://blog.naver.com/PostView.naver?blogId=min_ttoni&logNo=224451189892"
+    },
+    {
+      "label": "GLP-1 위키 — 마운자로 용량별 원내 처방 가격 (2026-11-26)",
+      "url": "https://glp1.co.kr/price/compare"
+    },
+    {
+      "label": "메디시세 — 부산 마운자로 병원 최저가 (2026-08)",
+      "url": "https://medisise.co.kr/mounjaro/busan"
+    },
+    {
+      "label": "부산 동백전 — 캐시백율 10%·월 50만 원 적용 한도 (고객센터 FAQ)",
+      "url": "https://busandong100.kr/cs/faq"
+    },
+    {
+      "label": "네이버페이 페이스사인 10% 적립 — 2026-11-30 종료",
+      "url": "https://campaign2.naver.com/npay/facesign_10/"
+    },
+    {
+      "label": "후쿠오카공항 공식 안내 — 국제선 터미널 운영시간",
+      "url": "https://www.fukuoka-airport.jp/en/help/"
+    },
+    {
+      "label": "StayRanker — 후쿠오카 텐진 숙박비 실측 (2026-11-27)",
+      "url": "https://stayranker.com/japan/fukuoka/where-to-stay/tenjin"
+    },
+    {
+      "label": "후쿠오카 비즈니스호텔 — 토요코인 공식 한국어 예약",
+      "url": "https://www.toyoko-inn.com/korea/hotel_list/prefecture/40/"
     }
   ],
   "skip": [

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { drugYen, japanTotal, domesticCost, domesticTotal, localKrw, rank, liveOptions, clinicOpen, plans,
+import { drugYen, japanTotal, domesticCost, cheapestWeek, localKrw, rank, liveOptions, clinicOpen, plans,
   mergeClinics } from '../web/calc.js';
 
 test('실시간 교통편: 경로별 필터, 엔화 환산 후 싼 순', () => {
@@ -44,18 +44,53 @@ test('일본 총액 = (약값+초진료)×환율 + 교통 + 경비', () => {
   assert.equal(japanTotal(a, '5', 1, 8, trip), null);
 });
 
-test('국내: 2.5mg은 부산 최저가, 다른 용량은 전국 최저가 × 개월 + 부산 진료비', () => {
-  const dn = { drug: { min: [275500, 552000, 828000], avg: [293720, 587240, 872960] },
-               consult: { min: [2900, 5000, 5000], avg: [21200, 41000, 48630] },
-               byDose: { '2.5': 272000, '5': 360000 } };
-  const c25 = domesticCost(dn, '2.5', 3);
-  assert.deepEqual([c25.drug, c25.consult, c25.drugAvg, c25.consultAvg], [828000, 5000, 872960, 48630]);
-  const c5 = domesticCost(dn, '5', 2);
-  assert.deepEqual([c5.drug, c5.consult, c5.drugAvg], [720000, 5000, undefined]);
-  assert.equal(domesticCost(dn, '7.5', 1), null);      // 그 용량의 가격을 받아 오지 못했으면
-  assert.equal(domesticCost(null, '5', 1), null);
-  assert.equal(domesticTotal(c25), 833000);
-  assert.equal(domesticTotal(c25, 25), 624750);
+test('국내는 월 1팩 진료비와 가맹점 캐시백을 매달 계산한다', () => {
+  const dn = { drug: { min: [275500, 552000, 828000] }, consult: { min: [2900, 5000, 5000] },
+    byDose: { '2.5': 272000, '5': 360000 } };
+  const data = { cashback: { pct: 10, cap: 500000 }, domesticBoards: [
+    { id: 'local', cashback: true, per4: { '5': 373000, '7.5': 527000 } },
+    { id: 'seoul', per4: { '5': 368000 } },
+    { id: 'included', withConsult: true, per4: { '5': 390000 } },
+  ] };
+  assert.deepEqual(domesticCost('pharmacy', data, dn, '2.5', 3, true),
+    { month: 274900, drug: 272000, consult: 2900, cashback: 0, total: 824700 });
+  assert.equal(domesticCost('local', data, dn, '5', 3, true).total, 1015800);
+  assert.equal(domesticCost('local', data, dn, '7.5', 3, true).cashback, 50000);
+  assert.equal(domesticCost('seoul', data, dn, '5', 3, true).cashback, 0);
+  assert.equal(domesticCost('included', data, null, '5', 3).total, 1170000);
+  assert.equal(domesticCost('seoul', data, dn, '15', 3), null);
+  assert.equal(domesticCost('pharmacy', data, null, '5', 3), null);
+});
+
+test('호텔은 다음 날 귀국하고 도착 후 예약 가능한 클리닉과 요일 숙박비를 계산한다', () => {
+  const leg = (dep, arr, price) => ({ dep, arr, price, name: 'A' });
+  const outbound = '2026-12-05', back = '2026-12-06';
+  const fares = { bySource: { google: { legs: {
+    out: { [outbound]: [leg('16:00', '17:00', 1), leg('14:00', '15:00', 2), leg('08:00', '09:00', 50)] },
+    back: { [outbound]: [leg('09:00', '10:00', 1)], [back]: [leg('18:00', '19:00', 10), leg('09:00', '10:00', 80)] },
+  } } } };
+  const trip = { stay: 'hotel', dest: 'fukuoka', backBy: '23:59', search: 'https://example.com/{out}/{back}' };
+  const data = { trips: { hotel: trip }, clinics: [
+    { dest: 'fukuoka', prices: { '5': 100 }, slots: { [outbound]: ['10:00', '11:00'] } },
+    { dest: 'fukuoka', prices: { '5': 400 } },
+  ] };
+  const search = f => plans(f, data, 'hotel', '5', 3, 10, 20000, '2026-12-03', { yen: 100, weekend: { 6: 2.3 } });
+  const [plan] = search(fares);
+  assert.equal(plan.total, 5360);
+  assert.equal(plan.opt.out, '08:00→09:00');
+  assert.equal(plan.opt.backDate, back);
+  assert.equal(plan.opt.url, 'https://example.com/20261205/20261206');
+  assert.deepEqual(plan.slots, ['11:00']);
+  trip.backBy = '09:59';
+  assert.equal(search(fares)[0].total, 5430);
+  assert.deepEqual(search({ bySource: { google: { days: {} } } }), []);
+});
+
+test('저렴한 주는 출발 가능일의 중간값으로 고른다', () => {
+  const list = [['2026-12-06', 1], ['2026-12-07', 10], ['2026-12-08', 20], ['2026-12-09', 30], ['2026-12-10', 40]]
+    .map(([date, total]) => ({ date, total }));
+  assert.equal(cheapestWeek(list).median, 25);
+  assert.equal(cheapestWeek([]), null);
 });
 
 test('현지 교통·식비 합계', () => {
@@ -128,5 +163,5 @@ test('prices.json · fares.json 형식', () => {
     assert.ok(d.clinics.some(c => c.id === id), id);
     for (const k of Object.keys(rec.prices)) assert.ok(d.doses.includes(k), `${id} ${k}`);
   }
-  assert.ok(Number.isFinite(domesticCost(f.domestic, d.doses[0], 1)?.drug));
+  assert.ok(Number.isFinite(domesticCost('pharmacy', d, f.domestic, d.defaultDose, 3)?.drug));
 });

@@ -1,130 +1,202 @@
-import { drugYen, domesticCost, domesticTotal, localItems, plans, addDays, mergeClinics } from './calc.js';
+import { addDays, cheapestWeek, dayLabel, drugYen, domesticCost, level, localItems, mergeClinics, plans, stayYen, weekBuckets } from './calc.js';
 
 const $ = id => document.getElementById(id);
 const won = n => `${Math.round(n).toLocaleString('ko-KR')}원`;
-const yen = n => `¥${n.toLocaleString()}`;
+const yen = n => `¥${n.toLocaleString('ko-KR')}`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const dayLabel = d => `${+d.slice(5, 7)}/${+d.slice(8)}(${'일월화수목금토'[new Date(d).getUTCDay()]})`;
-const link = (url, text, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
-const diff = s => `<span class="${s > 0 ? 'good' : 'bad'}">${won(Math.abs(s))} ${s > 0 ? '싸요' : '비싸요'}</span>`;
-const stamp = t => t.slice(5, 16).replace('T', ' ');
+const link = (url, label, cls = '') => /^https:\/\//.test(url ?? '')
+  ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : '';
+const diff = s => s == null ? '' : s === 0 ? '<span>국내와 같음</span>'
+  : `<span class="${s > 0 ? 'good' : 'bad'}">${won(Math.abs(s))} ${s > 0 ? '절약' : '추가'}</span>`;
+const stamp = t => t?.slice(5, 16).replace('T', ' ') ?? '기록 없음';
 
 const load = url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const [prices, fares] = await Promise.all([load('data/prices.json'), load('data/fares.json')]);
 if (!prices || !fares) {
-  $('answer').innerHTML = '<p>가격 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+  $('answer').textContent = '가격 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
   throw new Error('data load failed');
 }
-// 가격·휴진일·예약 달력은 손으로 적지 않고 수집기가 fares.json에 넣은 값만 쓴다
-const data = { ...prices, clinics: mergeClinics(prices, fares) };
-let rate = data.fallbackRate, rateDate = data.fallbackRateDate;
-const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
-const picked = {}; // 경로별로 직접 고른 날짜. 없으면 가장 싼 날
-const SOURCE_LABELS = { daea: '대아고속 배편', panstar: '팬스타 배편', camellia: '고려훼리 배편', google: '항공권',
-  doctornow: '국내 약값', holidays: '일본 공휴일' };
-const sourceLabel = key => SOURCE_LABELS[key] ?? data.clinics.find(c => `clinic:${c.id}` === key)?.name ?? key;
 
-$('dose').innerHTML = data.doses.map(d => `<option value="${d}">${d}mg</option>`).join('');
+const hotel = prices.trips['busan-air-hotel'];
+const data = { ...prices, clinics: mergeClinics(prices, fares), trips: {
+  ...prices.trips,
+  'busan-air-early': { ...hotel, label: '호텔 1박 · 이른 귀국', short: '이른 귀국', backBy: '09:59',
+    caution: '오전 10시 전 출발편입니다. 공항에 제시간에 도착할 수 있도록 첫차·택시 요금을 확인하세요.' },
+} };
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+const months = 3;
+const picked = {};
+let rate = data.fallbackRate, rateDate = data.fallbackRateDate;
+let routes = [];
+const sources = { daea: '대아고속 배편', panstar: '팬스타 배편', camellia: '고려훼리 배편', google: '항공권',
+  doctornow: '국내 약값', holidays: '일본 공휴일' };
+
+const doses = ['5', '7.5', ...data.doses.filter(d => d !== '5' && d !== '7.5')];
+$('doses').innerHTML = doses.map(d =>
+  `<label><input type="radio" name="dose" value="${d}"${d === data.defaultDose ? ' checked' : ''}><span>${d}mg</span></label>`).join('');
+$('base').innerHTML = '<option value="pharmacy">닥터나우 · 약국 최저가</option>' + data.domesticBoards.map(b =>
+  `<option value="${b.id}">${esc(b.label)}</option>`).join('');
+$('hotel').value = data.stay.hotel.yen;
 $('sources').innerHTML = data.sources.map(s => `<li>${link(s.url, s.label)}</li>`).join('');
-$('form').onchange = render;
-$('cards').onchange = e => {
-  const key = e.target.dataset.route;
-  picked[key] = e.target.value;
+$('calendar-route').innerHTML = Object.entries(data.trips).map(([key, trip]) =>
+  `<option value="${key}">${esc(trip.label)}</option>`).join('');
+$('calendar-route').onchange = calendar;
+document.querySelector('.controls').onchange = render;
+
+$('cards').onchange = event => {
+  const { route } = event.target.dataset;
+  if (!route) return;
+  picked[route] = event.target.value;
+  $('calendar-route').value = route;
   render();
-  document.querySelector(`select[data-route="${key}"]`).focus(); // 다시 그려도 키보드 위치 유지
+  document.querySelector(`select[data-route="${route}"]`)?.focus();
+};
+$('cal').onclick = event => {
+  const date = event.target.closest('button[data-date]')?.dataset.date;
+  if (!date) return;
+  const key = $('calendar-route').value;
+  picked[key] = date;
+  render();
+  const current = $('cal').querySelector(`[data-date="${date}"]`);
+  current?.focus();
 };
 
 function render() {
-  const dose = $('dose').value, months = +$('months').value;
-  const cost = domesticCost(fares.domestic, dose, months);
-  if (!cost) { // 국내가가 없으면 비교 자체가 안 된다
-    $('answer').innerHTML = '<p>국내 약값을 아직 받아 오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
-    $('cards').innerHTML = '';
-    return;
-  }
-  const domestic = domesticTotal(cost, $('cashback').checked ? 25 : 0);
-  const routes = Object.entries(data.trips).map(([key, trip]) => {
-    const list = plans(fares, data, key, dose, months, rate, domestic, today);
+  const dose = document.querySelector('[name="dose"]:checked').value;
+  const base = $('base').value;
+  const board = data.domesticBoards.find(b => b.id === base);
+  $('cashback').disabled = !board?.cashback;
+  $('cashback-note').textContent = board?.cashback ? data.cashback.note : '부산 10% 가맹점에서 결제하는 경우에 적용할 수 있습니다.';
+  const cost = domesticCost(base, data, fares.domestic, dose, months, $('cashback').checked);
+  const hotelInput = $('hotel');
+  if (!hotelInput.validity.valid || hotelInput.value === '') hotelInput.value = data.stay.hotel.yen;
+  const stay = { ...data.stay.hotel, yen: hotelInput.valueAsNumber };
+  const firstRender = !routes.length;
+  routes = Object.entries(data.trips).map(([key, trip]) => {
+    const list = plans(fares, data, key, dose, months, rate, cost?.total ?? null, today, stay);
     return { key, trip, list, plan: list.find(p => p.date === picked[key]) ?? list[0] };
   });
-  // 당일치기 먼저, 그 안에서 싼 순. 갈 수 있는 날이 없는 방법은 맨 뒤
-  const order = r => (r.plan ? (r.trip.overnight ? 1e9 : 0) + r.list[0].total : Infinity);
-  routes.sort((a, b) => (order(a) < order(b) ? -1 : 1));
+  const ranked = routes.filter(r => r.list.length).sort((a, b) => a.list[0].total - b.list[0].total);
+  const best = ranked[0], cheapest = best?.list[0];
+  const comparison = cheapest && cost ? diff(cheapest.saving) : '';
+  $('answer').innerHTML = `<div class="answer-heading"><h2>${dose}mg · 3개월 총비용 비교</h2>
+    <p>${!cheapest ? '조회된 일본 일정이 없습니다.' : !cost ? '일본 최저가 기준' :
+      cheapest.saving > 0 ? '일본에서 사 오는 비용이 더 낮습니다' :
+      cheapest.saving === 0 ? '국내와 일본 최저 총액이 같습니다' : '국내에서 매달 사는 비용이 더 낮습니다'}</p></div>
+    <div class="summary-grid">
+      <div><span>국내 월 1팩</span><strong>${cost ? won(cost.month - cost.cashback) : '가격 없음'}</strong>
+        <small>${esc(board?.label ?? '닥터나우 약국 최저가')}${cost?.cashback ? ' · 캐시백 적용' : ''}</small></div>
+      <div><span>국내 3개월 합계</span><strong>${cost ? won(cost.total) : '가격 없음'}</strong><small>매달 4펜씩 3회 구매</small></div>
+      <div><span>일본 3개월 최저</span><strong>${cheapest ? won(cheapest.total) : '일정 없음'}</strong>
+        <small>${cheapest ? `${dayLabel(cheapest.date)} · ${esc(best.trip.short)} ${comparison}` : ''}</small></div>
+    </div>${cost ? `<p class="board-note">월 1팩 ${won(cost.drug)}${cost.consult ? ` + 진료비 ${won(cost.consult)}` : ' (진료비 포함)'}${cost.cashback ? ` − 캐시백 ${won(cost.cashback)}` : ''}</p>` : ''}
+    ${board ? `<p class="board-note">${esc(board.asOf)} 기준 · ${esc(board.note)} ${link(board.url, '원문')}</p>` : ''}`;
 
-  const top = routes[0].list[0];
-  $('answer').innerHTML = `<p class="kr">${dose === '2.5' ? '부산 최저가 약국' : '전국 최저가 약국'} <b>${won(domestic)}</b></p>` + (top
-    ? `<p class="big">${top.saving > 0
-        ? `${dayLabel(top.date)} ${esc(routes[0].trip.label)} 다녀오면<br><strong class="good">${won(top.saving)} 싸요</strong>`
-        : `<strong>국내에서 사는 게 더 싸요</strong><br>일본은 가장 싼 날도 ${won(-top.saving)} 더 듭니다`}</p>`
-    : '<p class="big">지금 다녀올 수 있는 일정이 없습니다</p>');
-
-  const open = new Set([...document.querySelectorAll('#cards details[open]')].map(d => d.id));
-  $('cards').innerHTML = routes.map(r => card(r, { dose, months, cost, domestic })).join('');
+  const open = [...document.querySelectorAll('#cards details[open]')].map(d => d.id);
+  $('cards').innerHTML = [...ranked, ...routes.filter(r => !r.list.length)].map(r => card(r, dose, stay)).join('');
   open.forEach(id => { if ($(id)) $(id).open = true; });
 
-  $('rate').innerHTML = `환율 1엔 = ${rate.toFixed(2)}원(${rateDate}) · 가격·운임 ${stamp(fares.updatedAt)} 수집` + freshness();
+  $('weeks').innerHTML = routes.map(({ key, trip, list }) => {
+    const week = cheapestWeek(list);
+    return `<div><span>${esc(trip.short)}</span><strong>${week ? `${dayLabel(week.mon)}–${dayLabel(week.sun)}` : '조회된 일정 없음'}</strong>
+      ${week ? `<small>주간 중간값 ${won(week.median)} · 최저 ${won(week.best.total)}</small>
+        <button type="button" data-week-route="${key}" data-date="${week.best.date}">달력에서 보기</button>` : ''}</div>`;
+  }).join('');
+  if (best && (firstRender || !routes.find(r => r.key === $('calendar-route').value)?.list.length)) $('calendar-route').value = best.key;
+  calendar();
+  $('rate').innerHTML = `환율 1엔 = ${rate.toFixed(2)}원 (${esc(rateDate)}) · 가격·운임 ${esc(stamp(fares.updatedAt))} (한국 시간)` + freshness();
 }
 
-// 갱신에 실패해 이전 값을 쓰고 있는 출처. 6시간마다 다시 시도하므로 며칠씩 남아 있으면 페이지가 바뀐 것
+$('weeks').onclick = event => {
+  const button = event.target.closest('button[data-week-route]');
+  if (!button) return;
+  const { weekRoute, date } = button.dataset;
+  $('calendar-route').value = weekRoute;
+  picked[weekRoute] = date;
+  render();
+  $('cal').querySelector(`[data-date="${date}"]`)?.focus();
+};
+
+function calendar() {
+  const key = $('calendar-route').value;
+  const { list, plan } = routes.find(r => r.key === key);
+  const totals = list.map(p => p.total);
+  const byDay = new Map(list.map(p => [p.date, p]));
+  $('weekBest').textContent = !list.length ? '이 방법으로 조회된 일정이 없습니다.'
+    : `가장 싼 날 ${dayLabel(list[0].date)} · ${won(list[0].total)}`;
+  const weeks = weekBuckets(list);
+  if (!weeks.length) {
+    $('cal').innerHTML = '';
+    return;
+  }
+  const range = [];
+  for (let date = weeks[0].mon; date <= weeks.at(-1).sun; date = addDays(date, 1)) {
+    const p = byDay.get(date);
+    const day = `<time datetime="${date}">${+date.slice(5, 7)}/${+date.slice(8)}</time>`;
+    range.push(p ? `<button type="button" class="day level-${level(p.total, totals)}" data-date="${date}" aria-pressed="${p === plan}"
+      aria-label="${dayLabel(date)} ${won(p.total)}">${day}<small>${won(p.total)}</small></button>` : `<div class="day off">${day}<small>—</small></div>`);
+  }
+  $('cal').innerHTML = `<div class="calendar">${[...'월화수목금토일'].map(s => `<span class="weekday">${s}</span>`).join('')}${range.join('')}</div>
+    <p class="cal-caption">진한 초록일수록 저렴 · 날짜를 누르면 해당 경로의 일정과 비용을 선택합니다.</p>
+    ${plan ? `<a href="#route-${key}">${dayLabel(plan.date)} 선택 일정 보기</a>` : ''}`;
+}
+
 function freshness() {
   const failed = Object.entries(fares.status ?? {}).filter(([, s]) => !s.ok);
-  return failed.length ? `<br>받아 오지 못해 이전 값을 쓰는 출처: ${
-    failed.map(([k, s]) => `${esc(sourceLabel(k))}(${s.at ? `${stamp(s.at)} 값` : '값 없음'})`).join(', ')}` : '';
+  return failed.length ? `<br>갱신 실패 · ${failed.map(([k, s]) =>
+    `${esc(sources[k] ?? data.clinics.find(c => `clinic:${c.id}` === k)?.name ?? k)} (${esc(s.at ? stamp(s.at) : '저장값 없음')})`).join(', ')}` : '';
 }
 
-function card({ key, trip, list, plan }, ctx) {
-  const head = `<h2>${esc(trip.label)} <small>${esc(trip.tag)}</small></h2>`;
-  if (!plan) return `<article class="card empty">${head}<p>앞으로 45일 안에 약을 받아 올 수 있는 날이 없습니다.</p></article>`;
+function card({ key, trip, list, plan }, dose, stay) {
+  const head = `<h3>${esc(trip.label)} <small>${esc(trip.tag)}</small></h3>`;
+  if (!plan) return `<article class="card empty" id="route-${key}">${head}<p>${trip.stay && !fares.bySource?.google?.legs
+    ? '다음 항공권 수집 후 1박 일정이 표시됩니다.' : '조회된 일정이 없습니다.'}</p></article>`;
   const { opt, clinic: c, date } = plan;
   const visit = trip.overnight ? addDays(date, 1) : date;
+  const back = opt.backDate ?? visit;
   const at = opt.pickup?.match(/\d\d:\d\d–.*?\d\d:\d\d/)?.[0];
-  const slots = c.slots?.[visit]; // 예약 달력을 읽은 클리닉은 실제 예약 가능 시각
-  const when = at ? `${esc(at)} 사이` : `${dayLabel(visit)}${slots ? ` ${esc(slots.join(' · '))}` : ''}`;
+  const slots = plan.slots ?? c.slots?.[visit];
+  const when = [dayLabel(visit), slots?.join(' · ') || at].filter(Boolean).join(' ');
   const leg = s => esc(s.replace('→', ' 출발 → ') + (s.includes('→') ? ' 도착' : ''));
-  return `<article class="card">
+  const hotelUrl = trip.hotelSearch?.replace('{out}', date).replace('{back}', back);
+  return `<article class="card" id="route-${key}">
     ${head}
     <p class="price"><strong>${won(plan.total)}</strong> ${diff(plan.saving)}</p>
     <label class="when">출발일
       <select data-route="${key}">${list.map((p, i) =>
-        `<option value="${p.date}"${p === plan ? ' selected' : ''}>${dayLabel(p.date)} · ${won(p.total)}${i ? '' : ' · 가장 쌈'}</option>`).join('')}</select>
+        `<option value="${p.date}"${p === plan ? ' selected' : ''}>${dayLabel(p.date)} · ${won(p.total)}${i ? '' : ' · 최저가'}</option>`).join('')}</select>
     </label>
     <ol>
-      ${c.leadDays ? `<li><b>${dayLabel(addDays(date, -c.leadDays))}까지</b> ${esc(c.name)} 진료 예약</li>` : ''}
-      <li>${leg(opt.out)}${opt.port === '하카타' ? '' : ` <span class="muted">${esc(opt.port)}</span>`}</li>
-      ${opt.port === '히타카츠' ? '<li><b>렌터카로 편도 약 1시간 30분</b> 이동 (국제운전면허 필요)</li>' : ''}
-      <li><b>${when}</b> ${c.leadDays ? '미쓰시마 야마토 영업소' : esc(c.name)}에서 수령</li>
-      <li>${leg(opt.back)}</li>
+      ${c.leadDays ? `<li><b>${dayLabel(addDays(visit, -c.leadDays))}까지</b> ${esc(c.name)} 온라인 진료</li>` : ''}
+      <li>${leg(opt.out)} ${opt.out.includes('→') ? esc(opt.port) : ''}</li>
+      ${opt.port === '히타카츠' ? '<li>미쓰시마까지 렌터카 편도 약 1시간 30분</li>' : ''}
+      <li><b>${esc(when)}</b> ${esc(c.leadDays ? '미쓰시마 야마토 영업소에서 수령' : c.name)}</li>
+      ${trip.stay ? `<li>후쿠오카 호텔 1박 · ${yen(stayYen(stay, date))} 추정</li>` : ''}
+      <li>${opt.backDate ? `<b>${dayLabel(back)}</b> ` : ''}${leg(opt.back)}</li>
     </ol>
-    <p class="actions">${link(c.url, '1. 클리닉 예약', 'btn')} ${link(opt.url, '2. 표 예약', 'btn')}
-      ${trip.search ? link(trip.search.replaceAll('{d}', date.replaceAll('-', '')), '네이버에서 왕복가 비교') : ''}</p>
+    <p class="actions">${link(c.url, '클리닉 확인', 'btn')} ${link(opt.url, trip.dest === 'fukuoka' && trip.search ? '항공권 검색' : '배편 확인', 'btn')}
+      ${hotelUrl ? link(hotelUrl, '하카타·텐진 호텔 검색') : link(plan.search, '네이버 왕복가')}</p>
     <p class="caution">${esc(trip.caution)}</p>
-    <details id="bd-${key}"><summary>계산 내역</summary>${breakdown(trip, plan, ctx)}</details>
+    <details id="bd-${key}"><summary>비용 내역</summary>${breakdown(trip, plan, dose, stay)}</details>
     ${plan.clinics.length > 1 ? `<details id="cl-${key}"><summary>다른 클리닉 ${plan.clinics.length - 1}곳</summary><ul class="clinics">${
       plan.clinics.slice(1).map(r => `<li>${link(r.clinic.url, r.clinic.name)} <b>${won(r.total)}</b><small>${esc(r.clinic.note)}</small></li>`).join('')}</ul></details>` : ''}
   </article>`;
 }
 
-function breakdown(trip, { opt, clinic: c, total }, { dose, months, cost, domestic }) {
+function breakdown(trip, { opt, clinic: c, total, date }, dose, stay) {
   const row = (name, note, amount) => `<tr><th scope="row">${esc(name)}${note ? `<small>${esc(note)}</small>` : ''}</th><td>${amount}</td></tr>`;
-  const yrow = (name, note, y) => (y ? row(name, [yen(y), note].filter(Boolean).join(' · '), won(y * rate)) : '');
-  const sum = (name, n) => `<tr class="sum"><th scope="row">${name}</th><td>${won(n)}</td></tr>`;
-  const pens = months * 4, off = cost.drug + cost.consult - domestic;
-  return `<table><caption>일본</caption>
-    ${yrow(`약값 ${dose}mg ${pens}펜`, c.name, drugYen(c, dose, months))}
+  const yrow = (name, note, amount) => amount ? row(name, [yen(amount), note].filter(Boolean).join(' · '), won(amount * rate)) : '';
+  return `<table><tbody>
+    ${yrow(`약값 ${dose}mg · 12펜`, c.name, drugYen(c, dose, months))}
     ${yrow('진료·사무 수수료', '', c.consult)}
     ${yrow('약 배송비', '', c.shipping)}
     ${row('왕복 교통', [opt.op, opt.fare, opt.seats != null && `잔여 ${opt.seats}석`].filter(Boolean).join(' · '), won(opt.total))}
+    ${trip.stay ? yrow('호텔 1박', '요일 할증 반영 추정', stayYen(stay, date)) : ''}
     ${localItems(trip, opt.port).map(x => yrow(x.item, x.estimate ? '추정' : '', x.yen)).join('')}
-    ${sum('합계', total)}</table>
-  <table><caption>국내</caption>
-    ${row(`약값 ${dose}mg ${pens}펜`, cost.drugAvg ? `닥터나우 부산 최저가 · 평균 ${won(cost.drugAvg)}` : `닥터나우 전국 최저가 × ${months}개월`, won(cost.drug))}
-    ${row('진료비', cost.consultAvg ? `부산 최저 · 평균 ${won(cost.consultAvg)}` : '부산 최저', won(cost.consult))}
-    ${off ? row('25% 적립', '', `−${won(off)}`) : ''}
-    ${sum('합계', domestic)}</table>`;
+    <tr class="sum"><th scope="row">합계</th><td>${won(total)}</td></tr>
+  </tbody></table>`;
 }
 
 render();
-
-// 실시간 환율(ECB, 영업일 갱신). 실패하면 고정값 유지
 const fx = await load('https://api.frankfurter.dev/v1/latest?from=JPY&to=KRW');
 if (fx?.rates?.KRW > 0) { rate = fx.rates.KRW; rateDate = fx.date; render(); }

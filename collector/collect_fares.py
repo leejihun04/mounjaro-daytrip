@@ -4,7 +4,7 @@ GitHub Actions에서 6시간마다 실행. 18시간 안에 성공한 출처는 �
 - 대아고속(씨플라워): daea.com 예약 페이지가 쓰는 JSON API
 - 팬스타(쓰시마링크): panstarcruise.com Next.js server action (action id는 매번 JS 번들에서 찾음)
 - 고려훼리(뉴카멜리아): koreaferry.co.kr 예약 화면 HTML
-- 항공(김해↔후쿠오카): Google Flights 편도 검색 결과 페이지 (직항, 원화)
+- 항공(김해↔후쿠오카): Google Flights 편도 검색 결과 페이지 (직항, 원화). 당일 왕복 최저 조합과 날짜별 편 목록(1박 일정용)
 - 국내 약값·진료비: 닥터나우 공개 페이지 (2.5mg 부산 최저, 다른 용량은 전국 최저)
 - 일본 클리닉 가격·휴진·사전 예약 기한: 각 클리닉 공식 페이지 (CLINICS)
 - 일본 공휴일: holidays-jp
@@ -132,7 +132,7 @@ def daea(dates):
                                "Route_Code": p["OpeRouteCode"], "TCode_S2": s, "TCode_R2": e})["gas_price"])
         krw = int(p["RoundPrice_kr"]) + gas("KB01", o["term"]) + gas(b["term"], "KB01") + fee_krw
         days[d] = [option("대아고속 씨플라워", o, b, stay, krw, fee_yen, p["Name_kr"], "https://www.daea.com/")]
-    return days
+    return {"days": days}
 
 
 # ---------- 팬스타 ----------
@@ -225,7 +225,7 @@ def panstar(dates):
                     best = opt
             if best:
                 days.setdefault(d, []).append(best)
-    return days
+    return {"days": days}
 
 
 # ---------- 고려훼리 (뉴카멜리아, 부산 밤 출항 → 다음 날 하카타 낮 출항) ----------
@@ -272,7 +272,7 @@ def camellia(dates):
                     "url": "https://koreaferry.kr/",
                     # 운항 시각은 수집하지 않아 추정: 하카타 아침 입항 → 12시대 출항, 체크인 1시간 전
                     "pickup": "텐진 클리닉 10:00–약 11:10 (추정·빠듯함, 10시 진료 예약 필수)"}]
-    return days
+    return {"days": days}
 
 
 # ---------- 항공 (Google Flights 검색 결과 페이지) ----------
@@ -309,11 +309,14 @@ def gf_url(a, b, d, back=None):
 
 
 def google_flights(dates):
-    days, empty = {}, 0
+    days, legs = {}, {"out": {}, "back": {}}
     for d in dates:
         outs = gf_legs(request(gf_url("PUS", "FUK", d), headers=GF_HEADERS))
         backs = gf_legs(request(gf_url("FUK", "PUS", d), headers=GF_HEADERS))
-        empty += not outs
+        if outs:
+            legs["out"][d] = outs
+        if backs:
+            legs["back"][d] = backs
         ok = pairs(outs, backs)
         if ok:
             o, b, stay = min(ok, key=lambda t: (t[0]["price"] + t[1]["price"], -t[2]))
@@ -321,9 +324,9 @@ def google_flights(dates):
                          gf_url("PUS", "FUK", d, d))
             opt["seats"] = None  # 검색 결과에 잔여석 정보 없음
             days[d] = [opt]
-    if empty == len(dates):  # 한 날짜도 결과가 없으면 페이지 구조가 바뀐 것으로 보고 직전 값 유지
+    if not legs["out"] or not legs["back"]:
         raise RuntimeError("Google Flights 결과를 하나도 읽지 못함 (페이지 구조 변경?)")
-    return days
+    return {"days": days, "legs": legs}
 
 
 # ---------- 국내 가격 (닥터나우 부산 페이지, 2.5mg) ----------
@@ -512,6 +515,7 @@ SOURCES = [  # (출처 id, 경로 키, 함수)
     ("google", "busan-air", google_flights),
 ]
 FRESH_H, ALERT_H = 18, 48  # 이 시간 안에 성공했으면 다시 조회하지 않음 / 이만큼 실패가 이어지면 알림
+VALID = {"google": lambda r: "legs" in r}  # 저장 형식이 바뀐 출처는 최근 값이라도 다시 조회한다
 
 
 def age_h(st, now):
@@ -549,7 +553,8 @@ def main():
     run = lambda key, fn, prev, valid=lambda v: True: collect(key, fn, prev, old_status, status, now, force, valid)
     old_src, old_clinics = old.get("bySource", {}), old.get("clinics", {})
     out = {
-        "bySource": {sid: {"route": route, "days": run(sid, lambda: fn(dates), old_src.get(sid, {}).get("days")) or {}}
+        "bySource": {sid: {"route": route, **(run(sid, lambda: fn(dates), old_src.get(sid), VALID.get(sid, lambda r: True))
+                                      or {"days": {}})}
                      for sid, route, fn in SOURCES},
         "clinics": {cid: run(f"clinic:{cid}", lambda: check_prices(fn(page_text(request(url)), now.date()), old_clinics.get(cid)),
                              old_clinics.get(cid)) for cid, (url, fn) in CLINICS.items()},

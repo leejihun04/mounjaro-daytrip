@@ -81,6 +81,17 @@ class GoogleFlights(unittest.TestCase):
                          [("16:00", "17:05", 92987, "이스타항공"), ("09:40", "10:55", 149811, "이스타항공"),
                           ("12:30", "00:05", 1, "X")])
 
+    def test_empty_flight_day_does_not_discard_other_dates(self):
+        dates = ["2026-12-16", "2026-12-17"]
+        page = self.label(90000, "A", "오전 8:00", "오전 9:00")
+        with mock.patch.object(c, "request", side_effect=["", page, page, ""]):
+            result = c.google_flights(dates)
+        self.assertEqual(list(result["legs"]["out"]), [dates[1]])
+        self.assertEqual(list(result["legs"]["back"]), [dates[0]])
+        with mock.patch.object(c, "request", side_effect=[page, ""]):
+            with self.assertRaises(RuntimeError):
+                c.google_flights(dates[:1])
+
     def test_return_leg_airport_name_with_space(self):
         page = ('<li aria-label="최저가는 104000 대한민국 원입니다. 에어부산의 직항 항공편입니다. 수요일, 12월 16 오후 7:30에 '
                 '후쿠오카 공항에서 출발하여 수요일, 12월 16 오후 8:25에 김해국제공항에 도착합니다." >')
@@ -195,7 +206,9 @@ class Main(unittest.TestCase):
             return f
 
         failing = set()
-        src = [("daea", "busan-ferry-tsu", fn("daea", {"2027-01-01": [{"krw": 1}]})), ("google", "busan-air", fn("google", {}))]
+        legs = {"out": {"2027-01-01": [{"dep": "07:00", "arr": "07:55", "price": 1, "name": "A"}]}, "back": {}}
+        src = [("daea", "busan-ferry-tsu", fn("daea", {"days": {"2027-01-01": [{"krw": 1}]}})),
+               ("google", "busan-air", fn("google", {"days": {}, "legs": legs}))]
         clinics = {"slim": ("u", fn("slim", {"prices": {"2.5": 10000}})), "ub": ("u", fn("ub", {"prices": {"2.5": 9000}}))}
         patches = lambda argv: [mock.patch.object(c, "OUT", path), mock.patch.object(c, "SOURCES", src),
                                 mock.patch.object(c, "request", lambda url, *a, **kw: "<html></html>"),  # 네트워크 없음
@@ -207,7 +220,7 @@ class Main(unittest.TestCase):
             path = os.path.join(d, "fares.json")
 
             def run(*argv, **kw):
-                failing.update(kw.pop("fail", ()))
+                failing.clear(), failing.update(kw.pop("fail", ()))
                 with contextlib.ExitStack() as stack:
                     for p in patches(argv):
                         stack.enter_context(p)
@@ -220,6 +233,7 @@ class Main(unittest.TestCase):
 
             first = run()
             self.assertEqual(sorted(calls), ["daea", "doctornow", "google", "holidays", "slim", "ub"])
+            self.assertEqual(first["bySource"]["google"]["legs"], legs)
             self.assertEqual(list(first), ["updatedAt", "status", "bySource", "clinics", "domestic", "holidays"])
             self.assertEqual(first["bySource"]["daea"], {"route": "busan-ferry-tsu", "days": {"2027-01-01": [{"krw": 1}]}})
             self.assertTrue(all(st["ok"] for st in first["status"].values()))
@@ -233,6 +247,16 @@ class Main(unittest.TestCase):
             self.assertIn("형식 변경", forced["status"]["clinic:slim"]["error"])
             self.assertTrue(forced["status"]["daea"]["ok"])
             self.assertEqual(forced["clinics"]["slim"], first["clinics"]["slim"])  # 실패해도 직전 값
+            # 옛 저장 형식(편 목록 없음)의 항공값은 최근에 성공했더라도 다시 조회한다
+            with open(path) as f:
+                old = json.load(f)
+            old["bySource"]["google"] = {"route": "busan-air", "days": {}}
+            old["status"]["google"] = {"ok": True, "at": "2026-12-03T17:00+09:00"}
+            with open(path, "w") as f:
+                json.dump(old, f)
+            calls.clear()
+            self.assertEqual(run()["bySource"]["google"]["legs"], legs)
+            self.assertEqual(calls, ["google", "slim"])  # slim은 직전 실행에서 실패해 재시도, 나머지는 건너뜀
             self.assertEqual(forced["clinics"]["ub"], first["clinics"]["ub"])
             self.assertEqual(run("--check"), 0)                                    # 아직 48시간이 지나지 않았다
 
