@@ -31,8 +31,9 @@ export function domesticTotal(cost, cashbackPct = 0) {
   return Math.round((cost.drug + cost.consult) * (1 - cashbackPct / 100));
 }
 
-// 경로의 현지 교통·식비(원), 항목별 반올림
-export const localKrw = (trip, rate) => (trip.local ?? []).reduce((s, x) => s + Math.round(x.yen * rate), 0);
+// 경로의 현지 교통·식비 항목. port가 붙은 항목은 그 항구로 갈 때만 든다
+export const localItems = (trip, port) => (trip.local ?? []).filter(x => !x.port || x.port === port);
+export const localKrw = (trip, port, rate) => localItems(trip, port).reduce((s, x) => s + Math.round(x.yen * rate), 0);
 
 // fares.json에서 그 날짜·경로의 교통편을 원화 총액 싼 순으로. 엔화 부가요금은 환율로 환산
 export function liveOptions(fares, route, date, rate) {
@@ -43,9 +44,28 @@ export function liveOptions(fares, route, date, rate) {
     .sort((a, b) => a.total - b.total);
 }
 
-// 수집된 날짜 목록 (정렬)
-export function fareDates(fares) {
-  return [...new Set(Object.values(fares?.bySource ?? {}).flatMap(s => Object.keys(s.days ?? {})))].sort();
+export const addDays = (date, n) => new Date(Date.parse(date) + n * 864e5).toISOString().slice(0, 10);
+const within = (range, date) => !!range && date >= range[0] && date <= range[1];
+
+// 그 날짜에 실제로 약을 받을 수 있는 클리닉인지: 예약 가능 시작일, 정기 휴진, 연말연시, 사전 진료 기한
+export function clinicOpen(c, visit, today, skip) {
+  return !(c.from && visit < c.from) && !c.closedDays?.includes(new Date(visit).getUTCDay())
+    && !within(skip, visit) && !within(c.skip, visit) && addDays(today, c.leadDays ?? 0) <= visit;
+}
+
+// 한 경로에서 갈 수 있는 날짜별 최저 일정. 총액이 싼 순
+export function plans(fares, data, key, dose, months, rate, domestic, today) {
+  const trip = data.trips[key];
+  const dates = new Set(Object.values(fares?.bySource ?? {}).filter(s => s.route === key).flatMap(s => Object.keys(s.days ?? {})));
+  return [...dates].filter(d => d > today).flatMap(date => {
+    const visit = trip.overnight ? addDays(date, 1) : date;
+    const open = data.clinics.filter(c => c.dest === trip.dest && clinicOpen(c, visit, today, data.skip));
+    return liveOptions(fares, key, date, rate).map(opt => {
+      const cost = { transport: opt.total, misc: localKrw(trip, opt.port, rate) };
+      const clinics = rank(open, dose, months, rate, cost, domestic).filter(r => r.total != null);
+      return { date, opt, clinics, ...clinics[0] };
+    }).filter(p => p.clinics.length).sort((a, b) => a.total - b.total).slice(0, 1);
+  }).sort((a, b) => a.total - b.total || a.date.localeCompare(b.date));
 }
 
 // 가격 있는 클리닉은 싼 순, 가격 없는 클리닉은 뒤로
