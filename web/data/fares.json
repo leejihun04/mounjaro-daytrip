@@ -1,57 +1,57 @@
 {
- "updatedAt": "2026-12-04T11:15+09:00",
+ "updatedAt": "2026-12-04T17:15+09:00",
  "status": {
   "daea": {
    "ok": true,
-   "at": "2026-12-03T19:23+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "panstar": {
    "ok": true,
-   "at": "2026-12-03T19:23+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "nova": {
    "ok": true,
-   "at": "2026-12-03T19:23+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "camellia": {
    "ok": true,
-   "at": "2026-12-03T19:23+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "google": {
    "ok": true,
-   "at": "2026-12-03T18:21+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "clinic:slim": {
    "ok": true,
-   "at": "2026-12-03T17:57+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "clinic:mirai": {
    "ok": true,
-   "at": "2026-12-03T17:57+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "clinic:baba": {
    "ok": true,
-   "at": "2026-12-03T17:57+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "clinic:mbcf": {
    "ok": true,
-   "at": "2026-12-03T17:57+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "clinic:nanairo": {
    "ok": true,
-   "at": "2026-12-03T17:57+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "clinic:fontana": {
    "ok": true,
-   "at": "2026-12-03T17:57+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "clinic:cococell": {
    "ok": true,
-   "at": "2026-12-03T17:57+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "clinic:ub": {
    "ok": true,
-   "at": "2026-12-03T17:57+09:00"
+   "at": "2026-12-04T17:15+09:00"
   },
   "doctornow": {
    "ok": true,
@@ -63,28 +63,13 @@
   },
   "holidays": {
    "ok": true,
-   "at": "2026-12-03T17:57+09:00"
+   "at": "2026-12-04T17:15+09:00"
   }
  },
  "bySource": {
   "daea": {
    "route": "busan-ferry-tsu",
    "days": {
-    "2026-12-04": [
-     {
-      "op": "대아고속 씨플라워",
-      "port": "히타카츠",
-      "out": "09:40→11:10",
-      "back": "15:40→17:10",
-      "stayH": 4.5,
-      "seats": 6,
-      "krw": 162000,
-      "yen": 3500,
-      "fare": "실속승선권",
-      "url": "https://www.daea.com/",
-      "pickup": null
-     }
-    ],
     "2026-12-05": [
      {
       "op": "대아고속 씨플라워",
@@ -120,10 +105,10 @@
       "out": "09:40→11:10",
       "back": "16:20→17:50",
       "stayH": 5.2,
-      "seats": 10,
-      "krw": 162000,
+      "seats": 9,
+      "krw": 82000,
       "yen": 3500,
-      "fare": "실속승선권",
+      "fare": "특가승선권",
       "url": "https://www.daea.com/",
       "pickup": null
      }
@@ -150,10 +135,10 @@
       "out": "09:40→11:10",
       "back": "15:40→17:10",
       "stayH": 4.5,
-      "seats": 18,
-      "krw": 92000,
+      "seats": 10,
+      "krw": 162000,
       "yen": 3500,
-      "fare": "12월당일특가승선권",
+      "fare": "실속승선권",
       "url": "https://www.daea.com/",
       "pickup": null
      }
@@ -180,7 +165,7 @@
       "out": "09:40→11:10",
       "back": "15:40→17:10",
       "stayH": 4.5,
-      "seats": 19,
+      "seats": 17,
       "krw": 82000,
       "yen": 3500,
       "fare": "당일알뜰승선권",
@@ -195,7 +180,7 @@
       "out": "07:50→09:20",
       "back": "15:40→17:10",
       "stayH": 6.3,
-      "seats": 14,
+      "seats": 12,
       "krw": 142000,
       "yen": 3500,
       "fare": "알뜰승선권109",
@@ -208,7 +193,7 @@
       "out": "11:30→13:00",
       "back": "15:40→17:10",
       "stayH": 2.7,
-      "seats": 8,
+      "seats": 18,
       "krw": 132000,
       "yen": 3500,
       "fare": "알뜰승선권99",
@@ -223,10 +208,10 @@
       "out": "09:20→11:50",
       "back": "15:00→17:30",
       "stayH": 3.2,
-      "seats": 8,
-      "krw": 182000,
+      "seats": 20,
+      "krw": 92000,
       "yen": 3500,
-      "fare": "실속승선권",
+      "fare": "착한승선권39",
       "url": "https://www.daea.com/",
       "pickup": null
      }
@@ -238,8 +223,23 @@
       "out": "09:40→11:10",
       "back": "15:40→17:10",
       "stayH": 4.5,
-      "seats": 22,
+      "seats": 20,
       "krw": 82000,
+      "yen": 3500,
+      "fare": "당일알뜰승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
+    "2026-12-17": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "이즈하라",
+      "out": "09:20→11:50",
+      "back": "15:00→17:30",
+      "stayH": 3.2,
+      "seats": 17,
+      "krw": 102000,
       "yen": 3500,
       "fare": "당일알뜰승선권",
       "url": "https://www.daea.com/",
@@ -261,14 +261,42 @@
       "pickup": null
      }
     ],
+    "2026-12-19": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "07:50→09:20",
+      "back": "15:40→17:10",
+      "stayH": 6.3,
+      "seats": 10,
+      "krw": 102000,
+      "yen": 3500,
+      "fare": "당일할인승선권",
+      "url": "https://www.daea.com/",
+      "pickup": "미쓰시마 야마토 영업소 11:20–13:10"
+     },
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "11:30→13:00",
+      "back": "15:40→17:10",
+      "stayH": 2.7,
+      "seats": 18,
+      "krw": 162000,
+      "yen": 3500,
+      "fare": "실속승선권",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
+    ],
     "2026-12-20": [
      {
       "op": "대아고속 씨플라워",
       "port": "히타카츠",
       "out": "09:40→11:10",
-      "back": "12:50→14:20",
-      "stayH": 1.7,
-      "seats": 8,
+      "back": "16:20→17:50",
+      "stayH": 5.2,
+      "seats": 4,
       "krw": 162000,
       "yen": 3500,
       "fare": "실속승선권",
@@ -283,10 +311,10 @@
       "out": "09:20→11:50",
       "back": "15:00→17:30",
       "stayH": 3.2,
-      "seats": 7,
+      "seats": 20,
       "krw": 102000,
       "yen": 3500,
-      "fare": "착한승선권49",
+      "fare": "당일알뜰승선권",
       "url": "https://www.daea.com/",
       "pickup": null
      }
@@ -298,10 +326,10 @@
       "out": "09:40→11:10",
       "back": "15:40→17:10",
       "stayH": 4.5,
-      "seats": 9,
-      "krw": 92000,
+      "seats": 29,
+      "krw": 82000,
       "yen": 3500,
-      "fare": "착한승선권59",
+      "fare": "당일알뜰승선권",
       "url": "https://www.daea.com/",
       "pickup": null
      }
@@ -313,7 +341,7 @@
       "out": "09:40→11:10",
       "back": "16:20→17:50",
       "stayH": 5.2,
-      "seats": 14,
+      "seats": 18,
       "krw": 102000,
       "yen": 3500,
       "fare": "착한승선권69",
@@ -433,7 +461,7 @@
       "out": "09:40→11:10",
       "back": "15:40→17:10",
       "stayH": 4.5,
-      "seats": 15,
+      "seats": 13,
       "krw": 102000,
       "yen": 3500,
       "fare": "특가승선권",
@@ -601,6 +629,21 @@
       "url": "https://www.daea.com/",
       "pickup": null
      }
+    ],
+    "2027-01-18": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "히타카츠",
+      "out": "09:40→11:10",
+      "back": "15:40→17:10",
+      "stayH": 4.5,
+      "seats": 11,
+      "krw": 82000,
+      "yen": 3500,
+      "fare": "착한승선권49",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
     ]
    }
   },
@@ -614,8 +657,8 @@
       "out": "08:40→10:00",
       "back": "16:40→18:00",
       "stayH": 6.7,
-      "seats": 1,
-      "krw": 200000,
+      "seats": 8,
+      "krw": 189800,
       "yen": 0,
       "fare": "할인/일반",
       "url": "https://www.panstarcruise.com/",
@@ -627,8 +670,8 @@
       "out": "12:20→13:40",
       "back": "16:40→18:00",
       "stayH": 3.0,
-      "seats": 32,
-      "krw": 200000,
+      "seats": 8,
+      "krw": 189800,
       "yen": 0,
       "fare": "할인/일반",
       "url": "https://www.panstarcruise.com/",
@@ -642,8 +685,8 @@
       "out": "08:40→10:00",
       "back": "15:00→16:20",
       "stayH": 5.0,
-      "seats": 23,
-      "krw": 255500,
+      "seats": 20,
+      "krw": 255300,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -658,7 +701,7 @@
       "back": "15:00→16:20",
       "stayH": 5.0,
       "seats": 42,
-      "krw": 265500,
+      "krw": 265300,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -672,8 +715,8 @@
       "out": "08:40→10:00",
       "back": "15:00→16:20",
       "stayH": 5.0,
-      "seats": 42,
-      "krw": 265500,
+      "seats": 29,
+      "krw": 255300,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -687,8 +730,8 @@
       "out": "08:40→10:00",
       "back": "15:00→16:20",
       "stayH": 5.0,
-      "seats": 35,
-      "krw": 265500,
+      "seats": 33,
+      "krw": 265300,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -703,7 +746,7 @@
       "back": "15:00→16:20",
       "stayH": 5.0,
       "seats": 47,
-      "krw": 265500,
+      "krw": 265300,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -718,26 +761,11 @@
       "back": "13:30→14:50",
       "stayH": 3.5,
       "seats": 65,
-      "krw": 265500,
+      "krw": 265300,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
       "pickup": null
-     }
-    ],
-    "2026-12-04": [
-     {
-      "op": "팬스타 쓰시마링크",
-      "port": "이즈하라",
-      "out": "08:40→11:20",
-      "back": "15:30→17:50",
-      "stayH": 4.2,
-      "seats": 12,
-      "krw": 250200,
-      "yen": 0,
-      "fare": "일반/할인",
-      "url": "https://www.panstarcruise.com/",
-      "pickup": "미쓰시마 야마토 영업소 12:05–14:15"
      }
     ],
     "2026-12-06": [
@@ -747,27 +775,27 @@
       "out": "10:20→12:40",
       "back": "15:30→17:50",
       "stayH": 2.8,
-      "seats": 42,
-      "krw": 325700,
+      "seats": 44,
+      "krw": 325400,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
       "pickup": null
      }
     ],
-    "2026-12-07": [
+    "2026-12-11": [
      {
       "op": "팬스타 쓰시마링크",
       "port": "이즈하라",
-      "out": "10:20→12:40",
+      "out": "08:40→11:20",
       "back": "15:30→17:50",
-      "stayH": 2.8,
-      "seats": 33,
-      "krw": 325700,
+      "stayH": 4.2,
+      "seats": 30,
+      "krw": 249900,
       "yen": 0,
-      "fare": "일반/일반",
+      "fare": "일반/할인",
       "url": "https://www.panstarcruise.com/",
-      "pickup": null
+      "pickup": "미쓰시마 야마토 영업소 12:05–14:15"
      }
     ],
     "2026-12-13": [
@@ -777,8 +805,8 @@
       "out": "10:20→12:40",
       "back": "15:30→17:50",
       "stayH": 2.8,
-      "seats": 24,
-      "krw": 365700,
+      "seats": 5,
+      "krw": 345400,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -792,8 +820,8 @@
       "out": "08:40→11:20",
       "back": "15:30→17:50",
       "stayH": 4.2,
-      "seats": 36,
-      "krw": 325700,
+      "seats": 34,
+      "krw": 325400,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -807,8 +835,8 @@
       "out": "10:20→12:40",
       "back": "15:30→17:50",
       "stayH": 2.8,
-      "seats": 32,
-      "krw": 325700,
+      "seats": 50,
+      "krw": 325400,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -822,8 +850,8 @@
       "out": "10:20→12:40",
       "back": "15:30→17:50",
       "stayH": 2.8,
-      "seats": 11,
-      "krw": 305700,
+      "seats": 20,
+      "krw": 325400,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -837,8 +865,8 @@
       "out": "08:40→11:20",
       "back": "15:30→17:50",
       "stayH": 4.2,
-      "seats": 20,
-      "krw": 325700,
+      "seats": 21,
+      "krw": 325400,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -852,8 +880,8 @@
       "out": "10:20→12:40",
       "back": "15:30→17:50",
       "stayH": 2.8,
-      "seats": 38,
-      "krw": 345700,
+      "seats": 35,
+      "krw": 345400,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -868,7 +896,7 @@
       "back": "15:30→17:50",
       "stayH": 4.2,
       "seats": 20,
-      "krw": 345700,
+      "krw": 345400,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -883,9 +911,9 @@
       "back": "15:30→17:50",
       "stayH": 4.2,
       "seats": 63,
-      "krw": 305700,
+      "krw": 229900,
       "yen": 0,
-      "fare": "일반/일반",
+      "fare": "할인/일반",
       "url": "https://www.panstarcruise.com/",
       "pickup": "미쓰시마 야마토 영업소 12:05–14:15"
      }
@@ -895,21 +923,6 @@
   "nova": {
    "route": "busan-ferry-tsu",
    "days": {
-    "2026-12-04": [
-     {
-      "op": "스타라인 NOVA",
-      "port": "히타카츠",
-      "out": "12:30→13:50",
-      "back": "16:10→17:40",
-      "stayH": 2.3,
-      "seats": 3,
-      "krw": 83000,
-      "yen": 3500,
-      "fare": "5만 특가",
-      "url": "https://www.thestarline.co.kr/html/?pcode=24",
-      "pickup": null
-     }
-    ],
     "2026-12-05": [
      {
       "op": "스타라인 NOVA",
@@ -917,7 +930,7 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 7,
+      "seats": 2,
       "krw": 103000,
       "yen": 3500,
       "fare": "7만특가",
@@ -932,55 +945,10 @@
       "out": "09:10→10:20",
       "back": "15:50→17:20",
       "stayH": 5.5,
-      "seats": 7,
+      "seats": 5,
       "krw": 113000,
       "yen": 3500,
       "fare": "당일특가 승선권",
-      "url": "https://www.thestarline.co.kr/html/?pcode=24",
-      "pickup": null
-     }
-    ],
-    "2026-12-07": [
-     {
-      "op": "스타라인 NOVA",
-      "port": "히타카츠",
-      "out": "09:10→10:20",
-      "back": "16:10→17:40",
-      "stayH": 5.8,
-      "seats": 2,
-      "krw": 83000,
-      "yen": 3500,
-      "fare": "5만 특가",
-      "url": "https://www.thestarline.co.kr/html/?pcode=24",
-      "pickup": null
-     }
-    ],
-    "2026-12-08": [
-     {
-      "op": "스타라인 NOVA",
-      "port": "히타카츠",
-      "out": "09:10→10:20",
-      "back": "16:10→17:40",
-      "stayH": 5.8,
-      "seats": 2,
-      "krw": 93000,
-      "yen": 3500,
-      "fare": "6만특가",
-      "url": "https://www.thestarline.co.kr/html/?pcode=24",
-      "pickup": null
-     }
-    ],
-    "2026-12-09": [
-     {
-      "op": "스타라인 NOVA",
-      "port": "히타카츠",
-      "out": "09:10→10:20",
-      "back": "16:10→17:40",
-      "stayH": 5.8,
-      "seats": 4,
-      "krw": 93000,
-      "yen": 3500,
-      "fare": "6만특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -992,7 +960,7 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 2,
+      "seats": 1,
       "krw": 83000,
       "yen": 3500,
       "fare": "5만 특가",
@@ -1007,10 +975,10 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 1,
-      "krw": 83000,
+      "seats": 7,
+      "krw": 93000,
       "yen": 3500,
-      "fare": "5만 특가",
+      "fare": "6만특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1022,7 +990,7 @@
       "out": "12:30→13:50",
       "back": "16:10→17:40",
       "stayH": 2.3,
-      "seats": 9,
+      "seats": 8,
       "krw": 93000,
       "yen": 3500,
       "fare": "6만특가",
@@ -1037,7 +1005,7 @@
       "out": "09:10→10:20",
       "back": "15:50→17:20",
       "stayH": 5.5,
-      "seats": 9,
+      "seats": 3,
       "krw": 113000,
       "yen": 3500,
       "fare": "당일특가 승선권",
@@ -1052,10 +1020,10 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 4,
-      "krw": 83000,
+      "seats": 2,
+      "krw": 93000,
       "yen": 3500,
-      "fare": "5만 특가",
+      "fare": "6만특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1067,10 +1035,10 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 2,
-      "krw": 83000,
+      "seats": 6,
+      "krw": 93000,
       "yen": 3500,
-      "fare": "5만 특가",
+      "fare": "6만특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1082,10 +1050,10 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 4,
-      "krw": 103000,
+      "seats": 1,
+      "krw": 83000,
       "yen": 3500,
-      "fare": "주중 7만 특가",
+      "fare": "5만 특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1094,13 +1062,13 @@
      {
       "op": "스타라인 NOVA",
       "port": "히타카츠",
-      "out": "09:10→10:20",
+      "out": "12:30→13:50",
       "back": "16:10→17:40",
-      "stayH": 5.8,
+      "stayH": 2.3,
       "seats": 1,
-      "krw": 103000,
+      "krw": 83000,
       "yen": 3500,
-      "fare": "주중 7만 특가",
+      "fare": "5만 특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1112,7 +1080,7 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 9,
+      "seats": 6,
       "krw": 113000,
       "yen": 3500,
       "fare": "당일특가 승선권",
@@ -1127,10 +1095,10 @@
       "out": "09:10→10:20",
       "back": "15:50→17:20",
       "stayH": 5.5,
-      "seats": 7,
-      "krw": 113000,
+      "seats": 2,
+      "krw": 183000,
       "yen": 3500,
-      "fare": "당일특가 승선권",
+      "fare": "실속승선권",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1142,10 +1110,10 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 4,
-      "krw": 83000,
+      "seats": 6,
+      "krw": 93000,
       "yen": 3500,
-      "fare": "5만 특가",
+      "fare": "6만특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1157,10 +1125,10 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 2,
-      "krw": 83000,
+      "seats": 5,
+      "krw": 93000,
       "yen": 3500,
-      "fare": "5만 특가",
+      "fare": "6만특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1187,10 +1155,10 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 2,
-      "krw": 93000,
+      "seats": 6,
+      "krw": 103000,
       "yen": 3500,
-      "fare": "6만특가",
+      "fare": "주중 7만 특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1202,7 +1170,7 @@
       "out": "09:10→10:20",
       "back": "16:10→17:40",
       "stayH": 5.8,
-      "seats": 5,
+      "seats": 4,
       "krw": 83000,
       "yen": 3500,
       "fare": "5만 특가",
@@ -1217,40 +1185,10 @@
       "out": "12:30→13:50",
       "back": "16:10→17:40",
       "stayH": 2.3,
-      "seats": 8,
-      "krw": 93000,
+      "seats": 1,
+      "krw": 83000,
       "yen": 3500,
-      "fare": "6만특가",
-      "url": "https://www.thestarline.co.kr/html/?pcode=24",
-      "pickup": null
-     }
-    ],
-    "2027-01-01": [
-     {
-      "op": "스타라인 NOVA",
-      "port": "히타카츠",
-      "out": "09:10→10:30",
-      "back": "12:30→13:50",
-      "stayH": 2.0,
-      "seats": 3,
-      "krw": 153000,
-      "yen": 3500,
-      "fare": "12만특가",
-      "url": "https://www.thestarline.co.kr/html/?pcode=24",
-      "pickup": null
-     }
-    ],
-    "2027-01-03": [
-     {
-      "op": "스타라인 NOVA",
-      "port": "히타카츠",
-      "out": "09:10→10:30",
-      "back": "15:50→17:10",
-      "stayH": 5.3,
-      "seats": 3,
-      "krw": 153000,
-      "yen": 3500,
-      "fare": "12만특가",
+      "fare": "5만 특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1271,6 +1209,21 @@
       "krw": 161000,
       "yen": 4900,
       "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (50% 할인)",
+      "url": "https://koreaferry.kr/",
+      "pickup": null
+     }
+    ],
+    "2026-12-22": [
+     {
+      "op": "고려훼리 뉴카멜리아",
+      "port": "하카타",
+      "out": "20:00",
+      "back": "12:30",
+      "stayH": null,
+      "seats": null,
+      "krw": 171000,
+      "yen": 4900,
+      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅰ)",
       "url": "https://koreaferry.kr/",
       "pickup": null
      }
@@ -1358,9 +1311,9 @@
       "back": "12:30",
       "stayH": null,
       "seats": null,
-      "krw": 171000,
+      "krw": 186000,
       "yen": 4900,
-      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅰ)",
+      "fare": "2등 일반실 (실속 할인Ⅱ) / ★2등 침대실 (실속할인Ⅰ)",
       "url": "https://koreaferry.kr/",
       "pickup": null
      }
@@ -1418,9 +1371,9 @@
       "back": "12:30",
       "stayH": null,
       "seats": null,
-      "krw": 201000,
+      "krw": 336000,
       "yen": 4900,
-      "fare": "2등 일반실 (실속 할인Ⅲ) / 2등 일반실 (실속 할인Ⅲ)",
+      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅲ)",
       "url": "https://koreaferry.kr/",
       "pickup": null
      }
@@ -1433,9 +1386,9 @@
       "back": "12:30",
       "stayH": null,
       "seats": null,
-      "krw": 326000,
+      "krw": 471000,
       "yen": 4900,
-      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅱ)",
+      "fare": "특등실  1인  (25%할인) / 특등실  1인  (25%할인)",
       "url": "https://koreaferry.kr/",
       "pickup": null
      }
@@ -1448,9 +1401,9 @@
       "back": "12:30",
       "stayH": null,
       "seats": null,
-      "krw": 326000,
+      "krw": 181000,
       "yen": 4900,
-      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅱ)",
+      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅱ)",
       "url": "https://koreaferry.kr/",
       "pickup": null
      }
@@ -1463,9 +1416,9 @@
       "back": "12:30",
       "stayH": null,
       "seats": null,
-      "krw": 181000,
+      "krw": 326000,
       "yen": 4900,
-      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅱ)",
+      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅱ)",
       "url": "https://koreaferry.kr/",
       "pickup": null
      }
@@ -1514,6 +1467,21 @@
       "url": "https://koreaferry.kr/",
       "pickup": null
      }
+    ],
+    "2027-01-18": [
+     {
+      "op": "고려훼리 뉴카멜리아",
+      "port": "하카타",
+      "out": "20:00",
+      "back": "12:30",
+      "stayH": null,
+      "seats": null,
+      "krw": 171000,
+      "yen": 4900,
+      "fare": "2등 일반실 (실속 할인Ⅱ) / 2등 일반실 (실속 할인Ⅰ)",
+      "url": "https://koreaferry.kr/",
+      "pickup": null
+     }
     ]
    }
   },
@@ -1528,344 +1496,29 @@
       "back": "20:00→21:00",
       "stayH": 5.8,
       "seats": null,
-      "krw": 508333,
+      "krw": 508639,
       "yen": 0,
       "fare": "편도 2장 합계",
       "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-05+through+2026-12-05&curr=KRW&hl=ko&gl=kr",
       "pickup": "텐진·하카타 클리닉 15:25–18:00"
      }
     ],
-    "2026-12-11": [
+    "2026-12-10": [
      {
-      "op": "제주항공 / 진에어",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "21:05→22:05",
-      "stayH": 13.2,
-      "seats": null,
-      "krw": 419764,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-11+through+2026-12-11&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–18:00"
-     }
-    ],
-    "2026-12-12": [
-     {
-      "op": "제주항공 / 진에어",
-      "port": "후쿠오카",
-      "out": "13:10→14:10",
-      "back": "21:05→22:05",
-      "stayH": 6.9,
-      "seats": null,
-      "krw": 503671,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-12+through+2026-12-12&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 15:25–18:00"
-     }
-    ],
-    "2026-12-13": [
-     {
-      "op": "제주항공 / 진에어",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "21:05→22:05",
-      "stayH": 13.2,
-      "seats": null,
-      "krw": 572753,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-13+through+2026-12-13&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–18:00"
-     }
-    ],
-    "2026-12-14": [
-     {
-      "op": "에어부산 / 진에어",
-      "port": "후쿠오카",
-      "out": "07:30→08:30",
-      "back": "21:05→22:05",
-      "stayH": 12.6,
-      "seats": null,
-      "krw": 494502,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-14+through+2026-12-14&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–18:00"
-     }
-    ],
-    "2026-12-18": [
-     {
-      "op": "제주항공 / Trinity Airways",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "20:00→21:00",
-      "stayH": 12.1,
-      "seats": null,
-      "krw": 494624,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-18+through+2026-12-18&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–18:00"
-     }
-    ],
-    "2026-12-20": [
-     {
-      "op": "Trinity Airways / 진에어",
+      "op": "Trinity Airways / 에어부산",
       "port": "후쿠오카",
       "out": "09:00→10:00",
-      "back": "21:05→22:05",
-      "stayH": 11.1,
-      "seats": null,
-      "krw": 547553,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-20+through+2026-12-20&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 11:15–18:00"
-     }
-    ],
-    "2026-12-21": [
-     {
-      "op": "Trinity Airways / 진에어",
-      "port": "후쿠오카",
-      "out": "09:00→10:00",
-      "back": "21:05→22:05",
-      "stayH": 11.1,
-      "seats": null,
-      "krw": 448602,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-21+through+2026-12-21&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 11:15–18:00"
-     }
-    ],
-    "2026-12-22": [
-     {
-      "op": "에어부산 / 진에어",
-      "port": "후쿠오카",
-      "out": "14:00→15:00",
-      "back": "21:05→22:05",
-      "stayH": 6.1,
-      "seats": null,
-      "krw": 367764,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-22+through+2026-12-22&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 16:15–18:00"
-     }
-    ],
-    "2026-12-31": [
-     {
-      "op": "Trinity Airways / 제주항공",
-      "port": "후쿠오카",
-      "out": "09:00→10:00",
-      "back": "15:10→16:00",
-      "stayH": 5.2,
-      "seats": null,
-      "krw": 496528,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-31+through+2026-12-31&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 11:15–13:10"
-     }
-    ],
-    "2027-01-01": [
-     {
-      "op": "제주항공 / 제주항공",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "15:10→16:00",
-      "stayH": 7.2,
-      "seats": null,
-      "krw": 482288,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-01+through+2027-01-01&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–13:10"
-     }
-    ],
-    "2027-01-02": [
-     {
-      "op": "제주항공 / 제주항공",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "15:10→16:00",
-      "stayH": 7.2,
-      "seats": null,
-      "krw": 465128,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-02+through+2027-01-02&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–13:10"
-     }
-    ],
-    "2027-01-05": [
-     {
-      "op": "제주항공 / 에어부산",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "19:55→21:00",
-      "stayH": 12.0,
-      "seats": null,
-      "krw": 358906,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-05+through+2027-01-05&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–17:55"
-     }
-    ],
-    "2027-01-06": [
-     {
-      "op": "제주항공 / 제주항공",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "15:10→16:00",
-      "stayH": 7.2,
-      "seats": null,
-      "krw": 345748,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-06+through+2027-01-06&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–13:10"
-     }
-    ],
-    "2027-01-07": [
-     {
-      "op": "제주항공 / 제주항공",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "15:10→16:00",
-      "stayH": 7.2,
-      "seats": null,
-      "krw": 360551,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-07+through+2027-01-07&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–13:10"
-     }
-    ],
-    "2027-01-08": [
-     {
-      "op": "제주항공 / 제주항공",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "15:10→16:00",
-      "stayH": 7.2,
-      "seats": null,
-      "krw": 429764,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-08+through+2027-01-08&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–13:10"
-     }
-    ],
-    "2027-01-09": [
-     {
-      "op": "Trinity Airways / 제주항공",
-      "port": "후쿠오카",
-      "out": "09:00→10:00",
-      "back": "15:10→16:00",
-      "stayH": 5.2,
-      "seats": null,
-      "krw": 496528,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-09+through+2027-01-09&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 11:15–13:10"
-     }
-    ],
-    "2027-01-10": [
-     {
-      "op": "제주항공 / Trinity Airways",
-      "port": "후쿠오카",
-      "out": "13:10→14:10",
-      "back": "20:00→21:00",
-      "stayH": 5.8,
-      "seats": null,
-      "krw": 477333,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-10+through+2027-01-10&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 15:25–18:00"
-     }
-    ],
-    "2027-01-11": [
-     {
-      "op": "제주항공 / Trinity Airways",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
-      "back": "20:00→21:00",
-      "stayH": 12.1,
-      "seats": null,
-      "krw": 473773,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-11+through+2027-01-11&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–18:00"
-     }
-    ],
-    "2027-01-12": [
-     {
-      "op": "에어부산 / Trinity Airways",
-      "port": "후쿠오카",
-      "out": "10:00→10:55",
-      "back": "20:00→21:00",
-      "stayH": 9.1,
-      "seats": null,
-      "krw": 423324,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-12+through+2027-01-12&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 12:10–18:00"
-     }
-    ],
-    "2027-01-13": [
-     {
-      "op": "에어부산 / 에어부산",
-      "port": "후쿠오카",
-      "out": "14:00→15:00",
-      "back": "19:55→21:00",
-      "stayH": 4.9,
-      "seats": null,
-      "krw": 368026,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-13+through+2027-01-13&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 16:15–17:55"
-     }
-    ],
-    "2027-01-15": [
-     {
-      "op": "제주항공 / 에어부산",
-      "port": "후쿠오카",
-      "out": "07:00→07:55",
       "back": "16:00→17:05",
-      "stayH": 8.1,
+      "stayH": 6.0,
       "seats": null,
-      "krw": 416914,
+      "krw": 445980,
       "yen": 0,
       "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-15+through+2027-01-15&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 10:00–14:00"
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-10+through+2026-12-10&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 11:15–14:00"
      }
     ],
-    "2027-01-16": [
-     {
-      "op": "제주항공 / Trinity Airways",
-      "port": "후쿠오카",
-      "out": "13:10→14:10",
-      "back": "20:00→21:00",
-      "stayH": 5.8,
-      "seats": null,
-      "krw": 477333,
-      "yen": 0,
-      "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-16+through+2027-01-16&curr=KRW&hl=ko&gl=kr",
-      "pickup": "텐진·하카타 클리닉 15:25–18:00"
-     }
-    ],
-    "2027-01-17": [
+    "2026-12-30": [
      {
       "op": "제주항공 / 진에어",
       "port": "후쿠오카",
@@ -1873,11 +1526,41 @@
       "back": "17:05→18:05",
       "stayH": 9.2,
       "seats": null,
-      "krw": 549453,
+      "krw": 498804,
       "yen": 0,
       "fare": "편도 2장 합계",
-      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-17+through+2027-01-17&curr=KRW&hl=ko&gl=kr",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-30+through+2026-12-30&curr=KRW&hl=ko&gl=kr",
       "pickup": "텐진·하카타 클리닉 10:00–15:05"
+     }
+    ],
+    "2026-12-31": [
+     {
+      "op": "Trinity Airways / Trinity Airways",
+      "port": "후쿠오카",
+      "out": "09:00→10:00",
+      "back": "20:00→21:00",
+      "stayH": 10.0,
+      "seats": null,
+      "krw": 519039,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2026-12-31+through+2026-12-31&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 11:15–18:00"
+     }
+    ],
+    "2027-01-04": [
+     {
+      "op": "제주항공 / 에어부산",
+      "port": "후쿠오카",
+      "out": "13:10→14:10",
+      "back": "19:55→21:00",
+      "stayH": 5.8,
+      "seats": null,
+      "krw": 388482,
+      "yen": 0,
+      "fare": "편도 2장 합계",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FUK+from+PUS+on+2027-01-04+through+2027-01-04&curr=KRW&hl=ko&gl=kr",
+      "pickup": "텐진·하카타 클리닉 15:25–17:55"
      }
     ]
    },
@@ -1909,22 +1592,6 @@
        "name": "제주항공"
       },
       {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 236400,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 249300,
-       "name": "제주항공"
-      },
-      {
        "dep": "07:30",
        "arr": "08:30",
        "port": "후쿠오카",
@@ -1933,8 +1600,74 @@
        "name": "에어부산"
       },
       {
+       "dep": "14:00",
+       "arr": "15:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 250000,
+       "name": "에어부산"
+      }
+     ],
+     "2026-12-06": [
+      {
+       "dep": "13:10",
+       "arr": "14:10",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 175000,
+       "name": "제주항공"
+      },
+      {
+       "dep": "19:05",
+       "arr": "20:05",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 184200,
+       "name": "진에어"
+      },
+      {
+       "dep": "15:05",
+       "arr": "16:05",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 196200,
+       "name": "진에어"
+      },
+      {
+       "dep": "07:00",
+       "arr": "07:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 226000,
+       "name": "제주항공"
+      },
+      {
+       "dep": "18:00",
+       "arr": "18:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 233000,
+       "name": "에어부산"
+      },
+      {
+       "dep": "18:00",
+       "arr": "19:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 235100,
+       "name": "Trinity Airways"
+      },
+      {
        "dep": "10:00",
        "arr": "10:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 243000,
+       "name": "에어부산"
+      },
+      {
+       "dep": "07:30",
+       "arr": "08:30",
        "port": "후쿠오카",
        "seats": 1,
        "price": 250000,
@@ -1949,30 +1682,30 @@
        "name": "에어부산"
       },
       {
-       "dep": "15:05",
-       "arr": "16:05",
+       "dep": "09:00",
+       "arr": "09:50",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 251200,
+       "price": 259200,
        "name": "진에어"
       }
      ],
      "2026-12-09": [
       {
        "dep": "18:00",
+       "arr": "19:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 152100,
+       "name": "Trinity Airways"
+      },
+      {
+       "dep": "18:00",
        "arr": "18:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 168000,
+       "price": 163000,
        "name": "에어부산"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 173100,
-       "name": "Trinity Airways"
       },
       {
        "dep": "13:10",
@@ -1983,11 +1716,11 @@
        "name": "제주항공"
       },
       {
-       "dep": "18:00",
-       "arr": "19:00",
+       "dep": "09:00",
+       "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 162100,
+       "price": 173100,
        "name": "Trinity Airways"
       },
       {
@@ -1999,14 +1732,6 @@
        "name": "에어부산"
       },
       {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 191000,
-       "name": "제주항공"
-      },
-      {
        "dep": "10:00",
        "arr": "10:55",
        "port": "후쿠오카",
@@ -2015,28 +1740,12 @@
        "name": "에어부산"
       },
       {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 196200,
-       "name": "진에어"
-      },
-      {
        "dep": "07:30",
        "arr": "08:30",
        "port": "후쿠오카",
        "seats": 1,
        "price": 203000,
        "name": "에어부산"
-      },
-      {
-       "dep": "09:55",
-       "arr": "11:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 220200,
-       "name": "진에어"
       }
      ],
      "2026-12-10": [
@@ -2073,6 +1782,14 @@
        "name": "제주항공"
       },
       {
+       "dep": "07:00",
+       "arr": "07:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 191000,
+       "name": "제주항공"
+      },
+      {
        "dep": "15:05",
        "arr": "16:05",
        "port": "후쿠오카",
@@ -2089,14 +1806,6 @@
        "name": "에어부산"
       },
       {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 201000,
-       "name": "제주항공"
-      },
-      {
        "dep": "18:00",
        "arr": "19:00",
        "port": "후쿠오카",
@@ -2109,7 +1818,7 @@
        "arr": "18:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 213000,
+       "price": 243000,
        "name": "에어부산"
       },
       {
@@ -2121,21 +1830,45 @@
        "name": "에어부산"
       }
      ],
-     "2026-12-11": [
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 162100,
-       "name": "Trinity Airways"
-      },
+     "2026-12-16": [
       {
        "dep": "19:05",
        "arr": "20:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 172200,
+       "price": 104200,
+       "name": "진에어"
+      },
+      {
+       "dep": "18:00",
+       "arr": "19:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 129100,
+       "name": "Trinity Airways"
+      },
+      {
+       "dep": "18:00",
+       "arr": "18:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 133000,
+       "name": "에어부산"
+      },
+      {
+       "dep": "13:10",
+       "arr": "14:10",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 191000,
+       "name": "제주항공"
+      },
+      {
+       "dep": "15:05",
+       "arr": "16:05",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 196200,
        "name": "진에어"
       },
       {
@@ -2143,47 +1876,23 @@
        "arr": "07:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 195000,
+       "price": 212000,
        "name": "제주항공"
       },
       {
-       "dep": "09:05",
-       "arr": "09:55",
+       "dep": "14:00",
+       "arr": "15:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 208200,
-       "name": "진에어"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 236400,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "15:00",
-       "arr": "15:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 244200,
-       "name": "진에어"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 249300,
-       "name": "제주항공"
+       "price": 213000,
+       "name": "에어부산"
       },
       {
        "dep": "07:30",
        "arr": "08:30",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 250000,
+       "price": 243000,
        "name": "에어부산"
       },
       {
@@ -2195,29 +1904,21 @@
        "name": "에어부산"
       },
       {
-       "dep": "14:00",
-       "arr": "15:00",
+       "dep": "09:55",
+       "arr": "11:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
+       "price": 259200,
+       "name": "진에어"
       }
      ],
-     "2026-12-12": [
+     "2026-12-19": [
       {
        "dep": "19:05",
        "arr": "20:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 172200,
+       "price": 160200,
        "name": "진에어"
       },
       {
@@ -2233,74 +1934,8 @@
        "arr": "18:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 203000,
+       "price": 193000,
        "name": "에어부산"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 249300,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 259200,
-       "name": "진에어"
-      }
-     ],
-     "2026-12-13": [
-      {
-       "dep": "19:05",
-       "arr": "20:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 160200,
-       "name": "진에어"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 198000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 204100,
-       "name": "Trinity Airways"
       },
       {
        "dep": "15:05",
@@ -2335,226 +1970,12 @@
        "name": "에어부산"
       },
       {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
        "dep": "14:00",
        "arr": "15:00",
        "port": "후쿠오카",
        "seats": 1,
        "price": 250000,
        "name": "에어부산"
-      }
-     ],
-     "2026-12-14": [
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 139100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "19:05",
-       "arr": "20:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 148200,
-       "name": "진에어"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 168000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      }
-     ],
-     "2026-12-18": [
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 183100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "19:05",
-       "arr": "20:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 184200,
-       "name": "진에어"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 249300,
-       "name": "제주항공"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:00",
-       "arr": "15:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 247200,
-       "name": "진에어"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 249300,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:05",
-       "arr": "09:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 251200,
-       "name": "진에어"
-      }
-     ],
-     "2026-12-20": [
-      {
-       "dep": "19:05",
-       "arr": "20:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 184200,
-       "name": "진에어"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 244200,
-       "name": "진에어"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 245000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:00",
-       "arr": "09:50",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 259200,
-       "name": "진에어"
       }
      ],
      "2026-12-21": [
@@ -2571,7 +1992,7 @@
        "arr": "18:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 129100,
+       "price": 139100,
        "name": "Trinity Airways"
       },
       {
@@ -2589,14 +2010,6 @@
        "seats": 1,
        "price": 184200,
        "name": "진에어"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 204100,
-       "name": "Trinity Airways"
       },
       {
        "dep": "08:55",
@@ -2615,14 +2028,6 @@
        "name": "에어부산"
       },
       {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
-      },
-      {
        "dep": "07:00",
        "arr": "07:55",
        "port": "후쿠오카",
@@ -2645,96 +2050,14 @@
        "seats": 1,
        "price": 250000,
        "name": "에어부산"
-      }
-     ],
-     "2026-12-22": [
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 109100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "19:05",
-       "arr": "20:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 130200,
-       "name": "진에어"
       },
       {
        "dep": "14:00",
        "arr": "15:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 143000,
+       "price": 250000,
        "name": "에어부산"
-      },
-      {
-       "dep": "17:55",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 148000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 168000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:00",
-       "arr": "15:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 172200,
-       "name": "진에어"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 178000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 183100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 185000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:00",
-       "arr": "09:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 196200,
-       "name": "진에어"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 249300,
-       "name": "제주항공"
       }
      ],
      "2026-12-24": [
@@ -2743,16 +2066,16 @@
        "arr": "14:10",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 195000,
+       "price": 216000,
        "name": "제주항공"
       },
       {
-       "dep": "17:55",
-       "arr": "18:55",
+       "dep": "18:00",
+       "arr": "19:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 233000,
-       "name": "에어부산"
+       "price": 235100,
+       "name": "Trinity Airways"
       },
       {
        "dep": "07:00",
@@ -2763,20 +2086,20 @@
        "name": "제주항공"
       },
       {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 236400,
-       "name": "Trinity Airways"
-      },
-      {
        "dep": "15:05",
        "arr": "16:05",
        "port": "후쿠오카",
        "seats": 1,
        "price": 247200,
        "name": "진에어"
+      },
+      {
+       "dep": "14:00",
+       "arr": "15:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 250000,
+       "name": "에어부산"
       },
       {
        "dep": "07:30",
@@ -2795,8 +2118,8 @@
        "name": "에어부산"
       },
       {
-       "dep": "14:00",
-       "arr": "15:00",
+       "dep": "17:55",
+       "arr": "18:55",
        "port": "후쿠오카",
        "seats": 1,
        "price": 250000,
@@ -2809,7 +2132,7 @@
        "arr": "19:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 89100,
+       "price": 99100,
        "name": "Trinity Airways"
       },
       {
@@ -2817,7 +2140,7 @@
        "arr": "18:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 103000,
+       "price": 113000,
        "name": "에어부산"
       },
       {
@@ -2825,7 +2148,7 @@
        "arr": "07:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 133000,
+       "price": 126000,
        "name": "제주항공"
       },
       {
@@ -2837,14 +2160,6 @@
        "name": "Trinity Airways"
       },
       {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 153000,
-       "name": "에어부산"
-      },
-      {
        "dep": "15:05",
        "arr": "16:05",
        "port": "후쿠오카",
@@ -2853,11 +2168,19 @@
        "name": "진에어"
       },
       {
+       "dep": "07:30",
+       "arr": "08:30",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 168000,
+       "name": "에어부산"
+      },
+      {
        "dep": "14:00",
        "arr": "15:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 183000,
+       "price": 193000,
        "name": "에어부산"
       },
       {
@@ -2885,135 +2208,69 @@
        "name": "에어부산"
       }
      ],
-     "2026-12-28": [
+     "2026-12-27": [
+      {
+       "dep": "18:00",
+       "arr": "19:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 99100,
+       "name": "Trinity Airways"
+      },
       {
        "dep": "07:00",
        "arr": "07:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 82000,
+       "price": 102000,
        "name": "제주항공"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 89100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 113000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 128000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:00",
-       "arr": "15:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 136200,
-       "name": "진에어"
       },
       {
        "dep": "09:00",
        "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 152100,
+       "price": 139100,
        "name": "Trinity Airways"
       },
       {
-       "dep": "10:00",
-       "arr": "10:55",
+       "dep": "15:05",
+       "arr": "16:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 168000,
-       "name": "에어부산"
+       "price": 160200,
+       "name": "진에어"
       },
       {
        "dep": "13:10",
        "arr": "14:10",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 175000,
+       "price": 148000,
        "name": "제주항공"
       },
       {
-       "dep": "14:00",
-       "arr": "15:00",
+       "dep": "18:00",
+       "arr": "18:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 168000,
+       "name": "에어부산"
+      },
+      {
+       "dep": "07:30",
+       "arr": "08:30",
        "port": "후쿠오카",
        "seats": 1,
        "price": 183000,
        "name": "에어부산"
       },
       {
-       "dep": "08:55",
-       "arr": "09:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 184200,
-       "name": "진에어"
-      }
-     ],
-     "2026-12-29": [
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 109100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 126000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "17:55",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 133000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 133000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 162100,
-       "name": "Trinity Airways"
-      },
-      {
        "dep": "10:00",
        "arr": "10:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 168000,
+       "price": 193000,
        "name": "에어부산"
       },
       {
@@ -3021,35 +2278,27 @@
        "arr": "15:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 168000,
+       "price": 193000,
        "name": "에어부산"
-      },
-      {
-       "dep": "15:00",
-       "arr": "15:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 172200,
-       "name": "진에어"
       },
       {
        "dep": "09:00",
-       "arr": "09:55",
+       "arr": "09:50",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 196200,
+       "price": 220200,
        "name": "진에어"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
       }
      ],
      "2026-12-30": [
+      {
+       "dep": "07:00",
+       "arr": "07:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 175000,
+       "name": "제주항공"
+      },
       {
        "dep": "09:00",
        "arr": "10:00",
@@ -3107,14 +2356,6 @@
        "name": "진에어"
       },
       {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 249300,
-       "name": "제주항공"
-      },
-      {
        "dep": "10:00",
        "arr": "10:55",
        "port": "후쿠오카",
@@ -3139,6 +2380,14 @@
        "seats": 1,
        "price": 236400,
        "name": "Trinity Airways"
+      },
+      {
+       "dep": "18:00",
+       "arr": "19:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 236400,
+       "name": "Trinity Airways"
       }
      ],
      "2027-01-01": [
@@ -3149,6 +2398,14 @@
        "seats": 1,
        "price": 249300,
        "name": "제주항공"
+      },
+      {
+       "dep": "14:00",
+       "arr": "15:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 250000,
+       "name": "에어부산"
       },
       {
        "dep": "18:00",
@@ -3183,155 +2440,15 @@
        "name": "진에어"
       }
      ],
-     "2027-01-02": [
-      {
-       "dep": "17:55",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 223000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 232200,
-       "name": "진에어"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 236400,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 249300,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 205000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 236400,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:05",
-       "arr": "09:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 259200,
-       "name": "진에어"
-      }
-     ],
-     "2027-01-03": [
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 226000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 233000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 236400,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 247200,
-       "name": "진에어"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 205000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:00",
-       "arr": "09:50",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 259200,
-       "name": "진에어"
-      }
-     ],
      "2027-01-04": [
+      {
+       "dep": "13:10",
+       "arr": "14:10",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 175000,
+       "name": "제주항공"
+      },
       {
        "dep": "15:00",
        "arr": "15:55",
@@ -3349,27 +2466,11 @@
        "name": "Trinity Airways"
       },
       {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 226000,
-       "name": "제주항공"
-      },
-      {
        "dep": "14:00",
        "arr": "15:00",
        "port": "후쿠오카",
        "seats": 1,
        "price": 243000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 233000,
        "name": "에어부산"
       },
       {
@@ -3391,6 +2492,14 @@
       {
        "dep": "10:00",
        "arr": "10:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 250000,
+       "name": "에어부산"
+      },
+      {
+       "dep": "18:00",
+       "arr": "18:55",
        "port": "후쿠오카",
        "seats": 1,
        "price": 250000,
@@ -3431,36 +2540,20 @@
        "name": "제주항공"
       },
       {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 195000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 203000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 203000,
-       "name": "에어부산"
-      },
-      {
        "dep": "09:00",
        "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
        "price": 204100,
        "name": "Trinity Airways"
+      },
+      {
+       "dep": "07:00",
+       "arr": "07:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 205000,
+       "name": "제주항공"
       },
       {
        "dep": "09:00",
@@ -3477,17 +2570,25 @@
        "seats": 1,
        "price": 213000,
        "name": "에어부산"
+      },
+      {
+       "dep": "07:30",
+       "arr": "08:30",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 223000,
+       "name": "에어부산"
+      },
+      {
+       "dep": "10:00",
+       "arr": "10:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 223000,
+       "name": "에어부산"
       }
      ],
      "2027-01-06": [
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 148000,
-       "name": "에어부산"
-      },
       {
        "dep": "18:00",
        "arr": "19:00",
@@ -3497,12 +2598,20 @@
        "name": "Trinity Airways"
       },
       {
-       "dep": "14:00",
-       "arr": "15:00",
+       "dep": "18:00",
+       "arr": "18:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 183000,
+       "price": 173000,
        "name": "에어부산"
+      },
+      {
+       "dep": "13:10",
+       "arr": "14:10",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 175000,
+       "name": "제주항공"
       },
       {
        "dep": "15:05",
@@ -3513,19 +2622,11 @@
        "name": "진에어"
       },
       {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 185000,
-       "name": "제주항공"
-      },
-      {
        "dep": "07:00",
        "arr": "07:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 195000,
+       "price": 185000,
        "name": "제주항공"
       },
       {
@@ -3553,95 +2654,37 @@
        "name": "에어부산"
       },
       {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
-      }
-     ],
-     "2027-01-07": [
-      {
-       "dep": "17:55",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 163000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 173100,
-       "name": "Trinity Airways"
-      },
-      {
        "dep": "14:00",
        "arr": "15:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 178000,
+       "price": 213000,
        "name": "에어부산"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 185000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 195000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 220200,
-       "name": "진에어"
       },
       {
        "dep": "10:00",
        "arr": "10:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 223000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 235100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
+       "price": 233000,
        "name": "에어부산"
       }
      ],
      "2027-01-08": [
       {
        "dep": "18:00",
+       "arr": "19:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 183100,
+       "name": "Trinity Airways"
+      },
+      {
+       "dep": "18:00",
        "arr": "18:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 178000,
+       "price": 193000,
        "name": "에어부산"
       },
       {
@@ -3653,22 +2696,6 @@
        "name": "진에어"
       },
       {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 216000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 204100,
-       "name": "Trinity Airways"
-      },
-      {
        "dep": "07:00",
        "arr": "07:55",
        "port": "후쿠오카",
@@ -3677,6 +2704,14 @@
        "name": "제주항공"
       },
       {
+       "dep": "13:10",
+       "arr": "14:10",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 216000,
+       "name": "제주항공"
+      },
+      {
        "dep": "14:00",
        "arr": "15:00",
        "port": "후쿠오카",
@@ -3707,789 +2742,25 @@
        "seats": 1,
        "price": 250000,
        "name": "에어부산"
-      }
-     ],
-     "2027-01-09": [
-      {
-       "dep": "17:55",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 183000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 183100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 208200,
-       "name": "진에어"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 223000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 226000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 236400,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 249300,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:05",
-       "arr": "09:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 259200,
-       "name": "진에어"
-      }
-     ],
-     "2027-01-10": [
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 168000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 173100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 184200,
-       "name": "진에어"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 195000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 203000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 203000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 205000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "09:00",
-       "arr": "09:50",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 247200,
-       "name": "진에어"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      }
-     ],
-     "2027-01-11": [
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 203000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:00",
-       "arr": "15:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 208200,
-       "name": "진에어"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 232000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 212000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 213000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 236400,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
-      }
-     ],
-     "2027-01-12": [
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 152100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "17:55",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 153000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:00",
-       "arr": "15:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 172200,
-       "name": "진에어"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 178000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 181000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 191000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 203000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 204100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 213000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:00",
-       "arr": "09:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 220200,
-       "name": "진에어"
-      }
-     ],
-     "2027-01-13": [
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 143000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 152100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 163000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 184200,
-       "name": "진에어"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 191000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 198000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 204100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "09:55",
-       "arr": "11:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 220200,
-       "name": "진에어"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 223000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 249300,
-       "name": "제주항공"
-      }
-     ],
-     "2027-01-14": [
-      {
-       "dep": "17:55",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 148000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 152100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 171000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 178000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 208200,
-       "name": "진에어"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 212000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 235100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 243000,
-       "name": "에어부산"
-      }
-     ],
-     "2027-01-15": [
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 162100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 163000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 213000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 216000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "15:00",
-       "arr": "15:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 220200,
-       "name": "진에어"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 216000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 235100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 250000,
-       "name": "에어부산"
-      }
-     ],
-     "2027-01-16": [
-      {
-       "dep": "17:55",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 158000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 162100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 195000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 198000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 208200,
-       "name": "진에어"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 216000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 233000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 233000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:00",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 236400,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "09:05",
-       "arr": "09:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 259200,
-       "name": "진에어"
-      }
-     ],
-     "2027-01-17": [
-      {
-       "dep": "18:00",
-       "arr": "18:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 163000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "18:00",
-       "arr": "19:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 173100,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "15:05",
-       "arr": "16:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 184200,
-       "name": "진에어"
-      },
-      {
-       "dep": "14:00",
-       "arr": "15:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 213000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "13:10",
-       "arr": "14:10",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 216000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:00",
-       "arr": "07:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 226000,
-       "name": "제주항공"
-      },
-      {
-       "dep": "07:30",
-       "arr": "08:30",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 233000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:00",
-       "arr": "10:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 233000,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:00",
-       "arr": "09:50",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 251200,
-       "name": "진에어"
       }
      ]
     },
     "back": {
-     "2026-12-04": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 207494,
-       "name": "제주항공"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 228054,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 229699,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
-       "name": "에어부산"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 261773,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 270819,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 300426,
-       "name": "제주항공"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      }
-     ],
      "2026-12-05": [
       {
        "dep": "11:55",
        "arr": "13:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 213251,
+       "price": 213482,
+       "name": "에어부산"
+      },
+      {
+       "dep": "09:25",
+       "arr": "10:25",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 246414,
        "name": "에어부산"
       },
       {
@@ -4497,7 +2768,7 @@
        "arr": "11:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 261773,
+       "price": 262057,
        "name": "Trinity Airways"
       },
       {
@@ -4505,7 +2776,7 @@
        "arr": "11:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 264240,
+       "price": 264527,
        "name": "진에어"
       },
       {
@@ -4513,23 +2784,15 @@
        "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 267529,
+       "price": 267820,
        "name": "제주항공"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 270819,
-       "name": "에어부산"
       },
       {
        "dep": "20:00",
        "arr": "21:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 282333,
+       "price": 282639,
        "name": "Trinity Airways"
       },
       {
@@ -4537,7 +2800,7 @@
        "arr": "16:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 300426,
+       "price": 300752,
        "name": "제주항공"
       },
       {
@@ -4545,7 +2808,7 @@
        "arr": "18:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 323453,
+       "price": 323804,
        "name": "진에어"
       },
       {
@@ -4553,65 +2816,7 @@
        "arr": "17:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 353060,
-       "name": "에어부산"
-      }
-     ],
-     "2026-12-06": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200092,
-       "name": "제주항공"
-      },
-      {
-       "dep": "21:05",
-       "arr": "22:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224764,
-       "name": "진에어"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 261773,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 264240,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 282333,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 320163,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 353060,
+       "price": 353443,
        "name": "에어부산"
       },
       {
@@ -4619,7 +2824,7 @@
        "arr": "21:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 353060,
+       "price": 353443,
        "name": "에어부산"
       }
      ],
@@ -4629,7 +2834,7 @@
        "arr": "11:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 175420,
+       "price": 183843,
        "name": "Trinity Airways"
       },
       {
@@ -4637,7 +2842,7 @@
        "arr": "13:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 184466,
+       "price": 184667,
        "name": "에어부산"
       },
       {
@@ -4645,7 +2850,7 @@
        "arr": "12:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 205026,
+       "price": 205249,
        "name": "진에어"
       },
       {
@@ -4653,15 +2858,7 @@
        "arr": "17:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 262595,
-       "name": "에어부산"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 270819,
+       "price": 262880,
        "name": "에어부산"
       },
       {
@@ -4669,7 +2866,7 @@
        "arr": "18:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 274109,
+       "price": 274406,
        "name": "진에어"
       },
       {
@@ -4677,15 +2874,7 @@
        "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 300426,
-       "name": "제주항공"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 300426,
+       "price": 300752,
        "name": "제주항공"
       },
       {
@@ -4693,7 +2882,89 @@
        "arr": "10:25",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 320163,
+       "price": 320511,
+       "name": "에어부산"
+      },
+      {
+       "dep": "19:55",
+       "arr": "21:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 353443,
+       "name": "에어부산"
+      }
+     ],
+     "2026-12-10": [
+      {
+       "dep": "10:55",
+       "arr": "11:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 150911,
+       "name": "진에어"
+      },
+      {
+       "dep": "08:55",
+       "arr": "10:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 188783,
+       "name": "제주항공"
+      },
+      {
+       "dep": "09:25",
+       "arr": "10:25",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 188783,
+       "name": "에어부산"
+      },
+      {
+       "dep": "11:00",
+       "arr": "11:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 192076,
+       "name": "Trinity Airways"
+      },
+      {
+       "dep": "11:55",
+       "arr": "13:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 192900,
+       "name": "에어부산"
+      },
+      {
+       "dep": "16:00",
+       "arr": "17:05",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 262880,
+       "name": "에어부산"
+      },
+      {
+       "dep": "15:10",
+       "arr": "16:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 300752,
+       "name": "제주항공"
+      },
+      {
+       "dep": "17:05",
+       "arr": "18:05",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 323804,
+       "name": "진에어"
+      },
+      {
+       "dep": "19:55",
+       "arr": "21:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 353443,
        "name": "에어부산"
       }
      ],
@@ -4703,7 +2974,7 @@
        "arr": "12:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 150748,
+       "price": 150911,
        "name": "진에어"
       },
       {
@@ -4711,7 +2982,7 @@
        "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 177065,
+       "price": 165731,
        "name": "제주항공"
       },
       {
@@ -4719,7 +2990,7 @@
        "arr": "13:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 213251,
+       "price": 213482,
        "name": "에어부산"
       },
       {
@@ -4727,23 +2998,7 @@
        "arr": "11:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 219830,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "21:05",
-       "arr": "22:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224764,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 245324,
+       "price": 220068,
        "name": "Trinity Airways"
       },
       {
@@ -4751,7 +3006,7 @@
        "arr": "10:25",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 246147,
+       "price": 213482,
        "name": "에어부산"
       },
       {
@@ -4759,15 +3014,31 @@
        "arr": "16:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 251081,
+       "price": 216775,
        "name": "제주항공"
+      },
+      {
+       "dep": "21:05",
+       "arr": "22:05",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 225008,
+       "name": "진에어"
+      },
+      {
+       "dep": "20:00",
+       "arr": "21:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 245591,
+       "name": "Trinity Airways"
       },
       {
        "dep": "16:00",
        "arr": "17:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 262595,
+       "price": 262880,
        "name": "에어부산"
       },
       {
@@ -4775,7 +3046,7 @@
        "arr": "18:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 274109,
+       "price": 274406,
        "name": "진에어"
       },
       {
@@ -4783,181 +3054,57 @@
        "arr": "21:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 303715,
+       "price": 353443,
        "name": "에어부산"
       }
      ],
-     "2026-12-12": [
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 245324,
-       "name": "Trinity Airways"
-      },
+     "2026-12-17": [
       {
        "dep": "11:55",
        "arr": "13:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 246147,
+       "price": 180550,
        "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
-       "name": "진에어"
-      },
-      {
-       "dep": "21:05",
-       "arr": "22:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 282333,
-       "name": "Trinity Airways"
       },
       {
        "dep": "08:55",
        "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 300426,
+       "price": 188783,
        "name": "제주항공"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 300426,
-       "name": "제주항공"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
       },
       {
        "dep": "09:25",
        "arr": "10:25",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 320163,
+       "price": 188783,
        "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      }
-     ],
-     "2026-12-13": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 207494,
-       "name": "제주항공"
       },
       {
        "dep": "11:00",
        "arr": "11:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 228054,
+       "price": 192076,
        "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
-       "name": "진에어"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 262595,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
-      },
-      {
-       "dep": "21:05",
-       "arr": "22:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      }
-     ],
-     "2026-12-14": [
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 191868,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200914,
-       "name": "에어부산"
       },
       {
        "dep": "10:55",
-       "arr": "12:05",
+       "arr": "11:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 224764,
+       "price": 195369,
        "name": "진에어"
       },
       {
-       "dep": "08:55",
-       "arr": "10:00",
+       "dep": "16:00",
+       "arr": "17:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 229699,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 237923,
+       "price": 238181,
        "name": "에어부산"
       },
       {
@@ -4965,31 +3112,15 @@
        "arr": "22:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 244502,
+       "price": 244767,
        "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 261773,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 262595,
-       "name": "에어부산"
       },
       {
        "dep": "17:05",
        "arr": "18:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 293846,
+       "price": 294165,
        "name": "진에어"
       },
       {
@@ -4997,7 +3128,7 @@
        "arr": "16:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 300426,
+       "price": 300752,
        "name": "제주항공"
       },
       {
@@ -5005,57 +3136,33 @@
        "arr": "21:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 303715,
+       "price": 304045,
        "name": "에어부산"
       }
      ],
-     "2026-12-15": [
+     "2026-12-22": [
       {
-       "dep": "11:00",
-       "arr": "11:55",
+       "dep": "08:55",
+       "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 175420,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "10:55",
-       "arr": "12:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 205026,
-       "name": "진에어"
+       "price": 171494,
+       "name": "제주항공"
       },
       {
        "dep": "09:25",
        "arr": "10:25",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 213251,
+       "price": 184667,
        "name": "에어부산"
       },
       {
-       "dep": "15:10",
-       "arr": "16:00",
+       "dep": "11:00",
+       "arr": "11:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 229699,
-       "name": "제주항공"
-      },
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 221475,
-       "name": "제주항공"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 228054,
+       "price": 192076,
        "name": "Trinity Airways"
       },
       {
@@ -5063,15 +3170,23 @@
        "arr": "13:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 237923,
+       "price": 213482,
        "name": "에어부산"
+      },
+      {
+       "dep": "10:55",
+       "arr": "12:05",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 215129,
+       "name": "진에어"
       },
       {
        "dep": "21:05",
        "arr": "22:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 244502,
+       "price": 234888,
        "name": "진에어"
       },
       {
@@ -5079,7 +3194,15 @@
        "arr": "17:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 246147,
+       "price": 246414,
+       "name": "에어부산"
+      },
+      {
+       "dep": "19:55",
+       "arr": "21:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 254647,
        "name": "에어부산"
       },
       {
@@ -5087,57 +3210,81 @@
        "arr": "18:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 323453,
+       "price": 284286,
        "name": "진에어"
+      },
+      {
+       "dep": "15:10",
+       "arr": "16:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 300752,
+       "name": "제주항공"
       }
      ],
-     "2026-12-16": [
+     "2026-12-23": [
       {
        "dep": "09:25",
        "arr": "10:25",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 139234,
+       "price": 164084,
        "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 142524,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 146636,
-       "name": "제주항공"
       },
       {
        "dep": "11:55",
        "arr": "13:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 180354,
+       "price": 164084,
        "name": "에어부산"
+      },
+      {
+       "dep": "08:55",
+       "arr": "10:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 165731,
+       "name": "제주항공"
+      },
+      {
+       "dep": "11:00",
+       "arr": "11:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 183843,
+       "name": "Trinity Airways"
       },
       {
        "dep": "16:00",
        "arr": "17:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 213251,
+       "price": 213482,
        "name": "에어부산"
+      },
+      {
+       "dep": "15:10",
+       "arr": "16:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 216775,
+       "name": "제주항공"
+      },
+      {
+       "dep": "20:00",
+       "arr": "21:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 220068,
+       "name": "Trinity Airways"
       },
       {
        "dep": "12:00",
        "arr": "12:50",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 214895,
+       "price": 225008,
        "name": "진에어"
       },
       {
@@ -5145,7 +3292,7 @@
        "arr": "22:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 234633,
+       "price": 234888,
        "name": "진에어"
       },
       {
@@ -5153,7 +3300,7 @@
        "arr": "21:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 254371,
+       "price": 246414,
        "name": "에어부산"
       },
       {
@@ -5161,25 +3308,17 @@
        "arr": "18:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 264240,
+       "price": 264527,
        "name": "진에어"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 300426,
-       "name": "제주항공"
       }
      ],
-     "2026-12-17": [
+     "2026-12-26": [
       {
        "dep": "08:55",
        "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 162261,
+       "price": 300752,
        "name": "제주항공"
       },
       {
@@ -5187,491 +3326,7 @@
        "arr": "10:25",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 163906,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 180354,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 191868,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "10:55",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 195158,
-       "name": "진에어"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 237923,
-       "name": "에어부산"
-      },
-      {
-       "dep": "21:05",
-       "arr": "22:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 244502,
-       "name": "진에어"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 293846,
-       "name": "진에어"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 300426,
-       "name": "제주항공"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
-      }
-     ],
-     "2026-12-18": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200092,
-       "name": "제주항공"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200914,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 210783,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "10:55",
-       "arr": "12:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224764,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 245324,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
-       "name": "에어부산"
-      },
-      {
-       "dep": "21:05",
-       "arr": "22:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
-       "name": "진에어"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 270819,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 283978,
-       "name": "진에어"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 300426,
-       "name": "제주항공"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
-      }
-     ],
-     "2026-12-19": [
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 228054,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 237923,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 237923,
-       "name": "에어부산"
-      },
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 251081,
-       "name": "제주항공"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 264240,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 282333,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "21:05",
-       "arr": "22:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 283978,
-       "name": "진에어"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 300426,
-       "name": "제주항공"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 353060,
-       "name": "에어부산"
-      }
-     ],
-     "2026-12-20": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 232988,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 237923,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 261773,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 270819,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      },
-      {
-       "dep": "21:05",
-       "arr": "22:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 353060,
-       "name": "에어부산"
-      }
-     ],
-     "2026-12-21": [
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200914,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 202559,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 213251,
-       "name": "에어부산"
-      },
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 216540,
-       "name": "제주항공"
-      },
-      {
-       "dep": "10:55",
-       "arr": "12:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 234633,
-       "name": "진에어"
-      },
-      {
-       "dep": "21:05",
-       "arr": "22:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 244502,
-       "name": "진에어"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 262595,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 353060,
-       "name": "에어부산"
-      }
-     ],
-     "2026-12-22": [
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 172130,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 175420,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 177065,
-       "name": "제주항공"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 213251,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:55",
-       "arr": "12:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 214895,
-       "name": "진에어"
-      },
-      {
-       "dep": "21:05",
-       "arr": "22:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224764,
-       "name": "진에어"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 246147,
-       "name": "에어부산"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 246147,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 283978,
-       "name": "진에어"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 300426,
-       "name": "제주항공"
-      }
-     ],
-     "2026-12-29": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 267529,
-       "name": "제주항공"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 282333,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "10:55",
-       "arr": "12:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 353060,
+       "price": 320511,
        "name": "에어부산"
       }
      ],
@@ -5681,7 +3336,7 @@
        "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 242857,
+       "price": 233241,
        "name": "제주항공"
       },
       {
@@ -5689,7 +3344,7 @@
        "arr": "11:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 282333,
+       "price": 282639,
        "name": "Trinity Airways"
       },
       {
@@ -5697,7 +3352,7 @@
        "arr": "10:25",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 320163,
+       "price": 320511,
        "name": "에어부산"
       },
       {
@@ -5705,7 +3360,15 @@
        "arr": "12:50",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 323453,
+       "price": 323804,
+       "name": "진에어"
+      },
+      {
+       "dep": "17:05",
+       "arr": "18:05",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 323804,
        "name": "진에어"
       },
       {
@@ -5713,7 +3376,15 @@
        "arr": "13:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 353060,
+       "price": 353443,
+       "name": "에어부산"
+      },
+      {
+       "dep": "16:00",
+       "arr": "17:05",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 353443,
        "name": "에어부산"
       }
      ],
@@ -5723,15 +3394,7 @@
        "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 242857,
-       "name": "제주항공"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 260128,
+       "price": 243121,
        "name": "제주항공"
       },
       {
@@ -5739,7 +3402,7 @@
        "arr": "11:55",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 282333,
+       "price": 282639,
        "name": "Trinity Airways"
       },
       {
@@ -5747,15 +3410,23 @@
        "arr": "21:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 282333,
+       "price": 282639,
        "name": "Trinity Airways"
+      },
+      {
+       "dep": "15:10",
+       "arr": "16:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 300752,
+       "name": "제주항공"
       },
       {
        "dep": "09:25",
        "arr": "10:25",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 320163,
+       "price": 320511,
        "name": "에어부산"
       },
       {
@@ -5763,7 +3434,7 @@
        "arr": "13:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 320163,
+       "price": 320511,
        "name": "에어부산"
       },
       {
@@ -5771,7 +3442,7 @@
        "arr": "18:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 323453,
+       "price": 323804,
        "name": "진에어"
       },
       {
@@ -5779,7 +3450,7 @@
        "arr": "17:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 353060,
+       "price": 353443,
        "name": "에어부산"
       },
       {
@@ -5787,57 +3458,17 @@
        "arr": "21:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 353060,
+       "price": 353443,
        "name": "에어부산"
       }
      ],
-     "2027-01-01": [
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200914,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 202559,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "10:55",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224764,
-       "name": "진에어"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 232988,
-       "name": "제주항공"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 246147,
-       "name": "에어부산"
-      },
+     "2027-01-03": [
       {
        "dep": "08:55",
        "arr": "10:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 200092,
+       "price": 267820,
        "name": "제주항공"
       },
       {
@@ -5845,65 +3476,33 @@
        "arr": "10:25",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 205026,
+       "price": 320511,
        "name": "에어부산"
+      }
+     ],
+     "2027-01-04": [
+      {
+       "dep": "11:00",
+       "arr": "11:55",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 175610,
+       "name": "Trinity Airways"
+      },
+      {
+       "dep": "08:55",
+       "arr": "10:00",
+       "port": "후쿠오카",
+       "seats": 1,
+       "price": 184667,
+       "name": "제주항공"
       },
       {
        "dep": "16:00",
        "arr": "17:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 254371,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 274109,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 282333,
-       "name": "Trinity Airways"
-      }
-     ],
-     "2027-01-02": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 216540,
-       "name": "제주항공"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 219830,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 237923,
-       "name": "에어부산"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
+       "price": 201133,
        "name": "에어부산"
       },
       {
@@ -5911,49 +3510,7 @@
        "arr": "16:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 260128,
-       "name": "제주항공"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 262595,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 264240,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 282333,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      }
-     ],
-     "2027-01-05": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 120319,
+       "price": 200309,
        "name": "제주항공"
       },
       {
@@ -5961,31 +3518,7 @@
        "arr": "10:25",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 123608,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 131010,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 142524,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 163906,
+       "price": 205249,
        "name": "에어부산"
       },
       {
@@ -5993,57 +3526,7 @@
        "arr": "21:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 163906,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 165551,
-       "name": "제주항공"
-      },
-      {
-       "dep": "10:55",
-       "arr": "12:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 185289,
-       "name": "진에어"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 205026,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 210783,
-       "name": "Trinity Airways"
-      }
-     ],
-     "2027-01-06": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 120319,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 123608,
+       "price": 213482,
        "name": "에어부산"
       },
       {
@@ -6051,121 +3534,7 @@
        "arr": "13:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 131010,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 142524,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 150748,
-       "name": "제주항공"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 163906,
-       "name": "에어부산"
-      },
-      {
-       "dep": "12:00",
-       "arr": "12:50",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 185289,
-       "name": "진에어"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 188578,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 214895,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 219830,
-       "name": "Trinity Airways"
-      }
-     ],
-     "2027-01-07": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 120319,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 123608,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 142524,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 163906,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 165551,
-       "name": "제주항공"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 213251,
-       "name": "에어부산"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 213251,
+       "price": 229948,
        "name": "에어부산"
       },
       {
@@ -6173,7 +3542,7 @@
        "arr": "21:00",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 219830,
+       "price": 245591,
        "name": "Trinity Airways"
       },
       {
@@ -6181,682 +3550,8 @@
        "arr": "18:05",
        "port": "후쿠오카",
        "seats": 1,
-       "price": 234633,
+       "price": 264527,
        "name": "진에어"
-      }
-     ],
-     "2027-01-08": [
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 147458,
-       "name": "에어부산"
-      },
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 150748,
-       "name": "제주항공"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 175420,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 192690,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224764,
-       "name": "제주항공"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 245324,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
-       "name": "에어부산"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 274109,
-       "name": "진에어"
-      }
-     ],
-     "2027-01-09": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 184466,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 188578,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200914,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 210783,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 244502,
-       "name": "진에어"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 260128,
-       "name": "제주항공"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 270819,
-       "name": "에어부산"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 282333,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "진에어"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
-      }
-     ],
-     "2027-01-10": [
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 213251,
-       "name": "에어부산"
-      },
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 216540,
-       "name": "제주항공"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 228054,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 264240,
-       "name": "진에어"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 270819,
-       "name": "에어부산"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 282333,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      }
-     ],
-     "2027-01-11": [
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 172130,
-       "name": "에어부산"
-      },
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 173775,
-       "name": "제주항공"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 192690,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 210783,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 261773,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 264240,
-       "name": "제주항공"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 270819,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 293846,
-       "name": "진에어"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
-      }
-     ],
-     "2027-01-12": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 162261,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 163906,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 175420,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200914,
-       "name": "에어부산"
-      },
-      {
-       "dep": "10:55",
-       "arr": "12:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 214895,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 245324,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 246147,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 247792,
-       "name": "제주항공"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 283978,
-       "name": "진에어"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
-      }
-     ],
-     "2027-01-13": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 123608,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 126898,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 142524,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 180354,
-       "name": "에어부산"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 205026,
-       "name": "에어부산"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 219830,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 221475,
-       "name": "제주항공"
-      },
-      {
-       "dep": "12:00",
-       "arr": "12:50",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 224764,
-       "name": "진에어"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 237923,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
-       "name": "진에어"
-      }
-     ],
-     "2027-01-15": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 150748,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 163906,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 191868,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200914,
-       "name": "에어부산"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200914,
-       "name": "에어부산"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 207494,
-       "name": "제주항공"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 245324,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 254371,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 274109,
-       "name": "진에어"
-      }
-     ],
-     "2027-01-16": [
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 172130,
-       "name": "에어부산"
-      },
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 177065,
-       "name": "제주항공"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 200914,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 210783,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 234633,
-       "name": "진에어"
-      },
-      {
-       "dep": "20:00",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 282333,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "15:10",
-       "arr": "16:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 300426,
-       "name": "제주항공"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
-      },
-      {
-       "dep": "19:55",
-       "arr": "21:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 303715,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      }
-     ],
-     "2027-01-17": [
-      {
-       "dep": "08:55",
-       "arr": "10:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 216540,
-       "name": "제주항공"
-      },
-      {
-       "dep": "09:25",
-       "arr": "10:25",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 221475,
-       "name": "에어부산"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 261773,
-       "name": "Trinity Airways"
-      },
-      {
-       "dep": "11:00",
-       "arr": "11:55",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 264240,
-       "name": "진에어"
-      },
-      {
-       "dep": "11:55",
-       "arr": "13:00",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 270819,
-       "name": "에어부산"
-      },
-      {
-       "dep": "17:05",
-       "arr": "18:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 323453,
-       "name": "진에어"
-      },
-      {
-       "dep": "16:00",
-       "arr": "17:05",
-       "port": "후쿠오카",
-       "seats": 1,
-       "price": 353060,
-       "name": "에어부산"
       }
      ]
     }
@@ -6912,23 +3607,12 @@
    },
    "consult": 2200,
    "slots": {
-    "2027-01-12": [
-     "15:00"
-    ],
-    "2027-01-14": [
-     "10:00",
-     "15:00"
-    ],
     "2027-01-15": [
      "10:00",
      "15:00"
     ],
-    "2027-01-16": [
-     "10:00"
-    ],
     "2027-01-18": [
-     "10:00",
-     "15:00"
+     "10:00"
     ],
     "2027-01-19": [
      "10:00",
@@ -6944,9 +3628,6 @@
     "2027-01-22": [
      "10:00",
      "15:00"
-    ],
-    "2027-01-23": [
-     "10:00"
     ],
     "2027-01-25": [
      "10:00",
