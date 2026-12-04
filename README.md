@@ -29,8 +29,10 @@
 | 일본 공휴일 | holidays-jp |
 | 환율 | [Frankfurter](https://frankfurter.dev)(ECB 기준), 페이지를 열 때마다 |
 
+- 실행 간격은 `refresh.yml`이 맞춥니다. Pages 실행이 끝날 때마다 `refresh-timer` 환경의 대기 시간(360분)을 걸고, 지나면 다음 실행을 시작합니다. GitHub의 `schedule`은 10시간 넘게 밀리는 일이 있어 예비로만 씁니다.
+- `refresh-timer` 환경의 대기 시간은 저장소 Settings → Environments에 있습니다. 300분보다 짧으면 반복 실행을 막기 위해 `refresh.yml`이 실패합니다.
 - 18시간 안에 성공한 출처는 다시 조회하지 않습니다. 그래서 실행은 6시간마다지만 출처마다 하루 한 번쯤 갱신됩니다.
-- 출처 하나가 실패하면 그 출처만 직전 값을 유지합니다. 실패한 출처는 `fares.json`의 `status`에 기록되고, 화면 아래에 "받아 오지 못해 이전 값을 쓰는 출처"로 표시됩니다.
+- 출처 하나가 실패하면 그 출처만 직전 값을 유지합니다. 실패한 출처는 `fares.json`의 `status`에 기록되고, 화면 아래에 "갱신 지연"으로 표시됩니다. 36시간 넘게 갱신되지 않은 출처도 같이 표시됩니다.
 - 48시간 넘게 갱신하지 못한 출처가 있으면 워크플로가 실패합니다(`collect_fares.py --check`). 예약 실행이 실패하면 GitHub이 메일로 알려 줍니다.
 - 읽어 낸 클리닉 가격이 직전 값의 절반~두 배를 벗어나거나, 용량이 커질수록 비싸지지 않으면 잘못 읽은 것으로 보고 직전 값을 유지합니다(`check_prices`).
 - `web/data/prices.json`의 국내 참고 가격표는 기준일을 표시하며, 호텔 기본값과 현지 교통·식비에는 추정치가 포함됩니다.
@@ -72,7 +74,8 @@ web/
     └── fares.json    # 운임·클리닉 가격·국내 가격·공휴일 (자동 수집)
 collector/collect_fares.py
 test/calc.test.mjs, test/test_collect.py
-.github/workflows/pages.yml  # 6시간마다 수집 → 테스트 → GitHub Pages 배포
+.github/workflows/pages.yml  # 수집 → 테스트 → GitHub Pages 배포
+.github/workflows/refresh.yml  # 6시간 뒤 다음 pages.yml 실행
 ```
 
 ## 실행 · 테스트

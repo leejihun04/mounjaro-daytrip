@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 */6 * * *'   # 6시간마다(KST 03·09·15·21시). 수집기가 18시간 안에 성공한 출처는 건너뛰므로 출처마다 하루 한 번쯤 갱신된다
+    - cron: '17 */6 * * *'   # 예비용. 평소에는 refresh.yml이 6시간마다 시작한다. 수집기가 18시간 안에 성공한 출처는 건너뛰므로 출처마다 하루 한 번쯤 갱신된다
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60   # 모든 출처를 한꺼번에 조회하면 30분 가까이 걸린다
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -58,3 +58,17 @@ jobs:
       # 배포 뒤에 검사한다: 출처 하나가 며칠씩 실패하면(페이지 구조가 바뀌는 등) 오래된 값 위에서 조용히 멈추지 않도록
       - name: 48시간 넘게 갱신하지 못한 출처가 있으면 실패로 알린다
         run: python collector/collect_fares.py --check
+
+  next:   # 실패하거나 취소된 실행 뒤에도 다음 갱신은 이어 간다
+    needs: deploy
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+    steps:
+      - name: 6시간 타이머 시작
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: for i in 1 2 3 4 5; do gh workflow run refresh.yml --ref main && exit 0; sleep 60; done; exit 1

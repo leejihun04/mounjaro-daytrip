@@ -147,8 +147,9 @@ function calendar() {
 }
 
 function freshness() {
-  const failed = Object.entries(fares.status ?? {}).filter(([, s]) => !s.ok);
-  return failed.length ? `<br>갱신 실패 · ${failed.map(([k, s]) =>
+  // 정상이면 18시간 뒤 첫 실행(6시간 간격)에서 갱신되니 36시간이 넘으면 자동 갱신이 멈춘 것
+  const late = Object.entries(fares.status ?? {}).filter(([, s]) => !s.ok || Date.now() - Date.parse(s.at) > 36 * 3600e3);
+  return late.length ? `<br>갱신 지연 · ${late.map(([k, s]) =>
     `${esc(sources[k] ?? data.clinics.find(c => `clinic:${c.id}` === k)?.name ?? k)} (${esc(s.at ? stamp(s.at) : '저장값 없음')})`).join(', ')}` : '';
 }
 

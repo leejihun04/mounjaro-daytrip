@@ -1,0 +1,30 @@
+name: Refresh timer
+# GitHub의 schedule은 10시간 넘게 밀리거나 빠진다. Pages 실행이 끝날 때마다 이 워크플로를 시작하고,
+# refresh-timer 환경의 대기 시간(360분)이 지나면 다음 Pages 실행을 시작한다. 대기 중에는 러너를 쓰지 않는다
+on: workflow_dispatch
+
+permissions:
+  actions: write
+
+concurrency:   # 타이머는 항상 하나. 새 배포가 끝나면 이전 타이머를 취소하고 다시 잰다
+  group: refresh-timer
+  cancel-in-progress: true
+
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: refresh-timer
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MIN_MINUTES: 300
+    steps:
+      - name: 대기 시간이 실제로 지났는지 확인 (환경 설정이 사라지면 쉬지 않고 반복 실행되므로 멈춘다)
+        run: |
+          created=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          waited=$(( ($(date +%s) - $(date -d "$created" +%s)) / 60 ))
+          echo "${waited}분 대기"
+          [ "$waited" -ge "$MIN_MINUTES" ]
+      - name: 다음 수집·배포 시작
+        run: for i in 1 2 3 4 5; do gh workflow run pages.yml --ref main && exit 0; sleep 60; done; exit 1
