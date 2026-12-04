@@ -45,16 +45,15 @@ test('일본 총액 = (약값+초진료)×환율 + 교통 + 경비', () => {
 });
 
 test('국내는 월 1팩 진료비와 가맹점 캐시백을 매달 계산한다', () => {
-  const dn = { drug: { min: [275500, 552000, 828000] }, consult: { min: [2900, 5000, 5000] },
-    byDose: { '2.5': 272000, '5': 360000 } };
+  const dn = { byDose: { '2.5': { drug: 275500, consult: 4500 }, '5': { drug: 369000, consult: 10000 }, '7.5': { drug: 521000, consult: 15000 } } };
   const data = { cashback: { pct: 10, cap: 500000 }, domesticBoards: [
     { id: 'local', cashback: true, per4: { '5': 373000, '7.5': 527000 } },
     { id: 'seoul', per4: { '5': 368000 } },
     { id: 'included', withConsult: true, per4: { '5': 390000 } },
   ] };
   assert.deepEqual(domesticCost('pharmacy', data, dn, '2.5', 3, true),
-    { month: 274900, drug: 272000, consult: 2900, cashback: 0, total: 824700 });
-  assert.equal(domesticCost('local', data, dn, '5', 3, true).total, 1015800);
+    { month: 280000, drug: 275500, consult: 4500, cashback: 0, total: 840000 });
+  assert.equal(domesticCost('local', data, dn, '5', 3, true).total, 1037100);
   assert.equal(domesticCost('local', data, dn, '7.5', 3, true).cashback, 50000);
   assert.equal(domesticCost('seoul', data, dn, '5', 3, true).cashback, 0);
   assert.equal(domesticCost('included', data, null, '5', 3).total, 1170000);
@@ -186,5 +185,7 @@ test('prices.json · fares.json 형식', () => {
     assert.ok(d.clinics.some(c => c.id === id), id);
     for (const k of Object.keys(rec.prices)) assert.ok(d.doses.includes(k), `${id} ${k}`);
   }
-  assert.ok(Number.isFinite(domesticCost('pharmacy', d, f.domestic, d.defaultDose, 3)?.drug));
+  // 국내 가격은 모든 용량에 있고, 가격표는 손으로 적거나 수집한 값 중 하나가 있다
+  for (const dose of d.doses) assert.ok(Number.isFinite(domesticCost('pharmacy', d, f.domestic, dose, 3)?.drug), dose);
+  for (const b of d.domesticBoards) assert.ok((b.per4 ?? f.boards?.[b.id]?.per4)?.[d.defaultDose] && (b.asOf ?? f.boards[b.id].asOf), b.id);
 });

@@ -22,7 +22,8 @@ const { 'busan-ferry-tsu': tsushima, ...trips } = prices.trips;
 const islandRoutes = prices.tsushimaFerries.flatMap(ferry => Object.entries({ hitakatsu: '히타카츠', izuhara: '이즈하라' })
   .map(([portId, port]) => [`${ferry.source}-${portId}`, { ...tsushima, ...ferry, port, fareRoute: 'busan-ferry-tsu',
     label: `${port} · ${ferry.label}`, short: `${port} · ${ferry.label}` }]));
-const data = { ...prices, clinics: mergeClinics(prices, fares), trips: {
+const data = { ...prices, clinics: mergeClinics(prices, fares),
+  domesticBoards: prices.domesticBoards.map(b => ({ ...b, ...fares.boards?.[b.id] })), trips: {
   ...trips, ...Object.fromEntries(islandRoutes),
   'busan-air-early': { ...hotel, label: '호텔 1박 · 이른 귀국', short: '이른 귀국', backBy: '09:59',
     caution: '오전 10시 전 출발편입니다. 공항에 제시간에 도착할 수 있도록 첫차·택시 요금을 확인하세요.' },
@@ -33,11 +34,11 @@ const picked = {};
 let rate = data.fallbackRate, rateDate = data.fallbackRateDate;
 let routes = [];
 const sources = { daea: '대아고속 배편', panstar: '팬스타 배편', nova: '스타라인 배편', camellia: '고려훼리 배편', google: '항공권',
-  doctornow: '국내 약값', holidays: '일본 공휴일' };
+  doctornow: '국내 약값', 'board:glp1': 'GLP-1 위키 가격표', 'board:busan': '메디시세 가격표', holidays: '일본 공휴일' };
 
 $('doses').innerHTML = data.doses.map(d =>
   `<label><input type="radio" name="dose" value="${d}"${d === data.defaultDose ? ' checked' : ''}><span>${d}mg</span></label>`).join('');
-$('base').innerHTML = '<option value="pharmacy">닥터나우 · 약국 최저가</option>' + data.domesticBoards.map(b =>
+$('base').innerHTML = '<option value="pharmacy">닥터나우 · 부산 최저가</option>' + data.domesticBoards.map(b =>
   `<option value="${b.id}">${esc(b.label)}</option>`).join('');
 $('hotel').value = data.stay.hotel.yen;
 $('sources').innerHTML = data.sources.map(s => `<li>${link(s.url, s.label)}</li>`).join('');
@@ -88,11 +89,12 @@ function render() {
       cheapest.saving === 0 ? '국내와 일본 최저 총액이 같습니다' : '국내에서 매달 사는 비용이 더 낮습니다'}</p></div>
     <div class="summary-grid">
       <div><span>국내 월 1팩</span><strong>${cost ? won(cost.month - cost.cashback) : '가격 없음'}</strong>
-        <small>${esc(board?.label ?? '닥터나우 약국 최저가')}${cost?.cashback ? ' · 캐시백 적용' : ''}</small></div>
+        <small>${esc(board?.label ?? '닥터나우 부산 최저가')}${cost?.cashback ? ' · 캐시백 적용' : ''}</small></div>
       <div><span>국내 3개월 합계</span><strong>${cost ? won(cost.total) : '가격 없음'}</strong><small>매달 4펜씩 3회 구매</small></div>
       <div><span>일본 3개월 최저</span><strong>${cheapest ? won(cheapest.total) : '일정 없음'}</strong>
         <small>${cheapest ? `${dayLabel(cheapest.date)} · ${esc(best.trip.short)} ${comparison}${best.trip.boarding ? ` <span>${best.trip.boarding.visitAt} 진료 예약 필수</span>` : ''}` : ''}</small></div>
     </div>${cost ? `<p class="board-note">월 1팩 ${won(cost.drug)}${cost.consult ? ` + 진료비 ${won(cost.consult)}` : ' (진료비 포함)'}${cost.cashback ? ` − 캐시백 ${won(cost.cashback)}` : ''}</p>` : ''}
+    ${!board && cost ? `<p class="board-note">약국 ${esc(fares.domestic.byDose[dose].pharmacy)} · 병원 ${esc(fares.domestic.byDose[dose].clinic)} 기준</p>` : ''}
     ${board ? `<p class="board-note">${esc(board.asOf)} 기준 · ${esc(board.note)} ${link(board.url, '원문')}</p>` : ''}`;
 
   const open = [...document.querySelectorAll('#cards details[open]')].map(d => d.id);

@@ -139,40 +139,33 @@ class GoogleFlights(unittest.TestCase):
         self.assertEqual([(l["dep"], l["arr"], l["price"]) for l in c.gf_legs(page)], [("19:30", "20:25", 104000)])
 
 
-class Doctornow(unittest.TestCase):
-    MD = """기준: 2026-12-01 · 닥터나우 등록 가격
-**마운자로 처방 진료비 비교**
-| 구분 | 4펜 처방 | 8펜 처방 | 12펜 처방 |
-|---|---|---|---|
-| 닥터나우 | 2,900원 | 5,000원 | 5,000원 |
-| 부산 평균 | 21,200원 | 41,000원 | 48,630원 |
-**마운자로 약 값 비교**
-| 구분 | 4 펜 처방 | 8 펜 처방 | 12 펜 처방 |
-|---|---|---|---|
-| 닥터나우 | 275,500원 | 552,000원 | 828,000원 |
-| 부산 평균 | 293,720원 | 587,240원 | 872,960원 |
-"""
+class Domestic(unittest.TestCase):
+    PRICES = {"2.5": 275500, "5": 369000, "7.5": 521000, "10": 521000, "12.5": 675000, "15": 675000}
 
-    def test_parse(self):
-        d = c.parse_doctornow(self.MD)
-        self.assertEqual(d["date"], "2026-12-01")
-        self.assertEqual(d["drug"], {"min": [275500, 552000, 828000], "avg": [293720, 587240, 872960]})
-        self.assertEqual(d["consult"]["avg"], [21200, 41000, 48630])
+    def variants(self, **prices):
+        rows = {f"185|{d}": {"u": "4펜", "s": f"{d}mg", "ph": [["1", p], ["2", p - 500]], "d": [["8", 15000, None], ["9", 10000, 299000]]}
+                for d, p in {**self.PRICES, **prices}.items() if p}
+        rows["186|2.5"] = {"u": "8펜", "s": "2.5mg", "ph": [["1", 1]], "d": []}
+        return json.dumps({"variants": rows, "pharmacies": {"1": ["가", "금정구"], "2": ["나", "북구"]},
+                           "doctors": {"8": ["다", "부산진구"], "9": ["라", "해운대구"]}})
 
-    def test_format_change_raises(self):
-        with self.assertRaises(Exception):
-            c.parse_doctornow(self.MD.replace("| 부산 평균 | 293,720원 | 587,240원 | 872,960원 |", ""))
+    def test_busan_lowest_per_dose(self):
+        got = c.parse_doctornow(self.variants())["byDose"]
+        self.assertEqual(got["5"], {"drug": 368500, "pharmacy": "북구", "consult": 10000, "clinic": "해운대구"})
+        self.assertEqual(set(got), set(c.DOSES))
+        for bad in ({"15": None}, {"15": 590000}, {"2.5": 2900}):  # 용량 누락, 용량이 큰데 더 쌈, 약값이 아닌 숫자
+            with self.assertRaises(ValueError):
+                c.parse_doctornow(self.variants(**bad))
 
-    def test_dose_prices_nationwide(self):
-        self.assertEqual(c.korean_won("27만 2천"), 272000)
-        self.assertEqual(c.korean_won("12만 7,500"), 127500)
-        self.assertEqual(c.korean_won("59만"), 590000)
-        text = ("| 1팩(4펜) 약값 | 2.5mg | 27만 2천원 | 272,000원 | 5mg | 36만원 | 360,000원 | 7.5mg | 51만원 | 510,000원"
-                "| 10mg | 51만원 | 510,000원 | 12.5mg | 59만원 | 590,000원 | 15mg | 59만원 | 590,000원 | 1팩당 |")
-        self.assertEqual(c.parse_dose_prices(text), {"2.5": 272000, "5": 360000, "7.5": 510000, "10": 510000,
-                                                     "12.5": 590000, "15": 590000})
-        with self.assertRaises(ValueError):  # 용량 하나가 빠지면 형식이 바뀐 것
-            c.parse_dose_prices(text.replace("| 15mg | 59만원 |", ""))
+    def test_boards(self):
+        won = {d: f"{p:,}" for d, p in self.PRICES.items()}
+        glp1 = "기준일 2026-11-26 | 용량별 가격 비교 | 전국에서 | " + " | ".join(
+            f"마운자로 {d}mg | 4펜 | {p}원 | 999,000원 | 마운자로 {d}mg | 8펜 | 1,999,000원" for d, p in won.items())
+        self.assertEqual(c.BOARDS["glp1"][1](glp1), {"per4": self.PRICES, "asOf": "2026-11-26"})
+        medi = "용량별 가격표 | 기준: | 2026년 8월 | " + " | ".join(f"{d} | mg | 상세 → | {p}원 | 999,000원" for d, p in won.items())
+        self.assertEqual(c.BOARDS["busan"][1](medi), {"per4": self.PRICES, "asOf": "2026-08"})
+        with self.assertRaises(ValueError):
+            c.BOARDS["busan"][1](medi.replace("15 | mg", "15 mg"))
 
 
 class ClinicPages(unittest.TestCase):
@@ -253,7 +246,7 @@ class Main(unittest.TestCase):
         clinics = {"slim": ("u", fn("slim", {"prices": {"2.5": 10000}})), "ub": ("u", fn("ub", {"prices": {"2.5": 9000}}))}
         patches = lambda argv: [mock.patch.object(c, "OUT", path), mock.patch.object(c, "SOURCES", src),
                                 mock.patch.object(c, "request", lambda url, *a, **kw: "<html></html>"),  # 네트워크 없음
-                                mock.patch.object(c, "CLINICS", clinics), mock.patch.object(c, "domestic", fn("doctornow", {"byDose": {}})),
+                                mock.patch.object(c, "CLINICS", clinics), mock.patch.object(c, "BOARDS", {}), mock.patch.object(c, "domestic", fn("doctornow", {"byDose": {"2.5": {}}})),
                                 mock.patch.object(c, "holidays", fn("holidays", ["2027-01-11"])),
                                 mock.patch.object(c.sys, "argv", ["collect_fares.py", *argv]),
                                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO())]
@@ -275,7 +268,7 @@ class Main(unittest.TestCase):
             first = run()
             self.assertEqual(sorted(calls), ["daea", "doctornow", "google", "holidays", "slim", "ub"])
             self.assertEqual(first["bySource"]["google"]["legs"], legs)
-            self.assertEqual(list(first), ["updatedAt", "status", "bySource", "clinics", "domestic", "holidays"])
+            self.assertEqual(list(first), ["updatedAt", "status", "bySource", "clinics", "domestic", "boards", "holidays"])
             self.assertEqual(first["bySource"]["daea"], {"route": "busan-ferry-tsu", "days": {"2027-01-01": [{"krw": 1}]}})
             self.assertTrue(all(st["ok"] for st in first["status"].values()))
 

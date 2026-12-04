@@ -6,7 +6,7 @@ GitHub Actions에서 6시간마다 실행. 18시간 안에 성공한 출처는 �
 - 스타라인(노바): 공식 예약 화면의 승선편, 상품 및 가격 조회
 - 고려훼리(뉴카멜리아): koreaferry.co.kr 예약 화면 HTML
 - 항공(김해↔후쿠오카): Google Flights 편도 검색 결과 페이지 (직항, 원화). 당일 왕복 최저 조합과 날짜별 편 목록(1박 일정용)
-- 국내 약값·진료비: 닥터나우 공개 페이지 (2.5mg 부산 최저, 다른 용량은 전국 최저)
+- 국내 약값·진료비: 닥터나우 부산 페이지의 용량별 최저가, 병원 가격표 2곳(GLP-1 위키, 메디시세)
 - 일본 클리닉 가격·휴진·사전 예약 기한: 각 클리닉 공식 페이지 (CLINICS)
 - 일본 공휴일: holidays-jp
 수집 실패한 출처는 직전 fares.json 값을 그대로 유지한다.
@@ -422,44 +422,53 @@ def google_flights(dates):
     return {"days": days, "legs": legs}
 
 
-# ---------- 국내 가격 (닥터나우 부산 페이지, 2.5mg) ----------
+# ---------- 국내 가격 ----------
 
 DN_URL = "https://doctornow.co.kr/non-benefit/%EB%B9%84%EB%A7%8C/%EB%A7%88%EC%9A%B4%EC%9E%90%EB%A1%9C/%EB%B6%80%EC%82%B0"
 
 
-def parse_doctornow(md):
-    """닥터나우 마크다운 → {drug|consult: {min|avg: [4펜, 8펜, 12펜]}, date}. 표 행: | 닥터나우 | 2,900원 | ... |"""
-    out = {"date": (re.search(r"기준: (\d{4}-\d{2}-\d{2})", md) or [None, None])[1]}
-    for key, title in (("consult", "진료비 비교"), ("drug", "약 값 비교")):
-        sec = md[md.index(title):]
-        row = lambda name: [int(x.replace(",", "")) for x in
-                            re.search(r"\| " + name + r" \|([^\n]+)", sec).group(1).replace("원", "").split("|") if x.strip()]
-        out[key] = {"min": row("닥터나우"), "avg": row("부산 평균")}
-        if len(out[key]["min"]) != 3 or len(out[key]["avg"]) != 3:
-            raise ValueError(f"닥터나우 {title} 표 형식 변경")
-    return out
+def check_domestic(drug):
+    """용량별 4펜 값이 모두 있고, 용량이 오르면 싸지지 않으며, 4펜 값으로 볼 만한 금액이어야 한다"""
+    vals = [drug.get(d) for d in DOSES]
+    if set(drug) != set(DOSES) or vals != sorted(vals) or not 150000 <= vals[0] <= vals[-1] <= 1500000:
+        raise ValueError(f"국내 가격이 이상함: {drug}")
+    return drug
 
 
-DN_DOSE_URL = "https://doctornow.co.kr/content/magazine/35248cf7505d4411a1fc4d9a8173ada9"
-
-
-def korean_won(t):
-    """'27만 2천' → 272000, '12만 7,500' → 127500"""
-    m = re.fullmatch(r"(\d+)만(?: (\d+)천| ([\d,]+))?", t)
-    return int(m[1]) * 10000 + int(m[2] or 0) * 1000 + int((m[3] or "0").replace(",", ""))
-
-
-def parse_dose_prices(text):
-    """닥터나우 '용량별 가격' 표(전국 최저가, 4펜) → {용량: 원}"""
-    sec = text[text.index("1팩(4펜) 약값"):]
-    out = {d: korean_won(p) for d, p in re.findall(r"\| ([\d.]+)mg \| (\d+만(?: [\d,]+천?)?)원 \|", sec[:1500])}
-    if set(out) != set(DOSES):
-        raise ValueError(f"닥터나우 용량별 표 형식 변경: {sorted(out)}")
-    return out
+def parse_doctornow(text):
+    """닥터나우 부산 페이지에서 용량을 고를 때 쓰는 variants.json → 용량마다 부산 최저가 약국(4펜)과 최저 진료비 병원"""
+    v = json.loads(text)
+    out = {}
+    for x in v["variants"].values():
+        if x["u"] == "4펜":
+            pharmacy, clinic = min(x["ph"], key=lambda r: r[1]), min(x["d"], key=lambda r: r[1])
+            out[x["s"].removesuffix("mg")] = {"drug": pharmacy[1], "pharmacy": v["pharmacies"][pharmacy[0]][1],
+                                              "consult": clinic[1], "clinic": v["doctors"][clinic[0]][1]}
+    check_domestic({d: r["drug"] for d, r in out.items()})
+    if not all(0 < r["consult"] <= 100000 for r in out.values()):
+        raise ValueError(f"국내 진료비가 이상함: {out}")
+    return {"byDose": out}
 
 
 def domestic():
-    return {**parse_doctornow(request(DN_URL + "/index.md")), "byDose": parse_dose_prices(page_text(request(DN_DOSE_URL)))}
+    return parse_doctornow(request(DN_URL + "/variants.json"))
+
+
+def board(rows, section, as_of):
+    """병원 가격표 페이지 → {per4: {용량: 원}, asOf}"""
+    def parse(t):
+        sec = t[t.index(section):]
+        per4 = {d: int(p.replace(",", "")) for d, p in re.findall(rows, sec)}
+        return {"per4": check_domestic(per4), "asOf": "-".join(x.zfill(2) for x in re.search(as_of, t).groups())}
+    return parse
+
+
+BOARDS = {  # prices.json domesticBoards의 id → (페이지, 파서)
+    "glp1": ("https://glp1.co.kr/price/compare",
+             board(r"마운자로 ([\d.]+)mg \| 4펜 \| ([\d,]+)원", "용량별 가격 비교 | 전국", r"기준일 (\d{4})-(\d+)-(\d+)")),
+    "busan": ("https://medisise.co.kr/mounjaro/busan",
+              board(r"([\d.]+) \| mg \| 상세 → \| ([\d,]+)원", "용량별 가격표", r"기준: \| (\d{4})년 (\d+)월")),
+}
 
 
 # ---------- 일본 클리닉 공식 페이지 ----------
@@ -654,7 +663,9 @@ def main():
                      for sid, route, fn in SOURCES},
         "clinics": {cid: run(f"clinic:{cid}", lambda: check_prices(fn(page_text(request(url)), now.date()), old_clinics.get(cid)),
                              old_clinics.get(cid)) for cid, (url, fn) in CLINICS.items()},
-        "domestic": run("doctornow", domestic, old.get("domestic"), lambda d: "byDose" in d),
+        "domestic": run("doctornow", domestic, old.get("domestic"), lambda d: isinstance(d["byDose"].get("2.5"), dict)),
+        "boards": {bid: run(f"board:{bid}", lambda: fn(page_text(request(url))), old.get("boards", {}).get(bid))
+                   for bid, (url, fn) in BOARDS.items()},
         "holidays": run("holidays", holidays, old.get("holidays")),
     }
     with open(OUT, "w", encoding="utf-8") as f:
