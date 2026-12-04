@@ -76,8 +76,6 @@ select, input[type=number] {
 }
 .money { display: flex; align-items: baseline; gap: 8px; }
 .money em { font-style: normal; font-size: 14px; }
-.check { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; }
-input[type=checkbox] { width: 19px; height: 19px; margin-left: 0; accent-color: var(--green); }
 small, .muted { color: var(--muted); }
 .field small, #cashback-note { display: block; margin-top: 3px; }
 

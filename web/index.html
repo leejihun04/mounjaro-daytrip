@@ -19,13 +19,12 @@
       <h2 class="sr-only">조건</h2>
       <fieldset><legend>용량</legend><div class="doses" id="doses"></div></fieldset>
       <details class="settings">
-        <summary>국내 가격·동백전·호텔비 설정</summary>
+        <summary>국내 가격·호텔비 설정</summary>
         <div class="row">
           <div class="field"><label for="base">국내 가격 기준</label><select id="base"></select></div>
           <div class="field stay"><label for="hotel">호텔 1박 기본값</label><span class="money"><input id="hotel" type="number" inputmode="numeric" step="1" min="1" aria-describedby="hotel-note" /><em>엔</em></span><small id="hotel-note">1인 비즈니스호텔 추정 · 금·토·일 할증</small></div>
         </div>
-        <label class="check"><input id="cashback" type="checkbox" aria-describedby="cashback-note" /> <span>동백전 10% 적용</span></label>
-        <small id="cashback-note"></small>
+        <p class="board-note"><b>동백전 10% 항상 적용</b> <span id="cashback-note"></span></p>
       </details>
     </section>
 

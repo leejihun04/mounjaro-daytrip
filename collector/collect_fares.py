@@ -6,7 +6,7 @@ GitHub Actions에서 6시간마다 실행. 18시간 안에 성공한 출처는 �
 - 스타라인(노바): 공식 예약 화면의 승선편, 상품 및 가격 조회
 - 고려훼리(뉴카멜리아): koreaferry.co.kr 예약 화면 HTML
 - 항공(김해↔후쿠오카): Google Flights 편도 검색 결과 페이지 (직항, 원화). 당일 왕복 최저 조합과 날짜별 편 목록(1박 일정용)
-- 국내 약값·진료비: 닥터나우 부산 페이지의 용량별 최저가, 병원 가격표 2곳(GLP-1 위키, 메디시세)
+- 국내 약값·진료비: 닥터나우 부산 페이지의 용량별 최저가, 부산 병원 최저가(메디시세)
 - 일본 클리닉 가격·휴진·사전 예약 기한: 각 클리닉 공식 페이지 (CLINICS)
 - 일본 공휴일: holidays-jp
 수집 실패한 출처는 직전 fares.json 값을 그대로 유지한다.
@@ -454,21 +454,15 @@ def domestic():
     return parse_doctornow(request(DN_URL + "/variants.json"))
 
 
-def board(rows, section, as_of):
-    """병원 가격표 페이지 → {per4: {용량: 원}, asOf}"""
-    def parse(t):
-        sec = t[t.index(section):]
-        per4 = {d: int(p.replace(",", "")) for d, p in re.findall(rows, sec)}
-        return {"per4": check_domestic(per4), "asOf": "-".join(x.zfill(2) for x in re.search(as_of, t).groups())}
-    return parse
+def medisise(t):
+    """메디시세 부산 병원 최저가 표 → {per4: {용량: 원}, asOf}"""
+    sec = t[t.index("용량별 가격표"):]
+    per4 = {d: int(p.replace(",", "")) for d, p in re.findall(r"([\d.]+) \| mg \| 상세 → \| ([\d,]+)원", sec)}
+    year, month = re.search(r"기준: \| (\d{4})년 (\d+)월", sec).groups()
+    return {"per4": check_domestic(per4), "asOf": f"{year}-{int(month):02d}"}
 
 
-BOARDS = {  # prices.json domesticBoards의 id → (페이지, 파서)
-    "glp1": ("https://glp1.co.kr/price/compare",
-             board(r"마운자로 ([\d.]+)mg \| 4펜 \| ([\d,]+)원", "용량별 가격 비교 | 전국", r"기준일 (\d{4})-(\d+)-(\d+)")),
-    "busan": ("https://medisise.co.kr/mounjaro/busan",
-              board(r"([\d.]+) \| mg \| 상세 → \| ([\d,]+)원", "용량별 가격표", r"기준: \| (\d{4})년 (\d+)월")),
-}
+BOARDS = {"busan": ("https://medisise.co.kr/mounjaro/busan", medisise)}  # prices.json domesticBoards의 id → (페이지, 파서)
 
 
 # ---------- 일본 클리닉 공식 페이지 ----------

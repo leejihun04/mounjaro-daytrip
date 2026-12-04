@@ -157,11 +157,8 @@ class Domestic(unittest.TestCase):
             with self.assertRaises(ValueError):
                 c.parse_doctornow(self.variants(**bad))
 
-    def test_boards(self):
+    def test_medisise(self):
         won = {d: f"{p:,}" for d, p in self.PRICES.items()}
-        glp1 = "기준일 2026-11-26 | 용량별 가격 비교 | 전국에서 | " + " | ".join(
-            f"마운자로 {d}mg | 4펜 | {p}원 | 999,000원 | 마운자로 {d}mg | 8펜 | 1,999,000원" for d, p in won.items())
-        self.assertEqual(c.BOARDS["glp1"][1](glp1), {"per4": self.PRICES, "asOf": "2026-11-26"})
         medi = "용량별 가격표 | 기준: | 2026년 8월 | " + " | ".join(f"{d} | mg | 상세 → | {p}원 | 999,000원" for d, p in won.items())
         self.assertEqual(c.BOARDS["busan"][1](medi), {"per4": self.PRICES, "asOf": "2026-08"})
         with self.assertRaises(ValueError):

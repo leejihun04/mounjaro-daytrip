@@ -14,7 +14,7 @@
     "label": "동백전 캐시백",
     "pct": 10,
     "cap": 500000,
-    "note": "가맹점 매출 10억 원 이하 10% · 캐시백은 한 달 50만 원 결제분까지 적용"
+    "note": "동백전 10% 가맹점(연 매출 10억 원 이하)에서 결제하는 금액입니다. 한 달 50만 원 결제분까지 적용되며, 가맹점별 캐시백율은 동백전 앱의 '가맹점 찾기'에서 확인하세요."
   },
   "domesticBoards": [
     {
@@ -30,37 +30,14 @@
         "12.5": 676000,
         "15": 676000
       },
-      "note": "병원에 걸려 있는 가격표 사진. 진료비 포함 여부는 확인하지 못해 부산 최저 진료비를 따로 더합니다.",
-      "cashback": true
-    },
-    {
-      "id": "jongno",
-      "label": "종로 저가 약국 가격표",
-      "asOf": "2026-10-23",
-      "withConsult": false,
-      "url": "https://blog.naver.com/PostView.naver?blogId=min_ttoni&logNo=224451189892",
-      "per4": {
-        "2.5": 278000,
-        "5": 368000,
-        "7.5": 520000,
-        "10": 520000
-      },
-      "note": "네이버 블로그 후기에 찍힌 약국 가격표. 처방비는 따로 낸다."
-    },
-    {
-      "id": "glp1",
-      "label": "원내 처방 병원 하위 10% (GLP-1 위키)",
-      "withConsult": true,
-      "url": "https://glp1.co.kr/price/compare",
-      "note": "병원 300곳 이상이 공개한 원내 처방가(진료비 포함) 중 낮은 10%."
+      "note": "병원에 걸린 가격표 사진. 진료비 포함 여부는 확인하지 못해 부산 최저 진료비를 따로 더합니다."
     },
     {
       "id": "busan",
       "label": "부산 병원 최저가 (메디시세)",
       "withConsult": true,
       "url": "https://medisise.co.kr/mounjaro/busan",
-      "note": "진료비 포함.",
-      "cashback": true
+      "note": "진료비 포함."
     }
   ],
   "stay": {
@@ -300,14 +277,6 @@
     {
       "label": "福岡市 — 博多港 국제터미널 교통 안내",
       "url": "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/access.html"
-    },
-    {
-      "label": "네이버 블로그 — 종로 마운자로 가격표 후기 (2026-10)",
-      "url": "https://blog.naver.com/PostView.naver?blogId=min_ttoni&logNo=224451189892"
-    },
-    {
-      "label": "GLP-1 위키 — 마운자로 용량별 원내 처방 가격 (2026-11-26)",
-      "url": "https://glp1.co.kr/price/compare"
     },
     {
       "label": "메디시세 — 부산 마운자로 병원 최저가 (2026-08)",

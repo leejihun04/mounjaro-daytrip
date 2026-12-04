@@ -49,7 +49,7 @@ export function rank(clinics, dose, months, rate, cost, domestic) {
 
 // 국내에서 months개월 동안 매달 1팩씩 살 때의 금액(원). 진료비·캐시백은 매달 적용한다.
 // base 'pharmacy': 닥터나우 수집값(dn)의 부산 최저가 약국 + 최저 진료비. 그 밖에는 가격표 모음(data.domesticBoards)의 id
-export function domesticCost(base, data, dn, dose, months, cashbackOn = false) {
+export function domesticCost(base, data, dn, dose, months) {
   const busan = dn?.byDose?.[dose], visit = busan?.consult; // 한 번 처방받을 때마다 드는 진료비
   let drug, consult;
   const board = data.domesticBoards?.find(b => b.id === base);
@@ -62,10 +62,9 @@ export function domesticCost(base, data, dn, dose, months, cashbackOn = false) {
   }
   if (!Number.isFinite(drug) || !Number.isFinite(consult)) return null;
   const month = drug + consult;
+  // 동백전 가맹점만 이용하므로 약값과 진료비 모두 캐시백 대상이다
   const cb = data.cashback ?? { pct: 0, cap: Infinity };
-  const cashback = cashbackOn && board?.cashback
-    ? Math.round(Math.min(board.withConsult ? month : drug, cb.cap) * cb.pct / 100)
-    : 0;
+  const cashback = Math.round(Math.min(month, cb.cap) * cb.pct / 100);
   return { month, drug, consult, cashback, total: (month - cashback) * months };
 }
 

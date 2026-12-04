@@ -47,17 +47,15 @@ test('일본 총액 = (약값+초진료)×환율 + 교통 + 경비', () => {
 test('국내는 월 1팩 진료비와 가맹점 캐시백을 매달 계산한다', () => {
   const dn = { byDose: { '2.5': { drug: 275500, consult: 4500 }, '5': { drug: 369000, consult: 10000 }, '7.5': { drug: 521000, consult: 15000 } } };
   const data = { cashback: { pct: 10, cap: 500000 }, domesticBoards: [
-    { id: 'local', cashback: true, per4: { '5': 373000, '7.5': 527000 } },
-    { id: 'seoul', per4: { '5': 368000 } },
+    { id: 'mine', per4: { '5': 373000, '7.5': 527000 } },
     { id: 'included', withConsult: true, per4: { '5': 390000 } },
   ] };
-  assert.deepEqual(domesticCost('pharmacy', data, dn, '2.5', 3, true),
-    { month: 280000, drug: 275500, consult: 4500, cashback: 0, total: 840000 });
-  assert.equal(domesticCost('local', data, dn, '5', 3, true).total, 1037100);
-  assert.equal(domesticCost('local', data, dn, '7.5', 3, true).cashback, 50000);
-  assert.equal(domesticCost('seoul', data, dn, '5', 3, true).cashback, 0);
-  assert.equal(domesticCost('included', data, null, '5', 3).total, 1170000);
-  assert.equal(domesticCost('seoul', data, dn, '15', 3), null);
+  assert.deepEqual(domesticCost('pharmacy', data, dn, '2.5', 3),
+    { month: 280000, drug: 275500, consult: 4500, cashback: 28000, total: 756000 });
+  assert.equal(domesticCost('mine', data, dn, '5', 3).total, 1034100);
+  assert.equal(domesticCost('mine', data, dn, '7.5', 3).cashback, 50000); // 월 50만 원까지만
+  assert.equal(domesticCost('included', data, null, '5', 3).total, 1053000);
+  assert.equal(domesticCost('mine', data, dn, '15', 3), null);
   assert.equal(domesticCost('pharmacy', data, null, '5', 3), null);
 });
 
