@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:21+09:00",
+ "updatedAt": "2026-12-08T17:43+09:00",
  "status": {
   "daea": {
    "ok": true,
@@ -44,7 +44,7 @@
   "clinic:fontana": {
    "ok": false,
    "at": "2026-12-07T11:31+09:00",
-   "error": "페이지에서 못 찾음: 초진료·재진료 \\| 무료"
+   "error": "HTTP Error 404: Not Found"
   },
   "clinic:cococell": {
    "ok": true,
