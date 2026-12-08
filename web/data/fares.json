@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T23:43+09:00",
+ "updatedAt": "2026-12-09T03:25+09:00",
  "status": {
   "daea": {
    "ok": true,
@@ -44,7 +44,7 @@
   "clinic:fontana": {
    "ok": false,
    "at": "2026-12-07T11:31+09:00",
-   "error": "HTTP Error 404: Not Found"
+   "error": "<urlopen error timed out>"
   },
   "clinic:cococell": {
    "ok": true,
