@@ -1,21 +1,21 @@
 {
- "updatedAt": "2026-12-21T14:40+09:00",
+ "updatedAt": "2026-12-21T20:42+09:00",
  "status": {
   "daea": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "panstar": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "nova": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "camellia": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "google": {
    "ok": false,
@@ -29,19 +29,19 @@
   },
   "clinic:mirai": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "clinic:baba": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "clinic:mbcf": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "clinic:nanairo": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "clinic:fontana": {
    "ok": false,
@@ -50,7 +50,7 @@
   },
   "clinic:cococell": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "clinic:ub": {
    "ok": false,
@@ -59,66 +59,21 @@
   },
   "doctornow": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "board:busan": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   },
   "holidays": {
    "ok": true,
-   "at": "2026-12-20T21:15+09:00"
+   "at": "2026-12-21T20:42+09:00"
   }
  },
  "bySource": {
   "daea": {
    "route": "busan-ferry-tsu",
    "days": {
-    "2026-12-21": [
-     {
-      "op": "대아고속 씨플라워",
-      "port": "히타카츠",
-      "out": "10:40→12:10",
-      "back": "15:40→17:10",
-      "stayH": 3.5,
-      "seats": 8,
-      "krw": 72000,
-      "yen": 3500,
-      "fare": "당일특가승선권",
-      "url": "https://www.daea.com/",
-      "pickup": null
-     }
-    ],
-    "2026-12-27": [
-     {
-      "op": "대아고속 씨플라워",
-      "port": "히타카츠",
-      "out": "09:40→11:10",
-      "back": "16:20→17:50",
-      "stayH": 5.2,
-      "seats": 2,
-      "krw": 102000,
-      "yen": 3500,
-      "fare": "착한승선권69",
-      "url": "https://www.daea.com/",
-      "pickup": null
-     }
-    ],
-    "2026-12-28": [
-     {
-      "op": "대아고속 씨플라워",
-      "port": "히타카츠",
-      "out": "09:40→11:10",
-      "back": "15:40→17:10",
-      "stayH": 4.5,
-      "seats": 7,
-      "krw": 162000,
-      "yen": 3500,
-      "fare": "실속승선권",
-      "url": "https://www.daea.com/",
-      "pickup": null
-     }
-    ],
     "2027-01-02": [
      {
       "op": "대아고속 씨플라워",
@@ -126,7 +81,7 @@
       "out": "09:40→11:10",
       "back": "16:20→17:50",
       "stayH": 5.2,
-      "seats": 14,
+      "seats": 4,
       "krw": 102000,
       "yen": 3500,
       "fare": "당일할인승선권",
@@ -156,7 +111,7 @@
       "out": "09:40→11:10",
       "back": "15:40→17:10",
       "stayH": 4.5,
-      "seats": 16,
+      "seats": 14,
       "krw": 92000,
       "yen": 3500,
       "fare": "착한승선권59",
@@ -171,7 +126,7 @@
       "out": "09:20→11:50",
       "back": "14:15→17:10",
       "stayH": 2.4,
-      "seats": 6,
+      "seats": 12,
       "krw": 92000,
       "yen": 3500,
       "fare": "착한승선권39",
@@ -201,7 +156,7 @@
       "out": "09:20→11:50",
       "back": "14:15→17:10",
       "stayH": 2.4,
-      "seats": 12,
+      "seats": 13,
       "krw": 92000,
       "yen": 3500,
       "fare": "특가승선권",
@@ -231,7 +186,7 @@
       "out": "07:50→09:20",
       "back": "15:40→17:10",
       "stayH": 6.3,
-      "seats": 20,
+      "seats": 19,
       "krw": 102000,
       "yen": 3500,
       "fare": "당일할인승선권",
@@ -334,7 +289,7 @@
       "out": "09:40→11:10",
       "back": "15:40→17:10",
       "stayH": 4.5,
-      "seats": 17,
+      "seats": 13,
       "krw": 102000,
       "yen": 3500,
       "fare": "특가승선권",
@@ -407,7 +362,7 @@
       "out": "09:20→11:50",
       "back": "14:15→17:10",
       "stayH": 2.4,
-      "seats": 17,
+      "seats": 13,
       "krw": 92000,
       "yen": 3500,
       "fare": "착한승선권39",
@@ -555,7 +510,7 @@
       "out": "09:20→11:50",
       "back": "14:15→17:10",
       "stayH": 2.4,
-      "seats": 18,
+      "seats": 16,
       "krw": 92000,
       "yen": 3500,
       "fare": "특가승선권",
@@ -665,6 +620,21 @@
       "url": "https://www.daea.com/",
       "pickup": null
      }
+    ],
+    "2027-02-04": [
+     {
+      "op": "대아고속 씨플라워",
+      "port": "이즈하라",
+      "out": "09:20→11:50",
+      "back": "14:15→17:10",
+      "stayH": 2.4,
+      "seats": 20,
+      "krw": 102000,
+      "yen": 3500,
+      "fare": "착한승선권49",
+      "url": "https://www.daea.com/",
+      "pickup": null
+     }
     ]
    }
   },
@@ -678,8 +648,8 @@
       "out": "08:40→10:00",
       "back": "15:00→16:20",
       "stayH": 5.0,
-      "seats": 24,
-      "krw": 246000,
+      "seats": 37,
+      "krw": 245700,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -693,10 +663,10 @@
       "out": "08:40→10:00",
       "back": "13:30→14:50",
       "stayH": 3.5,
-      "seats": 47,
-      "krw": 266000,
+      "seats": 31,
+      "krw": 190200,
       "yen": 0,
-      "fare": "일반/일반",
+      "fare": "일반/할인",
       "url": "https://www.panstarcruise.com/",
       "pickup": null
      },
@@ -706,8 +676,8 @@
       "out": "08:40→10:00",
       "back": "16:40→18:00",
       "stayH": 6.7,
-      "seats": 43,
-      "krw": 266000,
+      "seats": 37,
+      "krw": 265700,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -721,8 +691,8 @@
       "out": "08:40→10:00",
       "back": "16:40→18:00",
       "stayH": 6.7,
-      "seats": 44,
-      "krw": 246000,
+      "seats": 43,
+      "krw": 245700,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -737,7 +707,7 @@
       "back": "16:40→18:00",
       "stayH": 6.7,
       "seats": 46,
-      "krw": 266000,
+      "krw": 265700,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -752,7 +722,7 @@
       "back": "13:30→14:50",
       "stayH": 3.5,
       "seats": 46,
-      "krw": 276000,
+      "krw": 275700,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -767,7 +737,7 @@
       "back": "16:40→18:00",
       "stayH": 6.7,
       "seats": 21,
-      "krw": 190500,
+      "krw": 190200,
       "yen": 0,
       "fare": "할인/일반",
       "url": "https://www.panstarcruise.com/",
@@ -782,7 +752,7 @@
       "back": "16:40→18:00",
       "stayH": 6.7,
       "seats": 66,
-      "krw": 246000,
+      "krw": 245700,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -796,8 +766,8 @@
       "out": "12:20→13:40",
       "back": "16:40→18:00",
       "stayH": 3.0,
-      "seats": 7,
-      "krw": 200500,
+      "seats": 6,
+      "krw": 200200,
       "yen": 0,
       "fare": "할인/일반",
       "url": "https://www.panstarcruise.com/",
@@ -812,7 +782,7 @@
       "back": "13:30→14:50",
       "stayH": 3.5,
       "seats": 19,
-      "krw": 266000,
+      "krw": 265700,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -825,7 +795,7 @@
       "back": "17:10→18:30",
       "stayH": 7.2,
       "seats": 39,
-      "krw": 276000,
+      "krw": 275700,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -840,7 +810,22 @@
       "back": "16:40→18:00",
       "stayH": 6.7,
       "seats": 148,
-      "krw": 135000,
+      "krw": 134700,
+      "yen": 0,
+      "fare": "할인/할인",
+      "url": "https://www.panstarcruise.com/",
+      "pickup": "미쓰시마 야마토 영업소 12:00–14:10"
+     }
+    ],
+    "2027-02-04": [
+     {
+      "op": "팬스타 쓰시마링크",
+      "port": "히타카츠",
+      "out": "08:40→10:00",
+      "back": "16:40→18:00",
+      "stayH": 6.7,
+      "seats": 26,
+      "krw": 134700,
       "yen": 0,
       "fare": "할인/할인",
       "url": "https://www.panstarcruise.com/",
@@ -854,8 +839,8 @@
       "out": "08:40→11:20",
       "back": "15:30→17:50",
       "stayH": 4.2,
-      "seats": 33,
-      "krw": 346300,
+      "seats": 28,
+      "krw": 345900,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -869,8 +854,8 @@
       "out": "10:20→12:40",
       "back": "15:30→17:50",
       "stayH": 2.8,
-      "seats": 35,
-      "krw": 366300,
+      "seats": 4,
+      "krw": 325900,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -885,7 +870,7 @@
       "back": "15:30→17:50",
       "stayH": 2.8,
       "seats": 33,
-      "krw": 346300,
+      "krw": 345900,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -899,8 +884,8 @@
       "out": "08:40→11:20",
       "back": "15:30→17:50",
       "stayH": 4.2,
-      "seats": 4,
-      "krw": 230800,
+      "seats": 38,
+      "krw": 250400,
       "yen": 0,
       "fare": "할인/일반",
       "url": "https://www.panstarcruise.com/",
@@ -914,8 +899,8 @@
       "out": "08:40→11:20",
       "back": "16:00→18:20",
       "stayH": 4.7,
-      "seats": 26,
-      "krw": 230800,
+      "seats": 20,
+      "krw": 230400,
       "yen": 0,
       "fare": "일반/할인",
       "url": "https://www.panstarcruise.com/",
@@ -929,8 +914,8 @@
       "out": "08:40→11:20",
       "back": "16:00→18:20",
       "stayH": 4.7,
-      "seats": 3,
-      "krw": 306300,
+      "seats": 1,
+      "krw": 305900,
       "yen": 0,
       "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
@@ -944,10 +929,10 @@
       "out": "08:40→11:20",
       "back": "16:00→18:20",
       "stayH": 4.7,
-      "seats": 1,
-      "krw": 155300,
+      "seats": 90,
+      "krw": 305900,
       "yen": 0,
-      "fare": "할인/할인",
+      "fare": "일반/일반",
       "url": "https://www.panstarcruise.com/",
       "pickup": "미쓰시마 야마토 영업소 12:05–14:45"
      }
@@ -960,7 +945,7 @@
       "back": "16:00→18:20",
       "stayH": 4.7,
       "seats": 44,
-      "krw": 230800,
+      "krw": 230400,
       "yen": 0,
       "fare": "할인/일반",
       "url": "https://www.panstarcruise.com/",
@@ -974,8 +959,8 @@
       "out": "08:40→11:20",
       "back": "16:00→18:20",
       "stayH": 4.7,
-      "seats": 111,
-      "krw": 155300,
+      "seats": 110,
+      "krw": 154900,
       "yen": 0,
       "fare": "할인/할인",
       "url": "https://www.panstarcruise.com/",
@@ -987,6 +972,36 @@
   "nova": {
    "route": "busan-ferry-tsu",
    "days": {
+    "2026-12-23": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 1,
+      "krw": 93000,
+      "yen": 3500,
+      "fare": "6만특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-24": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 2,
+      "krw": 93000,
+      "yen": 3500,
+      "fare": "6만특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
     "2026-12-27": [
      {
       "op": "스타라인 NOVA",
@@ -994,10 +1009,25 @@
       "out": "09:10→10:20",
       "back": "15:50→17:20",
       "stayH": 5.5,
-      "seats": 9,
-      "krw": 233000,
+      "seats": 5,
+      "krw": 113000,
       "yen": 3500,
-      "fare": "일반승선권",
+      "fare": "당일특가 승선권",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2026-12-29": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:20",
+      "back": "16:10→17:40",
+      "stayH": 5.8,
+      "seats": 1,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1009,10 +1039,25 @@
       "out": "12:30→13:50",
       "back": "16:10→17:40",
       "stayH": 2.3,
-      "seats": 2,
+      "seats": 9,
+      "krw": 233000,
+      "yen": 3500,
+      "fare": "일반승선권",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
+    ],
+    "2027-01-01": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:30",
+      "back": "12:30→13:50",
+      "stayH": 2.0,
+      "seats": 4,
       "krw": 103000,
       "yen": 3500,
-      "fare": "주중 7만 특가",
+      "fare": "7만특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1025,9 +1070,9 @@
       "back": "15:50→17:20",
       "stayH": 5.3,
       "seats": 5,
-      "krw": 183000,
+      "krw": 113000,
       "yen": 3500,
-      "fare": "실속승선권",
+      "fare": "당일특가 승선권",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1039,10 +1084,10 @@
       "out": "09:10→10:30",
       "back": "15:50→17:10",
       "stayH": 5.3,
-      "seats": 2,
-      "krw": 153000,
+      "seats": 9,
+      "krw": 113000,
       "yen": 3500,
-      "fare": "12만특가",
+      "fare": "당일특가 승선권",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1054,10 +1099,10 @@
       "out": "09:10→10:30",
       "back": "16:10→17:30",
       "stayH": 5.7,
-      "seats": 9,
-      "krw": 93000,
+      "seats": 5,
+      "krw": 83000,
       "yen": 3500,
-      "fare": "6만특가",
+      "fare": "5만 특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1069,10 +1114,10 @@
       "out": "09:10→10:30",
       "back": "16:10→17:30",
       "stayH": 5.7,
-      "seats": 8,
-      "krw": 93000,
+      "seats": 2,
+      "krw": 83000,
       "yen": 3500,
-      "fare": "6만특가",
+      "fare": "5만 특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1084,10 +1129,10 @@
       "out": "09:10→10:30",
       "back": "16:10→17:30",
       "stayH": 5.7,
-      "seats": 2,
-      "krw": 98000,
+      "seats": 9,
+      "krw": 93000,
       "yen": 3500,
-      "fare": "Wi-Fi 플러스승선권(2GB)",
+      "fare": "6만특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1099,10 +1144,10 @@
       "out": "09:10→10:30",
       "back": "16:10→17:30",
       "stayH": 5.7,
-      "seats": 2,
-      "krw": 98000,
+      "seats": 5,
+      "krw": 93000,
       "yen": 3500,
-      "fare": "Wi-Fi 플러스승선권(2GB)",
+      "fare": "6만특가",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1114,10 +1159,10 @@
       "out": "09:10→10:30",
       "back": "16:10→17:30",
       "stayH": 5.7,
-      "seats": 9,
-      "krw": 103000,
+      "seats": 1,
+      "krw": 98000,
       "yen": 3500,
-      "fare": "주중 7만 특가",
+      "fare": "Wi-Fi 플러스승선권(2GB)",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1144,7 +1189,7 @@
       "out": "09:10→10:30",
       "back": "16:10→17:30",
       "stayH": 5.7,
-      "seats": 4,
+      "seats": 2,
       "krw": 98000,
       "yen": 3500,
       "fare": "Wi-Fi 플러스승선권(2GB)",
@@ -1204,7 +1249,7 @@
       "out": "09:10→10:30",
       "back": "16:10→17:30",
       "stayH": 5.7,
-      "seats": 8,
+      "seats": 7,
       "krw": 93000,
       "yen": 3500,
       "fare": "6만특가",
@@ -1222,7 +1267,7 @@
       "seats": 1,
       "krw": 233000,
       "yen": 3500,
-      "fare": "일반승선권",
+      "fare": "낚시승선권",
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
@@ -1391,27 +1436,27 @@
       "url": "https://www.thestarline.co.kr/html/?pcode=24",
       "pickup": null
      }
+    ],
+    "2027-02-04": [
+     {
+      "op": "스타라인 NOVA",
+      "port": "히타카츠",
+      "out": "09:10→10:30",
+      "back": "16:10→17:30",
+      "stayH": 5.7,
+      "seats": 7,
+      "krw": 83000,
+      "yen": 3500,
+      "fare": "5만 특가",
+      "url": "https://www.thestarline.co.kr/html/?pcode=24",
+      "pickup": null
+     }
     ]
    }
   },
   "camellia": {
    "route": "busan-ferry-fuk",
    "days": {
-    "2027-01-19": [
-     {
-      "op": "고려훼리 뉴카멜리아",
-      "port": "하카타",
-      "out": "20:00",
-      "back": "12:30",
-      "stayH": null,
-      "seats": null,
-      "krw": 316000,
-      "yen": 4900,
-      "fare": "특등실  1인  (25%할인) / 2등 일반실 (실속 할인Ⅰ)",
-      "url": "https://koreaferry.kr/",
-      "pickup": null
-     }
-    ],
     "2027-01-26": [
      {
       "op": "고려훼리 뉴카멜리아",
@@ -1438,21 +1483,6 @@
       "krw": 211000,
       "yen": 4900,
       "fare": "2등 일반실 (20%할인) / 2등 일반실 (실속 할인Ⅲ)",
-      "url": "https://koreaferry.kr/",
-      "pickup": null
-     }
-    ],
-    "2027-01-30": [
-     {
-      "op": "고려훼리 뉴카멜리아",
-      "port": "하카타",
-      "out": "20:00",
-      "back": "12:30",
-      "stayH": null,
-      "seats": null,
-      "krw": 361000,
-      "yen": 4900,
-      "fare": "특등실  1인  (25%할인) / ★2등 침대실 (20%할인)",
       "url": "https://koreaferry.kr/",
       "pickup": null
      }
@@ -1495,9 +1525,9 @@
       "back": "12:30",
       "stayH": null,
       "seats": null,
-      "krw": 471000,
+      "krw": 316000,
       "yen": 4900,
-      "fare": "특등실  1인  (25%할인) / 특등실  1인  (25%할인)",
+      "fare": "2등 일반실 (실속 할인Ⅰ) / 특등실  1인  (25%할인)",
       "url": "https://koreaferry.kr/",
       "pickup": null
      }
@@ -2956,7 +2986,11 @@
     "2.5": 12800
    },
    "consult": 2200,
-   "slots": {},
+   "slots": {
+    "2027-01-05": [
+     "15:00"
+    ]
+   },
    "slotsRange": [
     "2026-12-01",
     "2027-01-31"
@@ -3065,31 +3099,31 @@
     "drug": 369000,
     "pharmacy": "부산 금정구 금정로 244",
     "consult": 10000,
-    "clinic": "부산광역시 수영구 남천동"
+    "clinic": "부산광역시 연제구 거제동"
    },
    "7.5": {
     "drug": 521000,
     "pharmacy": "부산 금정구 금정로 244",
     "consult": 10000,
-    "clinic": "부산광역시 수영구 남천동"
+    "clinic": "부산광역시 연제구 거제동"
    },
    "10": {
     "drug": 521000,
     "pharmacy": "부산 금정구 금정로 244",
     "consult": 10000,
-    "clinic": "부산광역시 수영구 남천동"
+    "clinic": "부산광역시 연제구 거제동"
    },
    "12.5": {
     "drug": 675000,
     "pharmacy": "부산 기장군 기장읍 차성로 436",
     "consult": 15000,
-    "clinic": "부산광역시 부산진구 부전동"
+    "clinic": "부산광역시 연제구 연산동"
    },
    "15": {
     "drug": 675000,
     "pharmacy": "부산 기장군 기장읍 차성로 436",
     "consult": 15000,
-    "clinic": "부산광역시 부산진구 부전동"
+    "clinic": "부산광역시 연제구 연산동"
    }
   }
  },
