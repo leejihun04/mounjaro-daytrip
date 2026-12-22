@@ -148,10 +148,9 @@ function calendar() {
 }
 
 function freshness() {
-  // 정상이면 18시간 뒤 첫 실행(6시간 간격)에서 갱신되니 36시간이 넘으면 자동 갱신이 멈춘 것
-  const late = Object.entries(fares.status ?? {}).filter(([, s]) => !s.ok || Date.now() - Date.parse(s.at) > 36 * 3600e3);
-  return late.length ? `<br>갱신 지연 · ${late.map(([k, s]) =>
-    `${esc(sources[k] ?? data.clinics.find(c => `clinic:${c.id}` === k)?.name ?? k)} (${esc(s.at ? stamp(s.at) : '저장값 없음')})`).join(', ')}` : '';
+  const late = Object.entries(fares.status ?? {}).filter(([, s]) => !s.ok);
+  return '<br>자동 수집은 2026-12-22에 종료했습니다. 이후 바뀐 가격과 운임은 반영되지 않습니다.' + (late.length ? `<br>마지막 수집에 실패해 이전 값을 쓰는 곳 · ${late.map(([k, s]) =>
+    `${esc(sources[k] ?? data.clinics.find(c => `clinic:${c.id}` === k)?.name ?? k)} (${esc(s.at ? stamp(s.at) : '저장값 없음')})`).join(', ')}` : '');
 }
 
 function card({ key, trip, list, plan }, dose, stay) {

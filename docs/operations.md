@@ -14,6 +14,9 @@
 
 ## 자동 수집
 
+> 자동 수집은 2026-12-22에 종료했습니다. 아래 6시간 주기와 `refresh.yml`, 48시간 실패 알림은 그전까지의 동작입니다.
+> 지금은 Actions → Pages → Run workflow로 직접 실행할 때만 수집합니다. 되살리려면 종료 커밋을 되돌리면 됩니다.
+
 `collector/collect_fares.py`가 GitHub Actions에서 **6시간마다** 실행되어 아래 값을 `web/data/fares.json`에 저장하고 커밋한 뒤 Pages를 다시 배포합니다. 노트북이나 별도 서버는 필요하지 않습니다.
 
 | 값 | 출처 |
@@ -72,7 +75,6 @@ web/
 collector/collect_fares.py
 test/calc.test.mjs, test/test_collect.py
 .github/workflows/pages.yml  # 수집 → 테스트 → GitHub Pages 배포
-.github/workflows/refresh.yml  # 6시간 뒤 다음 pages.yml 실행
 ```
 
 ## 실행 · 테스트
@@ -83,7 +85,7 @@ node --test test/calc.test.mjs
 python3 -m unittest discover -s test -p 'test_*.py'
 ```
 
-배포는 GitHub Pages입니다. `main`에 push하거나 6시간마다 Actions가 수집하고 테스트를 돌린 뒤 통과하면 `web/`을 배포합니다. 테스트가 실패하면 배포되지 않습니다.
+배포는 GitHub Pages입니다. `main`에 push하면 Actions가 테스트를 돌린 뒤 통과하면 `web/`을 배포합니다. 테스트가 실패하면 배포되지 않습니다.
 
 ## 클리닉 추가·수정
 

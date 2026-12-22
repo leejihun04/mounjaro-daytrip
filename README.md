@@ -10,7 +10,7 @@ https://leejihun04.github.io/mounjaro-daytrip/
 
 - 후쿠오카(항공·배)와 대마도 일정별 최저가 날짜
 - 클리닉 휴진일과 배편 시간을 따져 실제로 약을 받을 수 있는 날만 표시
-- 운임, 약값, 환율 자동 갱신
+- 운임과 약값은 2026-12-22 수집분, 환율은 열 때마다 갱신
 
 ## 구조
 
@@ -20,7 +20,7 @@ https://leejihun04.github.io/mounjaro-daytrip/
 | `collector/` | 가격·운임 수집 (Python) |
 | `test/` | 계산과 수집 테스트 |
 
-서버 없이 GitHub Actions가 6시간마다 수집하고, 테스트를 통과하면 GitHub Pages에 배포합니다.
+자동 수집은 2026-12-22에 종료했습니다. `main`에 올리면 테스트를 거쳐 GitHub Pages에 배포됩니다.
 
 ```bash
 cd web && python3 -m http.server 8080
